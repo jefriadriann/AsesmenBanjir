@@ -8,7 +8,7 @@
 :root[data-theme=light] .directory :is(.search-box,input,select){background:#eaf2f8!important;color:#17344d!important}
 .readiness-workspace .readiness-page-head p,.readiness-workspace .readiness-office-card p,.readiness-workspace .readiness-directory-head>div>span{font-size:15px!important;line-height:1.7;color:#294960}
 .readiness-workspace .source-item-row{display:flex;gap:18px;align-items:center;padding:20px 22px}
-.readiness-workspace .sarpras-image{width:86px;height:76px;object-fit:contain;flex-shrink:0;border-radius:12px}
+.readiness-workspace .sarpras-image{width:86px;height:76px;object-fit:contain;background:#12273c;flex-shrink:0;border-radius:12px}
 .readiness-workspace .source-item-title{flex:1;font-size:16px!important;line-height:1.6;color:#173951!important;font-weight:650;min-width:0}
 .readiness-workspace .source-item-title>small{font-size:12px;color:#42647c}
 .readiness-workspace .source-item-state{font-size:13px!important;line-height:1.55;min-width:130px;max-width:170px;color:#2d485e}
@@ -21,3 +21,6 @@
 [data-theme=dark] .readiness-workspace :is(.source-item-title,.source-item-title>small,.source-item-state,.checklist-category summary strong,.checklist-category summary small,.readiness-page-head p,.readiness-office-card p,.readiness-directory-head>div>span,.flood-evidence-detail summary){color:#e0edf9!important}
 @media(max-width:640px){.readiness-workspace .source-item-row{gap:12px;padding:18px 14px;flex-wrap:wrap}.readiness-workspace .sarpras-image{width:66px;height:62px}.readiness-workspace .source-item-title{font-size:15px!important}.readiness-workspace .source-item-state{margin-left:78px;max-width:none;min-width:0}.readiness-workspace .checklist-category summary strong{font-size:15px}.readiness-workspace .checklist-category summary small{font-size:12px}.readiness-workspace .checklist-category summary>b{font-size:12px}}
 @media(max-width:640px){.readiness-workspace .source-item-row{display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:12px;row-gap:10px}.readiness-workspace .sarpras-image{grid-column:1;grid-row:1 / span 2}.readiness-workspace .source-item-title{grid-column:2;width:100%}.readiness-workspace .source-item-state{grid-column:2;margin-left:0;justify-content:flex-start;max-width:100%}}
+
+.readiness-workspace .sarpras-photo-note {margin:0 0 12px;color:#afc3da;font-size:12px}
+.readiness-workspace .sarpras-photo-note a {color:#96d6ff;text-decoration:underline}
