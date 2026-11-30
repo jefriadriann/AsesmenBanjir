@@ -1,3 +1,4 @@
+import {mountMonitoringDashboard} from './monitoring-dashboard.js';
 import reference from './webgis-reference.json';
 import {levels, validSummary, webgisUrl} from '../lib/webgis-summary.js';
 
@@ -12,11 +13,17 @@ function element(tag, text) {
  return el;
 }
 
-export function mountWebgisSummary(summary, offices) {
+export function mountWebgisSummary(summary, offices,refreshAlerts) {
  summary.innerHTML = `
+  <nav class="bi-summary-jumps" aria-label="Bagian ringkasan pantauan">
+   <button type="button" data-jump="md-controls">Filter &amp; peta</button>
+   <button type="button" data-jump="md-info">Infografis kantor BI</button>
+   <button type="button" data-jump="md-nowcast">Peringatan BMKG</button>
+   <button type="button" data-jump="md-impact">Matriks dampak</button>
+  </nav>
   <div class="bi-summary-grid">
    <section class="bi-summary-hero">
-    <span class="bi-eyebrow">Status peringatan dini · Kantor BI · Indonesia</span>
+    <span class="bi-eyebrow">Status peringatan dini · Kantor BI · <span data-scope>Indonesia</span></span>
     <p data-asof role="status"></p>
     <h2 data-headline></h2><p data-context></p>
     <div class="bi-counts" aria-label="Jumlah kantor BI menurut status dan potensi"></div>
@@ -32,6 +39,7 @@ export function mountWebgisSummary(summary, offices) {
     <div class="bi-feeds" aria-label="Sumber data pada waktu ringkasan"></div>
    </aside>
   </div>
+  <div class="monitoring-dashboard"></div>
   <footer class="bi-summary-footer">
    <nav aria-label="Sumber dan modul pemantauan">
     <a href="${webgisUrl}#ringkasan" target="_blank" rel="noopener noreferrer">WebGIS BI BNPB ↗</a>
@@ -40,30 +48,42 @@ export function mountWebgisSummary(summary, offices) {
     <a href="${webgisUrl}simulasi/index.html#kegiatan" target="_blank" rel="noopener noreferrer">Kegiatan PRB ↗</a>
    </nav>
   </footer>`;
- let current = reference, checked = 0, busy = false, state = 'saved';
+ let current = reference, checked = 0, pending, state = 'saved';
  try {
   const cached = JSON.parse(localStorage.getItem(storageKey));
-  if (validSummary(cached) && Date.parse(cached.asOf)>Date.parse(current.asOf)) current=cached;
+  if (cached?.detail && validSummary(cached) && Date.parse(cached.asOf)>Date.parse(current.asOf)) current=cached;
  } catch { /* Storage is optional. */ }
  const local = new Map(offices.map(office=>[office.name.replace(/^KPw /,'').toLowerCase(),office.id]));
  const find = selector => summary.querySelector(selector);
+ find('.bi-summary-jumps').addEventListener('click',event=>{
+  const button=event.target.closest('[data-jump]');
+  if (!button) return;
+  const section=find('.'+button.dataset.jump);
+  section.tabIndex=-1;
+  section.focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
+ });
+ let scoped;
  function showTime() {
   const stamp = wib.format(new Date(current.asOf))+' WIB';
   const status = {loading:' · Memeriksa pembaruan…',failed:' · Pembaruan belum tersedia',saved:' · Arsip',fresh:''}[state];
-  const missing = current.total-levels.slice(0,4).reduce((n,label)=>n+current.counts[label],0);
+  const source=scoped||current;
+  const missing = source.total-levels.slice(0,4).reduce((n,label)=>n+source.counts[label],0);
   find('[data-asof]').textContent = 'Data WebGIS BI · '+stamp+status+(missing?' · '+missing+' kantor tanpa status':'');
  }
  function draw() {
-  const {counts,climate} = current;
+  const overview=scoped||current;
+  const counts=overview.counts,climate=current.climate;
+  find('[data-scope]').textContent=overview.scope||'Indonesia';
   const top = levels.slice(0,4).find(label=>counts[label]>0);
   const headline = find('[data-headline]');
   headline.replaceChildren();
   if (top) {
    const emphasis = element('em',top.toUpperCase());
    find('.bi-summary-hero').style.setProperty('--status-color',accents[levels.indexOf(top)]);
-   headline.append('Status tertinggi ',emphasis,' · '+(counts.Siaga+counts.Awas)+' dari '+current.total+' Kantor BI Siaga–Awas, '+counts.Waspada+' Waspada');
-  } else headline.textContent = 'Status peringatan dini kantor belum tersedia';
-  find('[data-context]').textContent=current.context;
+   headline.append('Status tertinggi ',emphasis,' · '+(counts.Siaga+counts.Awas)+' dari '+overview.total+' Kantor BI Siaga–Awas, '+counts.Waspada+' Waspada');
+  } else headline.textContent = overview.total?'Status peringatan dini kantor belum tersedia':'Tidak ada kantor BI di '+overview.scope;
+  find('[data-context]').textContent=overview.context;
   const cards = find('.bi-counts');
   cards.replaceChildren();
   for (const [i,label] of levels.entries()) {
@@ -72,10 +92,10 @@ export function mountWebgisSummary(summary, offices) {
    card.append(element('small',label),element('strong',String(counts[label])),element('span',i===4?'Kantor BI (kab/kota InaRISK)':'Kantor BI'));
    cards.append(card);
   }
-  find('.bi-attention h3').textContent='Kantor BI perlu perhatian ('+current.offices.length+')';
+  find('.bi-attention h3').textContent='Kantor BI perlu perhatian ('+overview.offices.length+')';
   const list=find('[data-office-list]');
   list.replaceChildren();
-  for (const {name,status} of current.offices) {
+  for (const {name,status} of overview.offices) {
    const id = local.get(name.toLowerCase());
    const chip=element(id?'a':'span','');
    if (id) chip.href='#peta/'+encodeURIComponent(id);
@@ -115,24 +135,47 @@ export function mountWebgisSummary(summary, offices) {
   }
   showTime();
  }
- async function refresh() {
-  if (document.hidden || location.hash!=='#ringkasan' || busy || Date.now()-checked<period) return;
-  busy=true; state='loading'; showTime();
+ const dashboard=mountMonitoringDashboard(find('.monitoring-dashboard'),{
+  onScope(report,filters,scope){
+   if(!filters.province && filters.basis==='baseline' && filters.hazard==='') scoped=null;
+   else {
+    const [Normal,Waspada,Siaga,Awas]=report.statusCounts;
+    const hazard=filters.hazard===''?'Seluruh jenis bahaya':current.detail.hazards[filters.hazard].name;
+    scoped={scope,total:report.rows.length,counts:{Awas,Siaga,Waspada,Normal,'Potensi Tinggi':report.rows.filter(r=>r.potential===3).length},
+     offices:report.attention.map(r=>({name:r.name,status:current.detail.statuses[r.level].name})),
+     context:hazard+' · '+(filters.basis==='baseline'?'Baseline':'Proyeksi')+' InaRISK · '+report.areas.length+' kabupaten/kota. Status kantor mengikuti pemicu cuaca tiga hari di wilayah kantor.'};
+   }
+   draw();
+  },
+  onAlerts:()=>find('[data-view-alerts]').click(),
+  onWeather:()=>Promise.all([refresh(true),refreshAlerts()])
+ });
+ function refresh(manual=false) {
+  if (pending) return pending;
+  if (document.hidden || location.hash!=='#ringkasan' || (manual!==true&&Date.now()-checked<period)) return;
+  pending=readLatest(manual).finally(()=>{pending=null;});
+  return pending;
+ }
+ async function readLatest(manual) {
+  state='loading'; showTime();
   try {
-   const res=await fetch('/api/webgis-summary',{signal:AbortSignal.timeout(170_000)});
+   const res=await fetch('/api/webgis-summary'+(manual===true?'?refresh=1':''),{signal:AbortSignal.timeout(170_000)});
    if (!res.ok) throw Error();
    const {data,stale}=await res.json();
-   if (!validSummary(data) || Date.parse(data.asOf)<Date.parse(current.asOf)) throw Error();
+   if (!data?.detail || !validSummary(data) || Date.parse(data.asOf)<Date.parse(current.asOf)) throw Error();
    current=data;
    state=stale || Date.now()-Date.parse(data.asOf)>period*2?'failed':'fresh';
    try {localStorage.setItem(storageKey,JSON.stringify(data));} catch { /* Render even if storage is full. */ }
+   dashboard.setData(data.detail,stale);
    draw();
-  } catch {state='failed';}
-  finally {checked=Date.now()-(state==='failed'?period-120_000:0); busy=false; showTime();}
+  } catch {state='failed';dashboard.setData(current.detail,true);}
+  finally {checked=Date.now()-(state==='failed'?period-120_000:0); showTime();}
  }
+ dashboard.setData(current.detail);
  draw();
  window.addEventListener('hashchange',refresh);
  document.addEventListener('visibilitychange',refresh);
  window.setInterval(refresh,60_000);
  refresh();
+ return dashboard;
 }

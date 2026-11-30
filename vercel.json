@@ -15,6 +15,9 @@
     "api/webgis-summary.js": {
       "maxDuration": 180,
       "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
+    },
+    "api/office-raster.js": {
+      "maxDuration": 30
     }
   }
 }

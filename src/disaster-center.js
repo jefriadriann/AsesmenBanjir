@@ -64,7 +64,7 @@ export function mountDisasterCenter({map,offices,trigger}) {
  summary.id='monitoring-summary';
  summary.hidden=true;
  document.querySelector('.app-main').append(summary);
- mountWebgisSummary(summary,offices);
+ const dashboard=mountWebgisSummary(summary,offices,refresh);
  const notice=document.createElement('aside');
  notice.className='disaster-notice';
  notice.hidden=true;
@@ -87,6 +87,7 @@ export function mountDisasterCenter({map,offices,trigger}) {
  function render() {
   const now=Date.now();
   const active=(snapshot?.items||[]).filter(item=>item.start<=now&&now<item.end);
+  dashboard.setAlerts(snapshot?active:null,failed||snapshot?.incomplete);
   count.textContent=active.length||'';
   count.hidden=!active.length;
   trigger.setAttribute('aria-label',active.length?`Pusat pantauan, ${active.length} peringatan BMKG aktif`:'Pusat pantauan bencana');

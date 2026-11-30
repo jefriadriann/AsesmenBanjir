@@ -3,10 +3,10 @@ import chromium from '@sparticuz/chromium';
 import {chromium as playwright} from 'playwright-core';
 import {validSummary, webgisUrl} from '../lib/webgis-summary.js';
 
-import {observeDistricts,readMonitoringDetail,readOfficeRaster} from '../lib/webgis-observation.js';
+import {observeDistricts,readMonitoringDetail} from '../lib/webgis-observation.js';
 
 const refreshInterval = 15 * 60_000;
-const snapshots = {national:{}, raster:{}};
+const state={};
 const hosts = new Set([
  'inarisk.bnpb.go.id','inarisk1.bnpb.go.id','gis.bnpb.go.id','api.open-meteo.com','marine-api.open-meteo.com',
  'nowcasting.bmkg.go.id','www.bmkg.go.id','api.bmkg.go.id','datacuaca.bmkg.go.id','www.cpc.ncep.noaa.gov'
@@ -26,14 +26,14 @@ async function readGeography(url) {
 }
 
 // WebGIS computes the office matrix in its public page, after multiple asynchronous feeds finish.
-async function readSource(raster) {
+async function readSource() {
  chromium.setGraphicsMode = false;
  const executablePath = await chromium.executablePath();
  const browser = await playwright.launch({executablePath, args:['--no-sandbox','--no-zygote','--disable-webgl'],
   env:Object.fromEntries(['PATH','LD_LIBRARY_PATH','FONTCONFIG_PATH','LANG'].filter(key=>process.env[key]).map(key=>[key,process.env[key]]))});
  try {
   const page = await browser.newPage({locale:'id-ID',timezoneId:'Asia/Jakarta',serviceWorkers:'block'});
-  if (!raster) await page.addInitScript(observeDistricts);
+  await page.addInitScript(observeDistricts);
   const geoFiles = new Map();
   await page.route('**/*', async route => {
    const request = route.request();
@@ -55,7 +55,6 @@ async function readSource(raster) {
    return route.continue();
   });
   await page.goto(webgisUrl,{waitUntil:'domcontentloaded',timeout:30_000});
-  if (raster) return await readOfficeRaster(page);
   await page.waitForFunction(() => {
    const feed = id => document.querySelector('.feed[data-id="'+id+'"]');
    const required = ['inarisk','ce','fc','hist','marine','cap'];
@@ -114,19 +113,17 @@ async function readSource(raster) {
 export default async function handler(req,res) {
  if (req.method !== 'GET') return res.status(405).end();
  const params=new URL(req.url,'https://localhost').searchParams;
- const raster=params.get('view')==='raster';
- const manual=!raster && params.get('refresh')==='1';
- const state=snapshots[raster?'raster':'national'];
- const key=raster?'office-raster-v1':'national-detail-v1';
+ const manual=params.get('refresh')==='1';
+ const key='national-detail-v1';
  const cache=getCache({namespace:'webgis-bi'});
  if (!state.latest) {
   const saved=await cache.get(key).catch(()=>null);
-  if (raster?saved?.rows:validSummary(saved)&&saved.detail) state.latest=saved;
+  if (validSummary(saved)&&saved.detail) state.latest=saved;
  }
- const interval=raster&&state.latest?.complete?86400_000:refreshInterval;
+ const interval=refreshInterval;
  const age=()=>state.latest?Date.now()-Date.parse(state.latest.asOf):Infinity;
  if (age()>=(manual?120_000:interval) && Date.now()>=(state.retryAfter||0)) {
-  state.pending ??= readSource(raster).then(async data=>{
+  state.pending ??= readSource().then(async data=>{
    state.latest=data;
    await cache.set(key,data,{ttl:7*86400}).catch(()=>{});
   }).catch(error=>{
