@@ -64,11 +64,11 @@
   background: #1a3249;
 }
 .survey-field small {color: #adc6de; font-size: 12px; font-weight: 400}
-.survey-field textarea, .survey-field input:not([type=checkbox]), .survey-field select, .survey-filter select,
-.survey-form button {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
+.survey-field dt {color: #b6cce1; font-size: 12px}
+.survey-field dd {margin: 0; color: #eef7ff; white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 650}
+.survey-field .survey-no-result {color: #a3b9d0}
+.survey-section summary small {color: #a3b9d0; margin-left: 8px; white-space: nowrap}
+.survey-filter select, .survey-import button {
   border: 1px solid #526d88;
   padding: 8px;
   border-radius: 7px;
@@ -76,9 +76,16 @@
   color: #ebf6ff;
   font: inherit;
 }
-.survey-form button, .survey-filter select {width: auto}
-.survey-multiple {border: 1px solid #405e7a}
-.survey-multiple label {font-weight: 400}
+.survey-import {
+  padding: 12px 15px;
+  margin: 0 0 14px;
+  border-radius: 10px;
+  background: #1a3249;
+  color: #e8f3ff;
+}
+.survey-import summary {cursor: pointer; font-weight: 750}
+.survey-import label, .survey-import p, .survey-import [role=status] {display: block; margin: 8px 0; font-size: 13px; overflow-wrap: anywhere}
+.survey-import input {max-width: 100%}
 .survey-historical {font-size: 18px}
 .simulation-workspace {padding: clamp(18px, 3vw, 32px); flex: 1; min-height: 0; overflow: auto}
 .simulation-workspace h1 {display: flex; align-items: center; gap: 10px}
@@ -113,3 +120,14 @@
   color: #d5f3ff;
   background: #1a3249;
 }
+.survey-sample {
+  padding: 9px 12px;
+  border: 1px solid #b89246;
+  border-radius: 8px;
+  color: #ffe0a0 !important;
+  background: #362c20;
+  font-size: 13px;
+}
+.survey-field ul {margin: 5px 0; padding-inline-start: 16px}
+.survey-field details {font-size: 12px; color: #b6cce1}
+.survey-field details summary {padding: 3px 0}

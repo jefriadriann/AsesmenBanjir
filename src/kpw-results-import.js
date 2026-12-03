@@ -1,0 +1,57 @@
+import {officeCode} from './landmarks.js';
+
+const normalize = value => String(value ?? '').normalize('NFKD').toLowerCase()
+  .replace(/^\s*\d+[.)]\s*/, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+function officeKey(value) {
+  return normalize(value)
+    .replace(/^(?:(?:kantor perwakilan|kpw(?:dn)?|kPw)\s+|bank indonesia\s+|bi\s+|provinsi\s+|prov\s+)+/i, '');
+}
+
+export function readSurveyRows(rows, questions, offices) {
+  const labels = new Map(questions.map(({id, label}) => [normalize(label), id]));
+  labels.set('kantor perwakilan', 2);
+  labels.set('kantor perwakilan bank indonesia', 2);
+  const excluded = /^jumlah (?:fasilitas penampungan sementara )?(?:shelter|fasilitas penampungan sementara)$/;
+  const mapped = row => row.map((cell, index) => ({id: labels.get(normalize(cell)), index}));
+  const headerIndex = rows.findIndex(row => {
+    const ids = mapped(row);
+    return ids.some(column => column.id === 2) && ids.some(column => column.id >= 3);
+  });
+  if (headerIndex < 0) throw Error('Kolom KPwDN dan judul butir survei tidak ditemukan.');
+  const columns = mapped(rows[headerIndex]).filter(column => column.id);
+  // Forms can include both its account name and the survey’s respondent name.
+  const nameColumns = columns.filter(column => column.id === 1);
+  if (nameColumns.length > 1) columns.splice(columns.indexOf(nameColumns[0]), 1);
+  if (new Set(columns.map(c => c.id)).size !== columns.length) throw Error('Ada judul butir survei yang muncul lebih dari sekali.');
+  const officeColumn = columns.find(column => column.id === 2).index;
+  const officeByName = new Map(offices.flatMap(office => [office.id, office.name, office.city, officeCode(office)].filter(Boolean).map(name => [officeKey(name), office.id])));
+  const data = {};
+  for (const [index, row] of rows.entries()) {
+    if (index <= headerIndex || row.every(cell => cell == null || cell === '')) continue;
+    const office = String(row[officeColumn] ?? '').trim();
+    const id = officeByName.get(officeKey(office));
+    if (!id) throw Error(`Baris ${index + 1}. KPwDN tidak dikenali (${office || 'kosong'}).`);
+    if (data[id]) throw Error(`Ada beberapa respons untuk ${office}. Sisakan satu respons final per KPw sebelum mengimpor.`);
+    const answers = {};
+    for (const column of columns) {
+      if (column.id === 2) continue;
+      const value = row[column.index];
+      if (value != null && String(value).trim() !== '') answers[column.id] = value instanceof Date
+        ? new Intl.DateTimeFormat('id-ID', {dateStyle:'medium', timeZone:'UTC'}).format(value) : value;
+    }
+    if (Object.keys(answers).length) data[id] = answers;
+  }
+  if (!Object.keys(data).length) throw Error('Belum ada jawaban KPw di berkas ini.');
+  const used = new Set(columns.map(column => column.index));
+  const metadata = /^(?:id|waktu mulai|waktu penyelesaian|waktu selesai|email|nama|start time|completion time|name|last modified time|waktu modifikasi terakhir)$/;
+  const unmatched = rows[headerIndex].filter((cell, i) => cell && !used.has(i) && !excluded.test(normalize(cell)) && !metadata.test(normalize(cell)));
+  return {data, columns: columns.length, unmatched};
+}
+
+export function simulationStatus(answers) {
+  const answer = normalize(answers?.[81]);
+  if (/^(?:sudah|ya)(?: |$)/.test(answer)) return 'Sudah';
+  if (/^(?:belum|tidak)(?: |$)/.test(answer)) return 'Belum';
+  return '';
+}
