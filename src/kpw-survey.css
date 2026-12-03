@@ -131,3 +131,4 @@
 .survey-field ul {margin: 5px 0; padding-inline-start: 16px}
 .survey-field details {font-size: 12px; color: #b6cce1}
 .survey-field details summary {padding: 3px 0}
+.simulation-workspace h1 .bank-logo, .simulation-list .bank-logo {width: 36px; height: 36px; flex: none}

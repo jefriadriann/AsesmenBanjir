@@ -18,18 +18,15 @@
 }
 .news-watch-tools button:hover { background: #2b4866; }
 .news-watch-tools button:disabled { opacity: .6; cursor: wait; }
-.news-watch-tools button[aria-pressed="true"] { border-color: #69d9e4; color: #a8f0f5; }
-#news-map-toggle svg {width: 14px; height: 14px; margin-right: 6px}
+.news-watch-tools button[aria-pressed="true"] { border-color: #facc15; color: #fde68a; }
+.news-toggle-glyph { color: #facc15; font-weight: 900; margin-right: 6px; }
 .news-city-marker {
   display: grid;
   place-items: center;
-  background: #10384d;
-  color: #e1fbff;
-  border: 2px solid #79dde9;
-  border-radius: 9px 9px 9px 3px;
-  box-shadow: 0 2px 6px #000b;
+  color: #facc15;
+  font: 900 24px/1 system-ui, sans-serif;
+  text-shadow: 0 1px 3px #111, 0 0 4px #111, 0 0 2px #111;
 }
-.news-city-marker-major { background: #672a37; border-color: #ff9a9a; color: #fff2f1; }
 .news-city-marker:focus-visible { outline: 3px solid white; outline-offset: 2px; }
 #watch-dialog {
   box-sizing: border-box;

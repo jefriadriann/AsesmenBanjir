@@ -1,4 +1,3 @@
-import {landmarkLogo} from './landmarks.js';
 // Match only institutions explicitly identifiable in the source bank name.
 export function bankBrand(location){
  if(location.type==='kpw'||location.type==='pusat')return {slug:'bank-indonesia',name:'Bank Indonesia'};
@@ -24,4 +23,4 @@ export function bankBrand(location){
  [/sumatera selatan dan bangka belitung/,'bank-bpd-sumsel-babel','Bank Sumsel Babel']];
  const match=tests.find(([pattern])=>pattern.test(bank));return match?{slug:match[1],name:match[2]}:null;
 }
-export function bankLogo(location){const landmark=landmarkLogo(location);if(landmark)return landmark;const brand=bankBrand(location);return brand?`<img class="bank-logo" src="/bank-logos/${brand.slug}.svg" alt="Logo ${brand.name}" draggable="false" loading="eager">`:'<span class="bank-logo-fallback" title="Bank pengelola belum dapat dipastikan"><span></span><span></span><span></span></span>';}
+export function bankLogo(location){const brand=bankBrand(location);return brand?`<img class="bank-logo" src="/bank-logos/${brand.slug}.svg" alt="Logo ${brand.name}" draggable="false" loading="eager">`:'<span class="bank-logo-fallback" title="Bank pengelola belum dapat dipastikan"><span></span><span></span><span></span></span>';}
