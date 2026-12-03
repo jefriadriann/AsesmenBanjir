@@ -7,6 +7,7 @@ import {centralOffice,jakartaOfficeReferences} from './central-office.js';
 import {createDirectory,childrenOf} from './directory.js';
 import {mountInarisk} from './inarisk.js';
 import {hasSibolgaExport,mountSibolgaPreview} from './qgis-preview.js';
+import {createSimulationWorkspace} from './kpw-survey.js';
 import {createReadiness} from './readiness-source.js';
 import {locationCoords,isVerified} from './distance.js';
 import {bankLogo,bankBrand} from './banks.js';
@@ -58,6 +59,7 @@ document.querySelector('#app').innerHTML=`
  <a id="summary-nav" class="nav-item" aria-label="Ringkasan pantauan" title="Ringkasan pantauan" href="#ringkasan">${i('network')}<span>Ringkasan pantauan</span></a>
  <a id="map-nav" aria-label="Asesmen Risiko Banjir" title="Asesmen Risiko Banjir" class="nav-item active" href="#peta" aria-current="page">${i('map')}<span>Asesmen Risiko Banjir</span></a>
  <a class="nav-item" id="news-nav" aria-label="Berita kebencanaan" title="Berita kebencanaan" href="#berita">${i('file-spreadsheet')}<span>Berita kebencanaan</span></a><a class="nav-item" id="readiness-nav" aria-label="Kesiapan sarpras" title="Kesiapan sarpras" href="#sarpras">${i('shield-check')}<span>Kesiapan sarpras</span></a>
+ <a id="simulation-nav" class="nav-item" href="#simulasi" title="Simulasi Bencana" aria-label="Simulasi Bencana">${i('triangle-alert')}<span>Simulasi Bencana</span></a>
  <div class="sidebar-insight"><div class="insight-kicker">JARINGAN INDONESIA</div><div class="insight-total">133 <span>lokasi</span></div><div class="insight-bar"><b></b><b></b></div><div class="insight-legend"><span><b></b>46 KPw</span><span><b></b>87 Kas titipan</span></div><div class="insight-note">${i('globe')} 5 wilayah operasional</div></div><div class="sidebar-review"><span class="review-dot"></span><div>Verifikasi koordinat<small>${locatedCount}/133 tersedia · belum diverifikasi</small></div><button id="review-info" aria-label="Status verifikasi">${i('arrow-up-right')}</button></div><div class="sidebar-coverage"><span class="section-kicker">CAKUPAN NASIONAL</span><div class="coverage-value">133<span>titik jaringan</span></div><div class="coverage-bar"><span></span><span></span></div><div class="coverage-key"><span><b class="dot cyan"></b>46 KPw BI</span><span><b class="dot amber"></b>87 Kas titipan</span></div><div class="coverage-regions"><span>5</span> wilayah operasional ${i('arrow-up-right')}</div></div>
  <div class="sidebar-bottom"><div class="source-mini">${i('file-spreadsheet')}<span>Data bersumber dari Excel<small>Rekap Kas Titipan (1).xlsx</small></span></div><div class="sidebar-signature"><span class="profile-avatar">JA</span><div>Asesmen Banjir<small>Peta jaringan kas</small></div><span class="version">v0.2</span></div></div>
 </aside>
@@ -324,6 +326,7 @@ function showFamily(id){directoryParentId=id;directory.setParent(id);query='';do
 const directory=createDirectory({data,icon:i,escape:esc,coordinateLabel,onFamily:showFamily,onLocation:openDetail,onMap:()=>{setPanel(false);updateViewForRows();},onReadiness:id=>{location.hash='sarpras/'+id;},onClose:()=>setPanel(false)});
 document.querySelector('#directory-filter-toggle').onclick=()=>{const hidden=document.querySelector('#directory-advanced').classList.toggle('hidden');document.querySelector('#directory-filter-toggle').setAttribute('aria-expanded',String(!hidden));};
 const readiness=createReadiness({data,sourceReadiness,icons,refreshIcons,onAbout:openAudit,onMap:id=>{location.hash=id?'peta/'+id:'peta';}});
+const simulation=createSimulationWorkspace(data);
 const news = createNews({onUpdate: snapshot => watch.update(snapshot)});
 const watch = mountNewsWatch({
   map, locations: data, readiness: sourceReadiness,
@@ -331,19 +334,20 @@ const watch = mountNewsWatch({
 });
 function applyWorkspace(){
  const [view,id]=location.hash.slice(1).split('/');
- const isReadiness=view==='sarpras', isNews=view==='berita', isSummary=view==='ringkasan';
- const isMap=!(isReadiness||isNews||isSummary);
- for(const [nav,active] of [['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary]]){
+ const isReadiness=view==='sarpras', isNews=view==='berita', isSummary=view==='ringkasan', isSimulation=view==='simulasi';
+ const isMap=!(isReadiness||isNews||isSummary||isSimulation);
+ for(const [nav,active] of [['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['simulation',isSimulation]]){
   const link=document.querySelector('#'+nav+'-nav');
   link.classList.toggle('active',active);
   link.setAttribute('aria-current',active?'page':'false');
  }
+ if(isSimulation)simulation.show(id);else simulation.hide();
  watch.setVisible(isMap);
  if(isNews)news.show();else news.hide();
  document.querySelector('#peta').classList.toggle('hidden',!isMap);
  document.querySelector('#monitoring-summary').hidden=!isSummary;
  document.querySelector('.app-main').classList.toggle('readiness-active',isReadiness);
- document.querySelector('.map-title h1').textContent=isSummary?'Ringkasan Pantauan':isNews?'Berita kebencanaan':isReadiness?'Kesiapan Sarpras':'Asesmen Risiko Banjir';
+ document.querySelector('.map-title h1').textContent=isSummary?'Ringkasan Pantauan':isNews?'Berita kebencanaan':isReadiness?'Kesiapan Sarpras':isSimulation?'Simulasi Bencana':'Asesmen Risiko Banjir';
  document.querySelector('.title-tag').innerHTML=i('globe')+(isReadiness?'46 KPw':'Indonesia');
  if(!isMap){
   toggleDistance(false);map.closePopup();

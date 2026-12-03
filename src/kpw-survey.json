@@ -1,0 +1,987 @@
+[
+  {
+    "id": 1,
+    "label": "Nama",
+    "type": "text"
+  },
+  {
+    "id": 2,
+    "label": "KPwDN",
+    "type": "text"
+  },
+  {
+    "id": 3,
+    "label": "Apakah Saudara merupakan pejabat/pegawai Manajemen Intern/PAM yang memahami sarana prasarana penyelamatan dan pengamanan KPwDN?",
+    "type": "select",
+    "options": [
+      "Ya, saya Kepala MI",
+      "Ya, saya pegawai yang menangani aset dan logistik MI",
+      "Ya, saya PAM organik",
+      "Bukan"
+    ]
+  },
+  {
+    "id": 4,
+    "label": "Kesiapan Sistem Paging Call / Car Call",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik (pengumuman terdengar jelas)",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 5,
+    "label": "Ketersediaan Kendaraan Pengangkut atau Evakuasi",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 6,
+    "label": "Jumlah Kendaraan Pengangkut atau Evakuasi (Unit)",
+    "type": "number"
+  },
+  {
+    "id": 7,
+    "label": "Ketersediaan Ambulans",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 8,
+    "label": "Jumlah Ambulans",
+    "type": "number"
+  },
+  {
+    "id": 9,
+    "label": "Ketersediaan Perlengkapan P3K",
+    "type": "select",
+    "options": [
+      "Tersedia dan jumlahnya mencukupi",
+      "Tersedia namun jumlahnya kurang",
+      "Tidak tersedia"
+    ],
+    "hint": "Hitung stok yang masih layak pakai."
+  },
+  {
+    "id": 10,
+    "label": "Ketersediaan Kacamata Pelindung (Goggles)",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 11,
+    "label": "Jumlah Kacamata Pelindung (Goggles) (buah)",
+    "type": "number",
+    "hint": "Isi jumlah yang tersedia."
+  },
+  {
+    "id": 12,
+    "label": "Ketersediaan Tabung Oksigen atau Oksigen Portabel",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 13,
+    "label": "Jumlah Tabung Oksigen atau Oksigen Portabel (tabung atau unit)",
+    "type": "number",
+    "hint": "Isi jumlah yang tersedia."
+  },
+  {
+    "id": 14,
+    "label": "Kesiapan Fasilitas Penampungan Sementara (Shelter)",
+    "type": "select",
+    "options": [
+      "Sudah ditetapkan dan siap digunakan",
+      "Sudah ditetapkan, tetapi belum siap digunakan",
+      "Belum ditetapkan"
+    ]
+  },
+  {
+    "id": 16,
+    "label": "Nama dan Alamat Lengkap setiap Fasilitas Penampungan Sementara (Shelter)",
+    "type": "text"
+  },
+  {
+    "id": 17,
+    "label": "Berapa jumlah Lokasi Kerja Alternatif (LKA)?",
+    "type": "select",
+    "options": [
+      "Tidak memiliki LKA",
+      "1 LKA",
+      "2 LKA atau lebih"
+    ]
+  },
+  {
+    "id": 18,
+    "label": "Alamat lengkap LKA 1",
+    "type": "text"
+  },
+  {
+    "id": 19,
+    "label": "Kesiapan LKA 1",
+    "type": "select",
+    "options": [
+      "Siap digunakan",
+      "Belum siap digunakan"
+    ],
+    "hint": "Pilih siap jika LKA dapat digunakan untuk menjalankan tugas kritikal."
+  },
+  {
+    "id": 20,
+    "label": "Apakah KPwDN memiliki LKA kedua?",
+    "type": "select",
+    "options": [
+      "Ya",
+      "Tidak"
+    ]
+  },
+  {
+    "id": 21,
+    "label": "Alamat lengkap LKA 2",
+    "type": "text"
+  },
+  {
+    "id": 22,
+    "label": "Kesiapan LKA 2",
+    "type": "select",
+    "options": [
+      "Siap digunakan",
+      "Belum siap digunakan"
+    ]
+  },
+  {
+    "id": 23,
+    "label": "Apakah KPwDN memiliki lebih dari dua LKA?",
+    "type": "select",
+    "options": [
+      "Ya",
+      "Tidak"
+    ]
+  },
+  {
+    "id": 24,
+    "label": "Jumlah total dan rincian LKA ke-3 dan seterusnya",
+    "type": "text",
+    "hint": "Tulis jumlah total LKA. Untuk setiap LKA tambahan, tulis nomor, alamat lengkap, dan status siap atau belum siap, satu lokasi per baris."
+  },
+  {
+    "id": 25,
+    "label": "Ketersediaan Masker untuk Erupsi dan Kabut Asap",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 26,
+    "label": "Jumlah Masker untuk Erupsi dan Kabut Asap (buah)",
+    "type": "number",
+    "hint": "Isi jumlah yang tersedia."
+  },
+  {
+    "id": 27,
+    "label": "Kesiapan Fire Alarm System (FAS)",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ],
+    "hint": "Sistem deteksi dan alarm kebakaran."
+  },
+  {
+    "id": 28,
+    "label": "Kesiapan Fire Suppression System (FSS)",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ],
+    "hint": "Sistem pemadam seperti sprinkler atau pemadam gas."
+  },
+  {
+    "id": 29,
+    "label": "Kesiapan Fire Hydrant System (FHS)",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ],
+    "hint": "Hidran untuk pemadaman kebakaran."
+  },
+  {
+    "id": 30,
+    "label": "Kesiapan Building Automation System (BAS)",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ],
+    "hint": "Sistem pemantauan dan pengendalian peralatan gedung."
+  },
+  {
+    "id": 31,
+    "label": "Ketersediaan Koridor Keluar, Rambu Evakuasi, dan Titik Kumpul",
+    "type": "select",
+    "options": [
+      "Ketiganya tersedia",
+      "Tersedia sebagian",
+      "Ketiganya belum tersedia"
+    ]
+  },
+  {
+    "id": 32,
+    "label": "Fasilitas yang belum tersedia",
+    "type": "multiple",
+    "options": [
+      "Koridor keluar",
+      "Rambu evakuasi",
+      "Titik kumpul"
+    ],
+    "hint": "Pilih semua yang belum tersedia. Jika ketiganya belum tersedia, pilih ketiganya."
+  },
+  {
+    "id": 33,
+    "label": "Ketersediaan Breathing Apparatus (SCBA)",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 34,
+    "label": "Jumlah Breathing Apparatus (SCBA)",
+    "type": "number"
+  },
+  {
+    "id": 35,
+    "label": "Ketersediaan Baju Tahan Panas (Fire Proximity Suit)",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 36,
+    "label": "Jumlah Baju Tahan Panas (Fire Proximity Suit)",
+    "type": "number"
+  },
+  {
+    "id": 37,
+    "label": "Ketersediaan Helm Keselamatan",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 38,
+    "label": "Jumlah Helm Keselamatan",
+    "type": "number"
+  },
+  {
+    "id": 39,
+    "label": "Ketersediaan Body Harness",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 40,
+    "label": "Jumlah Body Harness",
+    "type": "number"
+  },
+  {
+    "id": 41,
+    "label": "Ketersediaan Safety Shoes",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 42,
+    "label": "Jumlah Safety Shoes",
+    "type": "number"
+  },
+  {
+    "id": 43,
+    "label": "Ketersediaan Lampu Darurat (Emergency Lamp)",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 44,
+    "label": "Jumlah Lampu Darurat (Emergency Lamp)",
+    "type": "number"
+  },
+  {
+    "id": 45,
+    "label": "Ketersediaan Kursi Roda",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 46,
+    "label": "Jumlah Kursi Roda",
+    "type": "number"
+  },
+  {
+    "id": 47,
+    "label": "Ketersediaan Tandu",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 48,
+    "label": "Jumlah Tandu",
+    "type": "number"
+  },
+  {
+    "id": 49,
+    "label": "Ketersediaan Handy Talky (HT) / Radio Komunikasi",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 50,
+    "label": "Jumlah HT yang berfungsi dengan baik (unit)",
+    "type": "number",
+    "hint": "Isi 0 jika tidak ada unit pada kategori ini."
+  },
+  {
+    "id": 51,
+    "label": "Jumlah HT yang tidak berfungsi dengan baik (unit)",
+    "type": "number",
+    "hint": "Isi 0 jika tidak ada unit pada kategori ini."
+  },
+  {
+    "id": 52,
+    "label": "Ketersediaan Repeater",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 53,
+    "label": "Jumlah repeater yang tersedia (unit)",
+    "type": "number",
+    "hint": "Isi angka saja."
+  },
+  {
+    "id": 54,
+    "label": "Jumlah repeater yang berfungsi dengan baik (unit)",
+    "type": "number",
+    "hint": "Isi angka antara 0 dan jumlah yang tersedia."
+  },
+  {
+    "id": 55,
+    "label": "Ketersediaan Telepon Satelit",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 56,
+    "label": "Jumlah telepon satelit yang tersedia (unit)",
+    "type": "number",
+    "hint": "Isi angka saja."
+  },
+  {
+    "id": 57,
+    "label": "Jumlah telepon satelit yang berfungsi dengan baik dan langganannya aktif (unit)",
+    "type": "number",
+    "hint": "Isi 0 jika tidak ada unit pada kategori ini."
+  },
+  {
+    "id": 58,
+    "label": "Jumlah telepon satelit yang berfungsi tetapi langganannya belum aktif (unit)",
+    "type": "number",
+    "hint": "Isi 0 jika tidak ada unit pada kategori ini."
+  },
+  {
+    "id": 59,
+    "label": "Nomor Telepon Satelit per Unit",
+    "type": "text",
+    "hint": "Isi satu baris per unit. Jika nomor belum aktif, tulis “Belum aktif”."
+  },
+  {
+    "id": 60,
+    "label": "Apakah ada telepon satelit yang rusak?",
+    "type": "select",
+    "options": [
+      "Ya",
+      "Tidak"
+    ]
+  },
+  {
+    "id": 61,
+    "label": "Jumlah telepon satelit yang rusak (unit)",
+    "type": "number",
+    "hint": "Masukkan perangkat rusak ke kategori ini, terlepas dari status langganannya."
+  },
+  {
+    "id": 62,
+    "label": "Tindak Lanjut untuk Telepon Satelit yang Rusak",
+    "type": "text",
+    "hint": "Isi rencana tindakan untuk setiap unit yang rusak."
+  },
+  {
+    "id": 63,
+    "label": "Ketersediaan Starlink di KPwDN",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 64,
+    "label": "Apakah Sudah Melakukan Uji Coba Penggunaan Starlink",
+    "type": "select",
+    "options": [
+      "Sudah dan berfungsi dengan baik",
+      "Sudah dan belum berfungsi dengan baik",
+      "Belum dilakukan uji coba"
+    ]
+  },
+  {
+    "id": 65,
+    "label": "Jumlah Starlink di KPwDN (unit)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 66,
+    "label": "Jumlah Starlink yang berfungsi dengan baik (unit)",
+    "type": "number",
+    "hint": "Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 67,
+    "label": "Ketersediaan Genset di KPwDN",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 68,
+    "label": "Jumlah Genset di KPwDN (unit)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit, termasuk yang tidak berfungsi dengan baik."
+  },
+  {
+    "id": 69,
+    "label": "Kapasitas Daya Genset Unit Pertama (kVA)",
+    "type": "number",
+    "hint": "Isi daya untuk Genset Unit Pertama di KPwDN."
+  },
+  {
+    "id": 70,
+    "label": "Durasi operasi genset unit 1 (jam)",
+    "type": "number",
+    "hint": "Isi perkiraan durasi pada beban normal saat tangki penuh."
+  },
+  {
+    "id": 71,
+    "label": "Kapasitas tangki genset unit 1 (liter)",
+    "type": "number",
+    "hint": "Isi kapasitas tangki."
+  },
+  {
+    "id": 72,
+    "label": "Kondisi fungsi genset unit 1",
+    "type": "select",
+    "options": [
+      "Berfungsi dengan baik",
+      "Tidak berfungsi dengan baik"
+    ]
+  },
+  {
+    "id": 73,
+    "label": "Apakah ada genset unit kedua?",
+    "type": "select",
+    "options": [
+      "Ya",
+      "Tidak"
+    ]
+  },
+  {
+    "id": 74,
+    "label": "Kapasitas daya genset unit Kedua (kVA)",
+    "type": "number",
+    "hint": "Isi daya untuk Genset Unit Kedua di KPwDN."
+  },
+  {
+    "id": 75,
+    "label": "Durasi operasi genset unit 2 (jam)",
+    "type": "number",
+    "hint": "Isi perkiraan durasi pada beban normal saat tangki penuh."
+  },
+  {
+    "id": 76,
+    "label": "Kapasitas tangki genset unit 2 (liter)",
+    "type": "number",
+    "hint": "Isi kapasitas tangki."
+  },
+  {
+    "id": 77,
+    "label": "Kondisi fungsi genset unit 2",
+    "type": "select",
+    "options": [
+      "Berfungsi dengan baik",
+      "Tidak berfungsi dengan baik"
+    ]
+  },
+  {
+    "id": 78,
+    "label": "Apakah ada genset unit ketiga atau lebih?",
+    "type": "select",
+    "options": [
+      "Ya",
+      "Tidak"
+    ]
+  },
+  {
+    "id": 79,
+    "label": "Rincian genset unit ketiga dan seterusnya",
+    "type": "text",
+    "hint": "Isi satu baris per unit dengan urutan nomor unit, daya (kVA), durasi operasi (jam), kapasitas tangki (liter), dan kondisi fungsi."
+  },
+  {
+    "id": 80,
+    "label": "Total stok BBM genset KPwDN (liter)",
+    "type": "number",
+    "hint": "Isi satu angka untuk seluruh KPwDN. Hitung BBM di semua tangki dan stok cadangan. Isi 0 jika tidak ada stok."
+  },
+  {
+    "id": 81,
+    "label": "Apakah KPwDN sudah melakukan simulasi tanggap bencana atau gangguan operasional pada 2026?",
+    "type": "select",
+    "options": [
+      "Sudah",
+      "Belum"
+    ],
+    "hint": "Jika sudah, isi jenis, format, dan tanggal pelaksanaan pada pertanyaan berikutnya"
+  },
+  {
+    "id": 82,
+    "label": "Jenis simulasi yang dilaksanakan pada 2026",
+    "type": "multiple",
+    "options": [
+      "Penanganan kebakaran",
+      "Evakuasi ke titik kumpul kantor",
+      "Penggunaan LKA dalam Split Operation PUR",
+      "Penanganan unjuk rasa",
+      "Penanganan banjir",
+      "Penanganan gempa bumi atau tsunami",
+      "Penanganan erupsi gunung api",
+      "Penanganan kabut asap"
+    ],
+    "hint": "Pilih semua jenis simulasi yang sudah dilaksanakan."
+  },
+  {
+    "id": 83,
+    "label": "Format pelaksanaan simulasi pada 2026",
+    "type": "multiple",
+    "options": [
+      "Table Top",
+      "Simulasi Secara Parsial",
+      "Full Dress Simulation",
+      "Simulasi Secara Langsung / Live Simulation"
+    ],
+    "hint": "Pilih semua format simulasi yang sudah dilaksanakan."
+  },
+  {
+    "id": 84,
+    "label": "Tanggal pelaksanaan setiap jenis simulasi",
+    "type": "text",
+    "hint": "Tulis jenis simulasi, tanggal (DD/MM/YYYY), dan format pelaksanaan. Contoh: Penanganan banjir – 18/11/2026."
+  },
+  {
+    "id": 85,
+    "label": "Instansi yang diajak bekerja sama dalam simulasi",
+    "type": "multiple",
+    "options": [
+      "BPBD",
+      "Damkar",
+      "TNI",
+      "POLRI",
+      "BMKG",
+      "Pemda",
+      "Lainnya"
+    ],
+    "hint": "Pilih semua instansi yang terlibat. Kosongkan jika tidak ada instansi eksternal yang terlibat."
+  },
+  {
+    "id": 86,
+    "label": "Apakah Pelaksanaan Simulasi tersebut Sudah Dilaporkan kepada DMR?",
+    "type": "select",
+    "options": [
+      "Sudah Semua",
+      "Belum Semua",
+      "Belum Sama Sekali"
+    ]
+  },
+  {
+    "id": 87,
+    "label": "Jika Ada yang Belum, Pelaksanaan Simulasi Apa yang Belum Dilaporkan kepada DMR?",
+    "type": "text"
+  },
+  {
+    "id": 88,
+    "label": "Apakah KPwDN sudah memetakan alamat rumah dinas atau alamat tempat tinggal pegawai?",
+    "type": "select",
+    "options": [
+      "Ya",
+      "Tidak"
+    ]
+  },
+  {
+    "id": 89,
+    "label": "Ketersediaan Karung Pasir (Sand Bag)",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 90,
+    "label": "Apa Alasan Karung Pasir (Sand Bag) Tidak Tersedia?",
+    "type": "text",
+    "hint": "contoh: \"KPwDN menilai sarpras tersebut belum diperlukan berdasarkan risiko banjir di lokasi kantor.\""
+  },
+  {
+    "id": 91,
+    "label": "Jumlah Karung Pasir (Sand Bag) (karung)",
+    "type": "number",
+    "hint": "Isi jumlah yang tersedia."
+  },
+  {
+    "id": 92,
+    "label": "Jumlah karung pasir yang siap digunakan (karung)",
+    "type": "number",
+    "hint": "Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 93,
+    "label": "Ketersediaan Pompa Air Portabel",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 94,
+    "label": "Apa alasan Pompa Air Portable Tidak Tersedia?",
+    "type": "text",
+    "hint": "contoh: \"KPwDN menilai sarpras tersebut belum diperlukan berdasarkan risiko banjir di lokasi kantor.\""
+  },
+  {
+    "id": 95,
+    "label": "Jumlah Pompa Air Portabel (unit)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 96,
+    "label": "Jumlah pompa air portabel yang berfungsi dengan baik (unit)",
+    "type": "number",
+    "hint": "Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 97,
+    "label": "Ketersediaan Pompa Sump Pit",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 98,
+    "label": "Apa Alasan Pompa Sump Pit Tidak Tersedia?",
+    "type": "text",
+    "hint": "contoh: \"KPwDN menilai sarpras tersebut belum diperlukan berdasarkan risiko banjir di lokasi kantor.\""
+  },
+  {
+    "id": 99,
+    "label": "Jumlah Pompa Sump Pit (unit)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 100,
+    "label": "Jumlah pompa sump pit yang berfungsi dengan baik (unit)",
+    "type": "number",
+    "hint": "* Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 101,
+    "label": "Kesiapan Saluran Drainase",
+    "type": "select",
+    "options": [
+      "Tersedia dan aliran air lancar",
+      "Tersedia, tetapi aliran air terhambat",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 102,
+    "label": "Ketersediaan Perahu Karet",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 103,
+    "label": "Apa Alasan Perahu karet Tidak Tersedia?",
+    "type": "text",
+    "hint": "contoh: \"KPwDN menilai sarpras tersebut belum diperlukan berdasarkan risiko banjir di lokasi kantor.\""
+  },
+  {
+    "id": 104,
+    "label": "Jumlah Perahu Karet (unit)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 105,
+    "label": "Jumlah perahu karet yang siap digunakan (unit)",
+    "type": "number",
+    "hint": "Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 106,
+    "label": "Ketersediaan Motor Tempel",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 107,
+    "label": "Apa Alasan Motor Tempel Tidak Tersedia?",
+    "type": "text",
+    "hint": "contoh: \"KPwDN menilai sarpras tersebut belum diperlukan berdasarkan risiko banjir di lokasi kantor.\""
+  },
+  {
+    "id": 108,
+    "label": "Jumlah Motor Tempel (unit)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 109,
+    "label": "Jumlah motor tempel yang berfungsi dengan baik (unit)",
+    "type": "number",
+    "hint": "Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 110,
+    "label": "Ketersediaan Dayung",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 111,
+    "label": "Apa Alasan Dayung Tidak Tersedia?",
+    "type": "text",
+    "hint": "contoh: \"KPwDN menilai sarpras tersebut belum diperlukan berdasarkan risiko banjir di lokasi kantor.\""
+  },
+  {
+    "id": 112,
+    "label": "Jumlah Dayung (buah)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 113,
+    "label": "Jumlah dayung yang siap digunakan (buah)",
+    "type": "number",
+    "hint": "Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 114,
+    "label": "Ketersediaan Pelampung (Life Jacket)",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 115,
+    "label": "Jumlah Pelampung (Life Jacket) (buah)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 116,
+    "label": "Jumlah pelampung (life jacket) yang siap digunakan (buah)",
+    "type": "number",
+    "hint": "* Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 117,
+    "label": "Kesiapan Lembar Plastik Pelindung Peralatan Listrik",
+    "type": "select",
+    "options": [
+      "Tersedia",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 118,
+    "label": "Kesiapan Pintu Akses Darurat (Door Unlock)",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 119,
+    "label": "Kesiapan Tangga Darurat",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ],
+    "hint": "Cek apakah tangga dapat dilalui dan aksesnya tidak terhalang."
+  },
+  {
+    "id": 120,
+    "label": "Apa Alasan Tangga Darurat Tidak Tersedia di Gedung KPwDN?",
+    "type": "text"
+  },
+  {
+    "id": 121,
+    "label": "Ketersediaan Alat Pemadam Api Ringan (APAR)",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 122,
+    "label": "Jumlah Alat Pemadam Api Ringan (APAR) (unit)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 123,
+    "label": "Jumlah APAR yang berfungsi dengan baik (unit)",
+    "type": "number",
+    "hint": "Isi angka dari 0 sampai jumlah APAR yang tersedia."
+  },
+  {
+    "id": 124,
+    "label": "Ketersediaan Senter",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 125,
+    "label": "Jumlah Senter (unit)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 126,
+    "label": "Jumlah senter yang berfungsi dengan baik (unit)",
+    "type": "number",
+    "hint": "Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 127,
+    "label": "Ketersediaan Penjernih Udara (Air Purifier) di Kantor",
+    "type": "select",
+    "options": [
+      "Tersedia dan berfungsi dengan baik",
+      "Tersedia, tetapi tidak berfungsi dengan baik",
+      "Tidak tersedia"
+    ]
+  },
+  {
+    "id": 128,
+    "label": "Jumlah Penjernih Udara (Air Purifier) di Kantor (unit)",
+    "type": "number",
+    "hint": "Isi jumlah seluruh unit yang tersedia, termasuk yang tidak berfungsi."
+  },
+  {
+    "id": 129,
+    "label": "Jumlah penjernih udara (air purifier) di kantor yang",
+    "type": "number",
+    "hint": "berfungsi dengan baik (unit) * Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+  },
+  {
+    "id": 130,
+    "label": "Kesiapan Foglamp atau Rotator Kendaraan Pengangkut",
+    "type": "select",
+    "options": [
+      "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut",
+      "Tersedia, tetapi tidak berfungsi pada kendaraan pengangkut",
+      "Tidak tersedia"
+    ],
+    "hint": "Periksa perlengkapan kendaraan pengangkut yang disiapkan untuk evakuasi."
+  }
+]

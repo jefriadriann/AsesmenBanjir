@@ -1,0 +1,115 @@
+.landmark-logo {
+  display: inline-grid;
+  place-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #152f45;
+  color: #e9f7ff;
+  font-size: 15px;
+  line-height: 1;
+  padding: 1px;
+  flex: none;
+}
+.landmark-logo small {
+  font: 750 7px/1.2 system-ui, sans-serif;
+  letter-spacing: .045em;
+  color: #e9f7ff;
+}
+.survey-form, .simulation-workspace {
+  color: #e8f3ff;
+  color-scheme: dark;
+}
+.survey-form {
+  padding: clamp(14px, 2.2vw, 24px);
+  background: #12273d;
+  border: 1px solid #355775;
+  border-radius: 16px;
+  margin: 0 0 24px;
+}
+.survey-form header, .survey-callout, .simulation-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.survey-form h2 {margin: 3px 0}
+.survey-eyebrow, .survey-form > p, .simulation-list small {color: #adc6de; font-size: 13px}
+.survey-callout {
+  border-radius: 10px;
+  background: #253e54;
+  padding: 12px 15px;
+}
+.survey-callout strong {color: #fcd57a}
+.survey-callout a, .survey-back {color: #a7edff}
+.survey-section {border: 1px solid #37536f; border-radius: 10px; margin-top: 9px}
+.survey-section summary {cursor: pointer; padding: 12px; font-weight: 700}
+.survey-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  align-items: start;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+.survey-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 8px;
+  background: #1a3249;
+}
+.survey-field small {color: #adc6de; font-size: 12px; font-weight: 400}
+.survey-field textarea, .survey-field input:not([type=checkbox]), .survey-field select, .survey-filter select,
+.survey-form button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #526d88;
+  padding: 8px;
+  border-radius: 7px;
+  background: #102237;
+  color: #ebf6ff;
+  font: inherit;
+}
+.survey-form button, .survey-filter select {width: auto}
+.survey-multiple {border: 1px solid #405e7a}
+.survey-multiple label {font-weight: 400}
+.survey-historical {font-size: 18px}
+.simulation-workspace {padding: clamp(18px, 3vw, 32px); flex: 1; min-height: 0; overflow: auto}
+.simulation-workspace h1 {display: flex; align-items: center; gap: 10px}
+.simulation-workspace .landmark-logo {width: 36px; height: 36px; border-radius: 8px}
+.simulation-metrics, .simulation-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.simulation-metrics div, .simulation-list a {
+  color: inherit;
+  background: #152d45;
+  border: 1px solid #355775;
+  padding: 11px 13px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+.simulation-metrics strong {display: block; font-size: 26px}
+.simulation-list a > span:nth-child(2) {flex: 1}
+.simulation-list small {display: block}
+.simulation-list b {font-size: 11px; color: #b6c9de}
+.simulation-list b[data-state=Sudah] {color: #94ebcb}
+.simulation-list b[data-state=Belum] {color: #ffbd88}
+.simulation-workspace {background: #0e1f32}
+.survey-module-link {
+  display: inline-block;
+  border: 1px solid #4b6682;
+  border-radius: 9px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  color: #d5f3ff;
+  background: #1a3249;
+}

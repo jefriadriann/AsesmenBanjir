@@ -1,0 +1,56 @@
+// Regional symbols for the 46 KPw in the location directory.
+const landmarks = {
+  'Banda Aceh': ['Masjid Raya Baiturrahman', '🕌', 'ACH'],
+  Medan: ['Istana Maimun', '🏰', 'MDN'],
+  Pematangsiantar: ['Patung Dewi Kwan Im', '🏯', 'STR'],
+  Sibolga: ['Pulau Poncan', '🏝️', 'SBG'],
+  Padang: ['Jembatan Siti Nurbaya', '🌉', 'PDG'],
+  Pekanbaru: ['Balai Adat Melayu Riau', '🏛️', 'PKU'],
+  Batam: ['Jembatan Barelang', '🌉', 'BTM'],
+  Jambi: ['Candi Muaro Jambi', '🛕', 'JMB'],
+  Palembang: ['Jembatan Ampera', '🌉', 'PLM'],
+  Bengkulu: ['Benteng Marlborough', '🏰', 'BKL'],
+  'Bandar Lampung': ['Menara Siger', '🏛️', 'LPG'],
+  Pangkalpinang: ['Museum Timah Indonesia', '🏛️', 'PGK'],
+  Jakarta: ['Monumen Nasional', '🗼', 'JKT'],
+  Serang: ['Masjid Agung Banten', '🕌', 'SRG'],
+  Bandung: ['Gedung Sate', '🏛️', 'BDG'],
+  Cirebon: ['Keraton Kasepuhan', '🏯', 'CRB'],
+  Tasikmalaya: ['Gunung Galunggung', '🌋', 'TSK'],
+  Tegal: ['Menara Air Tegal', '🗼', 'TGL'],
+  Purwokerto: ['Gunung Slamet', '🌋', 'PWT'],
+  Semarang: ['Lawang Sewu', '🏛️', 'SMG'],
+  Surakarta: ['Keraton Surakarta', '🏯', 'SLO'],
+  Yogyakarta: ['Tugu Yogyakarta', '🗼', 'YGY'],
+  Surabaya: ['Monumen Suro dan Boyo', '🦈', 'SBY'],
+  Malang: ['Alun-Alun Tugu Malang', '⛲', 'MLG'],
+  Kediri: ['Monumen Simpang Lima Gumul', '🏛️', 'KDR'],
+  Jember: ['Tanjung Papuma', '🏖️', 'JBR'],
+  Denpasar: ['Monumen Bajra Sandhi', '🛕', 'DPS'],
+  Mataram: ['Taman Mayura', '🛕', 'MTR'],
+  Kupang: ['Pantai Lasiana', '🏖️', 'KPG'],
+  Pontianak: ['Tugu Khatulistiwa', '🌐', 'PTK'],
+  Banjarmasin: ['Pasar Terapung Lok Baintan', '🛶', 'BJM'],
+  Palangkaraya: ['Jembatan Kahayan', '🌉', 'PLK'],
+  Samarinda: ['Islamic Center Samarinda', '🕌', 'SMD'],
+  Balikpapan: ['Pantai Kemala', '🏖️', 'BPN'],
+  Tarakan: ['Kawasan Konservasi Mangrove dan Bekantan', '🐒', 'TRK'],
+  Makassar: ['Benteng Rotterdam', '🏰', 'MKS'],
+  Manado: ['Bunaken', '🐠', 'MDC'],
+  Palu: ['Teluk Palu', '🌊', 'PAL'],
+  Kendari: ['Jembatan Teluk Kendari', '🌉', 'KDI'],
+  Gorontalo: ['Benteng Otanaha', '🏰', 'GTO'],
+  Mamuju: ['Pulau Karampuang', '🏝️', 'MMJ'],
+  Ambon: ['Gong Perdamaian Dunia', '🔔', 'AMB'],
+  Ternate: ['Gunung Gamalama', '🌋', 'TTE'],
+  Jayapura: ['Jembatan Youtefa', '🌉', 'JYP'],
+  Manokwari: ['Pulau Mansinam', '🏝️', 'MNK'],
+  Lhokseumawe: ['Waduk Pusong', '🌊', 'LSM'],
+};
+
+export function landmarkLogo(location) {
+  const landmark = location.type === 'kpw' ? landmarks[location.city] : null;
+  if (!landmark) return '';
+  const [name, symbol, city] = landmark;
+  return `<span class="landmark-logo" role="img" aria-label="${name}" title="${name}"><span aria-hidden="true">${symbol}</span><small aria-hidden="true">${city}</small></span>`;
+}
