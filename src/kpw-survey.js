@@ -7,12 +7,33 @@ import './kpw-survey.css';
 const storageKey = 'sekar.kpw-results.2026';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const sections = [
-  ['Informasi awal', 1, 3], ['A. Sarpras umum', 4, 26],
-  ['B. Kesiapan bangunan', 27, 32], ['C. Perlengkapan penyelamatan dan sarana', 33, 80],
-  ['Simulasi bencana dan pemetaan alamat pegawai', 81, 88], ['D. Sarpras banjir', 89, 117],
-  ['E. Sarpras gempa bumi dan tsunami', 118, 123], ['F. Sarpras erupsi gunung api', 124, 126],
-  ['G. Sarpras kabut asap akibat karhutla', 127, 130],
+  ['Informasi responden', 1, 3], ['Logistik & lokasi cadangan', 4, 26, 'vehicles'],
+  ['Proteksi gedung & jalur keluar', 27, 32, 'evacplan'], ['Peralatan, komunikasi & daya', 33, 80, 'generator'],
+  ['Simulasi & kesiapan pegawai', 81, 88, 'personnel'], ['Perlengkapan respons banjir', 89, 117, 'sandbags'],
+  ['Gempa & tsunami', 118, 123, 'evacplan'], ['Erupsi gunung api', 124, 126, 'lights'],
+  ['Kabut asap & karhutla', 127, 130, 'ppe'],
 ];
+const equipment = [
+  ['sandbags','Karung pasir',89,92,91], ['pump','Pompa portabel',93,96,95],
+  ['boat','Perahu karet',102,105,104], ['lifejackets','Rompi pelampung',114,116,115],
+  ['generator','Genset',67,null,68], ['radio','Radio HT',49,50],
+];
+const photo = (key, cls = '') => `<img class="${cls}" src="/sarpras/${key}.webp" alt="" loading="lazy" width="240" height="144">`;
+const inventoryLabel = label => label
+  .replace(/^(?:Kesiapan|Ketersediaan)\s+/i, '')
+  .replace(/^Apa alasan (.+?) tidak tersedia.*$/i, 'Alasan ketiadaan · $1')
+  .replace(/^Berapa jumlah (.+?)\??$/i, 'Jumlah $1');
+function equipmentGallery(answers) {
+  return `<section class="equipment-gallery"><header><div><h3>Peralatan utama</h3><p>Jumlah siap pakai mengikuti hasil survei.</p></div>
+    <a href="/sarpras/kredit-foto.html" target="_blank" rel="noopener noreferrer">Foto referensi ↗</a></header>
+    <div class="equipment-grid">${equipment.map(([key,label,status,ready,total]) => {
+      const quantity = (ready && answers[ready] != null)
+        ? `${escape(answers[ready])}${total && answers[total] != null ? ` / ${escape(answers[total])}` : ''} siap`
+        : total && answers[total] != null ? `${escape(answers[total])} tercatat` : 'Jumlah —';
+      return `<article class="equipment-card">${photo(key)}<div><h4>${label}</h4><strong>${quantity}</strong>
+        <span>${escape(answers[status] ?? 'Belum ada data')}</span></div></article>`;
+    }).join('')}</div></section>`;
+}
 const statusLabel = status => status === 'Sudah' ? 'Sudah simulasi' : status === 'Belum' ? 'Belum simulasi' : 'Belum ada data';
 const shortLabels = {1:'Nama responden', 2:'KPwDN', 3:'Peran responden', 20:'LKA kedua', 23:'Lebih dari dua LKA',
   60:'Telepon satelit rusak', 64:'Uji coba penggunaan Starlink', 73:'Genset kedua', 78:'Genset ketiga atau lebih',
@@ -39,18 +60,29 @@ export function surveyOfficeCaption(id) {
   return record ? statusLabel(simulationStatus(record.answers)) : 'Hasil survei belum tersedia';
 }
 
+function networkEquipment(records) {
+  return `<section class="equipment-gallery"><header><div><h3>Inventaris utama</h3><p>Jumlah unit siap pakai yang tercatat dari respons KPw.</p></div>
+    <a href="/sarpras/kredit-foto.html" target="_blank" rel="noopener noreferrer">Foto referensi ↗</a></header>
+    <div class="equipment-grid">${equipment.filter(([, , , ready]) => ready != null).map(([key,label,,ready]) => {
+      const values = records.map(record => record.answers[ready]).filter(value => value != null && /^\d+(?:[.,]\d+)?$/.test(String(value).trim()));
+      const total = values.reduce((sum, value) => sum + Number(String(value).replace(',', '.')), 0);
+      return `<article class="equipment-card">${photo(key)}<div><h4>${label}</h4>
+        <strong>${values.length ? total.toLocaleString('id-ID') + ' siap' : '—'}</strong><span>${values.length} KPw mencatat jumlah siap</span></div></article>`;
+    }).join('')}</div></section>`;
+}
+
 export function surveyOverview() {
   const results = readResults();
   const records = Object.values(results);
   if (!records.length || !records.every(record => record.sample)) {
-    return `<p class="survey-sample">Hasil impor · ${records.length}/46 KPw memiliki respons di browser ini.</p>`;
+    return `<p class="survey-sample">Hasil impor · ${records.length}/46 KPw memiliki respons di browser ini.</p>${networkEquipment(records)}`;
   }
   const average = records.reduce((sum, record) => sum + record.score, 0) / records.length;
   return `${demoNotice}<div class="simulation-metrics">
     <div><span>KPw dinilai</span><strong>${records.length}</strong></div>
     <div><span>Rata-rata skor akhir</span><strong>${percent(average)}</strong></div>
     ${[6,5,4].map(ick => `<div><span>ICK ${ick}</span><strong>${records.filter(record => record.ick === ick).length}</strong></div>`).join('')}
-    </div><details class="survey-import"><summary>Rubrik skoring simulasi</summary>
+    </div>${networkEquipment(records)}<details class="survey-import"><summary>Rubrik skoring simulasi</summary>
     <p>Kesiapan sarpras ${percent(demo.weights[0])} + pelaksanaan simulasi ${percent(demo.weights[1])}. Jawaban “Sudah” memberi 50 poin persentase pada skor akhir. Jenis, tanggal, mitra, dan pelaporan DMR tetap ditampilkan sebagai informasi.</p>
     <p>ICK 6 di atas ${percent(demo.thresholds[0])}. ICK 5 mulai ${percent(demo.thresholds[1])} sampai ${percent(demo.thresholds[0])}. ICK 4 di bawah ${percent(demo.thresholds[1])}.</p>
     <ul>${demo.areas.map(area => `<li>${escape(area.name)} · ${percent(area.weight)}</li>`).join('')}</ul></details>`;
@@ -133,10 +165,13 @@ export function mountSurveyResults(host, office, {simulationOnly = false} = {}) 
       ${simulationOnly ? 'Buka hasil sarpras' : 'Buka status simulasi'} ↗</a></div>
     ${record?.sample ? demoNotice + scoreSummary(record) : ''}
     ${record ? `<p>Sumber · ${escape(record.source)}</p>` : '<p>Hasil survei 2026 belum tersedia untuk KPw ini.</p>'}
-    ${record ? groups.map(([label, first, last]) => {
+    ${record && !simulationOnly ? equipmentGallery(answers) : ''}
+    ${record && simulationOnly ? `<div class="survey-drill-banner">${photo('personnel')}<div><span>Pelaporan ke DMR</span><strong>${escape(answers[86] || 'Belum ada data')}</strong></div></div>` : ''}
+    ${record ? '<h3 class="survey-inventory-title">Rincian per kelompok</h3>' : ''}
+    ${record ? groups.map(([label, first, last, image]) => {
       const fields = questions.filter(question => question.id >= first && question.id <= last);
       const filled = fields.filter(({id}) => id === 2 || answers[id] != null).length;
-      return `<details class="survey-section" ${first === 81 ? 'open' : ''}><summary>${label} <small>${filled}/${fields.length} terisi</small></summary>
+      return `<details class="survey-section" ${first === 81 ? 'open' : ''}><summary>${image ? photo(image, 'survey-section-photo') : ''}<span>${label}<small>${filled}/${fields.length} butir terisi</small></span></summary>
         <dl class="survey-fields">${fields.map(({id, label}) => {
           const value = id === 2 ? office.name : answers[id];
           const score = id === 81 ? record.drillContribution : record.scores?.[id];
@@ -145,7 +180,7 @@ export function mountSurveyResults(host, office, {simulationOnly = false} = {}) 
             ? `<details><summary>Rubrik butir</summary><p>${escape(rubric.note)}</p>
                ${rubric.options.length ? `<ul>${rubric.options.map(([answer, points]) => `<li>${escape(answer)} · ${typeof points === 'number' ? percent(points) : escape(points)}</li>`).join('')}</ul>` : ''}</details>`
             : '';
-          return `<div class="survey-field" data-result="${id}"><dt>${escape(shortLabels[id] || label)}</dt>
+          return `<div class="survey-field" data-result="${id}"><dt>${escape(shortLabels[id] || inventoryLabel(label))}</dt>
             <dd class="${value == null ? 'survey-no-result' : ''}">${value == null ? '—' : escape(value).replace(/ \| /g, '<br>')}</dd>
             ${score == null ? '' : `<small>${id === 81 ? 'Kontribusi simulasi' : 'Nilai butir'} · ${percent(score)}</small>`}${details}</div>`;
         }).join('')}</dl></details>`;
