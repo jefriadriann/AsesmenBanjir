@@ -62,3 +62,9 @@
 @media (max-width: 800px) {
   .news-freshness { text-align: left; }
 }
+
+.news-headline .news-picture {height: auto; aspect-ratio: 16/9}
+.news-photo-credits {color: inherit; font-size: 11px; text-underline-offset: 2px}
+@media (max-width: 800px) {
+  .news-headline .news-picture {height: 100%; aspect-ratio: auto}
+}

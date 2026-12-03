@@ -66,11 +66,11 @@ document.querySelector('#app').innerHTML=`
 <div class="overview"><div class="overview-title">${i('globe')}<span>Jaringan nasional</span><small>5 wilayah</small></div><button class="metric" data-metric="all"><span class="metric-symbol total">${i('network')}</span><span class="metric-number">133</span><span class="metric-name">Total lokasi</span></button><button class="metric" data-metric="kpw"><span class="metric-symbol cyan">${i('landmark')}</span><span class="metric-number">46</span><span class="metric-name">KPw Bank Indonesia</span></button><button class="metric" data-metric="kas"><span class="metric-symbol amber">${i('vault')}</span><span class="metric-number">87</span><span class="metric-name">Kas titipan</span></button><button id="validation" class="validation-chip"><span></span>Lokasi belum diverifikasi ${i('arrow-up-right')}</button></div>
 <section class="explorer panel-hidden" aria-label="Peta dan direktori jaringan"><div class="explorer-top"><div class="view-title">${i('map')}<strong>Jaringan kas</strong><span class="view-title-separator"></span><span id="map-region-label">Seluruh Indonesia</span></div>
 <div class="news-watch-tools" aria-label="Berita dan pantauan peta">
-<button id="news-map-toggle" type="button" aria-pressed="false"><span class="watch-dot" aria-hidden="true"></span>Penanda berita</button>
+<button id="news-map-toggle" type="button" aria-pressed="false">${i('newspaper')}Penanda berita</button>
 <button id="watch-priority" type="button" aria-haspopup="dialog" aria-controls="watch-dialog">Prioritas Pantauan</button>
 <dialog id="watch-dialog" aria-labelledby="watch-heading">
 <div class="watch-heading"><h2 id="watch-heading">Prioritas Pantauan</h2><button id="watch-close" type="button" aria-label="Tutup Prioritas Pantauan">Tutup</button></div>
-<p>Hingga delapan lokasi banjir atau longsor dalam 72 jam terakhir, dengan dampak yang dilaporkan atau liputan dari beberapa penerbit. Tampilan nasional memberi ruang bagi tiap Korwil yang memiliki laporan. Perbesar peta untuk memusatkan pantauan pada area yang terlihat.</p>
+<p>Hingga 20 lokasi bencana dalam 72 jam terakhir. Penanda dipilih dari laporan berdampak, liputan beberapa penerbit, atau gempa signifikan dari BMKG.</p>
 <button id="watch-refresh" type="button">Perbarui berita</button><p id="watch-status" role="status"></p><div id="watch-results"></div>
 </dialog>
 </div>

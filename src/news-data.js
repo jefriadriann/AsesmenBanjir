@@ -20,9 +20,17 @@ export const NEWS_SOURCES = [
   {id: 'folkative', name: 'Folkative', domain: 'folkative.com', kind: 'Media sosial · situs editorial'},
   {id: 'ussfeed', name: 'USS Feed', domain: 'ussfeed.com', kind: 'Media sosial · situs editorial'},
 ];
+export const BMKG_SOURCE = {id: 'bmkg', name: 'BMKG', domain: 'bmkg.go.id', kind: 'Sumber resmi'};
 export const NEWS_TOPICS = [
-  {id: 'flood', label: 'Banjir', pattern: /\b(?:banjir|pascabanjir|kebanjiran|rob|terendam|flood(?:s|ed|ing)?)\b/i},
+  {id: 'flood', label: 'Banjir', pattern: /\b(?:banjir|pascabanjir|kebanjiran|rob|flood(?:s|ed|ing)?)\b/i},
   {id: 'landslide', label: 'Tanah longsor', pattern: /\b(?:longsor|pascalongsor|kelongsoran|landslides?|mudslides?)\b/i},
+  {id: 'earthquake', label: 'Gempa bumi', pattern: /\b(?:gempa(?:\s+bumi)?|earthquakes?)\b/i},
+  {id: 'volcano', label: 'Erupsi gunung api', pattern: /\b(?:erupsi|awan panas guguran|gunung\s+\w+\s+meletus|volcanic eruption)\b/i},
+  {id: 'tsunami', label: 'Tsunami', pattern: /\btsunami\b/i},
+  {id: 'storm', label: 'Badai dan angin ekstrem', pattern: /\b(?:puting beliung|angin kencang|siklon tropis|badai tropis)\b/i},
+  {id: 'wildfire', label: 'Kebakaran hutan dan lahan', pattern: /\b(?:karhutla|kebakaran (?:hutan|lahan|gambut)|wildfires?)\b/i},
+  {id: 'drought', label: 'Kekeringan', pattern: /\b(?:kekeringan|krisis air bersih|drought)\b/i},
+  {id: 'coastal', label: 'Gelombang ekstrem dan abrasi', pattern: /\b(?:gelombang (?:tinggi|ekstrem)|ombak besar|abrasi)\b/i},
 ];
 export function classifyNews(value) {
   const headline = value.replace(/\bbanjir\s+(?:promo|diskon|hadiah|pujian|kritik|komentar|dukungan|orderan|pesanan|cuan|bonus|ucapan|gol|investasi|job|cetak)\b/gi, '');
@@ -53,17 +61,28 @@ function namesOldEvent(title, publishedAt) {
   return Boolean(trailingYear && published.getTime() - Date.UTC(Number(trailingYear[1]) + 1, 0, 1) >= 14 * 86400000);
 }
 
+const infrastructure = /\b(?:jembatan|jalan|tanggul)\b.{0,55}\b(?:putus|ambruk|ambles|roboh|jebol)\b/i;
+const communityImpact = /\b(?:(?:rusak(?:kan)?|hancurkan|terjang|timbun)\s+(?:\d+\s+)?(?:rumah|permukiman|desa)|tewas|meninggal|hilang|tertimbun|terisolasi|mengungsi|diungsikan|dievakuasi|korban jiwa|(?:rumah|permukiman|desa|warga|keluarga)\b.{0,30}\b(?:rusak|roboh|hanyut|terendam|terdampak))\b/i;
+const magnitude = title => Number(title.match(/\b(?:magnitudo|mag(?:nitudo)?\.?|M)\s*([3-9](?:[.,]\d+)?)\b/i)?.[1].replace(',', '.'));
+const hazardAction = /\b(?:guncang|mengguncang|diguncang|dirasakan|meletus|semburkan|memuntahkan|membakar|hangus|merusak|porak-poranda|tertutup abu vulkanik|(?:gunung\s+\w+\s+)?kembali erupsi|ditetapkan tanggap darurat|kekeringan meluas|sumur mengering)\b/i;
+
 export function classifyIncident(title = '', publishedAt, url = '') {
+  title = title.replace(/\b(?:tidak|tak|tanpa)\s+(?:berpotensi\s+)?tsunami\b/gi, '');
   const topics = classifyNews(title);
   if (!topics.length || factCheck.test(title) || /\/(?:cek-fakta|fact-check|factcheck|hoaks)(?:[/?#-]|$)/i.test(url) || namesOldEvent(title, publishedAt)
     || retrospective.test(title) || hypothetical.test(title)) return null;
 
   // A headline about preparations can still describe an actual impact, e.g.
   // “Siapkan bantuan untuk 300 warga terdampak banjir”.
-  const hasImpact = impact.test(title);
-  if (prevention.test(title) && !hasImpact) return null;
-  if (!hasImpact && !occurrence.test(title) && !eventHeadline.test(title)) return null;
-  return {topics, impact: largeImpact.test(title) ? 2 : hasImpact ? 1 : 0};
+  if (infrastructure.test(title) && !communityImpact.test(title)
+    && !/\bbanjir bandang\b/i.test(title)) return null;
+  const hasImpact = impact.test(title) || communityImpact.test(title);
+  const quakeMagnitude = topics.includes('earthquake') ? magnitude(title) : NaN;
+  const significantQuake = quakeMagnitude >= 5;
+  if (prevention.test(title) && !hasImpact && !significantQuake) return null;
+  if (!hasImpact && !significantQuake && !hazardAction.test(title)
+    && !occurrence.test(title) && !eventHeadline.test(title)) return null;
+  return {topics, impact: largeImpact.test(title) ? 2 : hasImpact || significantQuake ? 1 : 0};
 }
 
 export function comparePublicationDate(a, b) {
@@ -85,24 +104,30 @@ export function filterNews(items, {query = '', topic = 'all', source = 'all'} = 
     (!search || `${article.title} ${article.summary} ${article.source}`.toLowerCase().includes(search)));
 }
 export function selectHeadlines(items, count = 3) {
-  const ranked = [...items].sort(compareNewsArticles);
-  const selected = [], sources = new Set();
-  const add = item => {
-    if (!item || selected.length >= count || selected.includes(item)) return;
-    selected.push(item);
-    sources.add(item.sourceId || item.source);
+  const latest = Math.max(...items.filter(item => !item.stale).map(item => Date.parse(item.publishedAt)).filter(Number.isFinite));
+  const score = item => {
+    const fresh = latest - Date.parse(item.publishedAt) <= 24 * 3600000;
+    const significantBulletin = item.sourceId === 'bmkg' && (magnitude(item.title) >= 5.5 || item.impact === 2);
+    return (item.impact ?? 0) * 2 + (fresh ? 2 : 0) + (fresh && significantBulletin ? 3 : 0);
   };
-  for (const {id} of NEWS_TOPICS) {
-    const fresh = ranked.find(item => !item.stale && item.topics?.includes(id));
-    add(fresh || ranked.find(item => item.topics?.includes(id)));
+  const ranked = [...items].sort((a, b) => Number(Boolean(a.stale)) - Number(Boolean(b.stale))
+    || score(b) - score(a) || comparePublicationDate(a, b));
+  const selected = [], topics = new Set(), titles = new Set();
+  for (const item of ranked.filter(item => !item.stale)) {
+    if (selected.length >= count) break;
+    const title = item.title.toLocaleLowerCase('id').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    if (titles.has(title) || selected.includes(item)) continue;
+    if (item.topics?.every(topic => topics.has(topic))) continue;
+    selected.push(item);
+    titles.add(title);
+    item.topics?.forEach(topic => topics.add(topic));
   }
   for (const item of ranked) {
-    if (!sources.has(item.sourceId || item.source)) add(item);
     if (selected.length >= count) break;
-  }
-  for (const item of ranked) {
-    if (selected.length >= count) break;
-    add(item);
+    const title = item.title.toLocaleLowerCase('id').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    if (titles.has(title)) continue;
+    selected.push(item);
+    titles.add(title);
   }
   return selected;
 }

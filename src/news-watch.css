@@ -18,25 +18,18 @@
 }
 .news-watch-tools button:hover { background: #2b4866; }
 .news-watch-tools button:disabled { opacity: .6; cursor: wait; }
-.news-watch-tools button[aria-pressed="true"] { border-color: #facc15; color: #fde68a; }
-.watch-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: #facc15;
-}
+.news-watch-tools button[aria-pressed="true"] { border-color: #69d9e4; color: #a8f0f5; }
+#news-map-toggle svg {width: 14px; height: 14px; margin-right: 6px}
 .news-city-marker {
   display: grid;
   place-items: center;
-  background: #facc15;
-  color: #292009;
-  border: 2px solid #fff3ab;
-  border-radius: 50% 50% 50% 5px;
+  background: #10384d;
+  color: #e1fbff;
+  border: 2px solid #79dde9;
+  border-radius: 9px 9px 9px 3px;
   box-shadow: 0 2px 6px #000b;
-  font: bold 19px/1 system-ui, sans-serif;
 }
+.news-city-marker-major { background: #672a37; border-color: #ff9a9a; color: #fff2f1; }
 .news-city-marker:focus-visible { outline: 3px solid white; outline-offset: 2px; }
 #watch-dialog {
   box-sizing: border-box;
@@ -59,7 +52,7 @@
 .watch-articles li + li { margin-top: 8px; }
 .watch-articles small { display: block; font-size: .75rem; }
 #watch-dialog a, .watch-popup a {
-  color: #fde68a;
+  color: #a8f0f5;
   overflow-wrap: anywhere;
   text-decoration: underline;
 }

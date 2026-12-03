@@ -43,7 +43,7 @@ test('filters only flood and landslide with publisher and keyword combinations',
 test('three headlines cover floods and landslides, diversify publishers and handle fewer than three results', () => {
   const item = (title, sourceId, hour, topics = ['flood']) => ({title, sourceId, topics, publishedAt: `2026-11-17T0${hour}:00:00Z`});
   const items = [item('Longsor A', 'ap', 7, ['landslide']), item('Flood A', 'cnn', 6), item('Flood B', 'cnn', 5), item('Flood C', 'metro', 4), item('Flood D', 'antara', 3)];
-  assert.deepEqual(selectHeadlines(items).map(item => item.title), ['Flood A', 'Longsor A', 'Flood C']);
+  assert.deepEqual(selectHeadlines(items).map(item => item.title), ['Longsor A', 'Flood A', 'Flood B']);
   assert.equal(selectHeadlines(items.slice(0, 2)).length, 2);
   assert.deepEqual(selectHeadlines([]), []);
   assert.equal(selectHeadlines(items.filter(item => item.sourceId === 'cnn')).length, 2);
@@ -100,7 +100,7 @@ test('simultaneous refresh requests reuse one feed load and duplicate story URLs
   };
   const load = createNewsLoader({fetcher, now: () => Date.parse('2026-11-18T05:00:00Z')});
   const [a, b] = await Promise.all([load(), load({force: true})]);
-  assert.equal(requests, NEWS_SOURCES.length + 3);
+  assert.equal(requests, NEWS_SOURCES.length * 3 + 3 + 2);
   assert.equal(a.items.length, NEWS_SOURCES.length);
   assert.deepEqual(a, b);
 });
@@ -148,7 +148,6 @@ test('rejects preparedness and forecasts without discarding reports of confirmed
     'Siapkan Bantuan untuk 300 Warga Terdampak Banjir di Aceh',
     'Banjir melanda Semarang, 3 rumah terendam',
     'Longsor timbun dua rumah di Bogor',
-    'Jembatan Putus akibat Longsor di Cianjur',
     'Pascabanjir di Aceh, warga mulai membersihkan rumah',
   ]) assert.ok(classifyIncident(title), title);
 });
@@ -177,4 +176,34 @@ test('fact checks and old event years are excluded even if published today', () 
   assert.ok(classifyIncident('Banjir di Aceh, 300 rumah terendam, terparah sejak 2025', date));
   assert.ok(classifyIncident('Longsor di Sibolga pada 31 Desember 2025, rumah tertimbun',
     '2026-01-03T05:00:00Z'));
+});
+
+test('distinguishes reported disasters from isolated infrastructure damage and potential hazards', () => {
+  for (const title of [
+    'Jembatan putus di Cianjur',
+    'Jembatan putus akibat longsor di Cianjur',
+    'BMKG ingatkan potensi gelombang tinggi',
+    'Banjir diskon akhir tahun',
+  ]) assert.equal(classifyIncident(title), null, title);
+  for (const title of [
+    'Banjir bandang terjang Cianjur, jembatan putus',
+    'Gempa M5,5 guncang Pariaman, tidak berpotensi tsunami',
+    'Erupsi Semeru, desa tertutup abu vulkanik',
+    'Puting beliung rusak 18 rumah di Demak',
+    'Kebakaran hutan melanda kawasan gambut Riau',
+  ]) assert.ok(classifyIncident(title), title);
+  assert.deepEqual(classifyIncident('Gempa M5,5 guncang Pariaman, tidak berpotensi tsunami').topics, ['earthquake']);
+});
+
+test('official felt earthquakes keep the measured epicentre and surface in highlights', async () => {
+  const time = Date.parse('2026-12-03T04:00:00Z');
+  const event = {DateTime: '2026-12-02T22:00:00Z', Magnitude: '5.5', Coordinates: '-0.76,99.71',
+    Wilayah: 'Pusat gempa berada di laut 50 km barat Pariaman', Dirasakan: 'III Kota Padang'};
+  const fetcher = async url => new Response(url.includes('gempadirasakan.json')
+    ? JSON.stringify({Infogempa: {gempa: [event, {...event, Magnitude: '3.1'}]}})
+    : rss(''));
+  const result = await createNewsLoader({fetcher, now: () => time})();
+  assert.equal(result.items.length, 1);
+  assert.deepEqual(result.items[0].coords, [-0.76, 99.71]);
+  assert.equal(selectHeadlines(result.items)[0].sourceId, 'bmkg');
 });

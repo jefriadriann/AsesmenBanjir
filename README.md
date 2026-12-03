@@ -152,15 +152,15 @@ BASE_URL=http://localhost:3001 PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs n
 Jalankan preview terlebih dahulu dengan `npm run preview -- --port 3001 --strictPort`. Suite memakai fixture berita dan tidak membuktikan koneksi ANTARA live. Vercel mendeteksi handler `api/news.js` bersama build Vite; deploy production mengikuti integrasi Git proyek yang tersambung ke `main`.
 
 
-## Berita banjir dan tanah longsor
+## Berita kebencanaan
 
-Feed mencakup 18 sumber, termasuk BNPB, media nasional dan daerah, serta artikel situs editorial Folkative dan USS Feed yang ditemukan di indeks Google News. Nama akun, unggahan, dan metrik engagement dari Instagram, TikTok, atau X tidak diambil. Judul disaring untuk laporan kejadian banjir (termasuk rob) dan longsor. Imbauan, potensi, latihan, persiapan tanpa dampak yang sudah terjadi, cek fakta, klarifikasi, dan publikasi ulang kejadian tahun lampau dikeluarkan. Laporan dengan korban, pengungsian, akses terputus, atau dampak skala besar diutamakan. Kurasi berdasarkan teks judul, sehingga rincian dampak yang hanya ada di isi artikel mungkin tidak terbaca.
+Feed mencakup 18 sumber, termasuk BNPB, media nasional dan daerah, serta artikel situs editorial Folkative dan USS Feed yang ditemukan di indeks Google News. Nama akun, unggahan, dan metrik engagement dari Instagram, TikTok, atau X tidak diambil. Judul disaring untuk sembilan topik bencana. Feed BMKG menambahkan gempa dirasakan bermagnitudo minimal 5 atau intensitas minimal IV MMI beserta titik pusatnya. Imbauan, potensi, latihan, persiapan tanpa dampak yang sudah terjadi, cek fakta, klarifikasi, dan publikasi ulang kejadian tahun lampau dikeluarkan. Laporan dengan korban, pengungsian, atau dampak skala besar diutamakan. Kerusakan jalan dan jembatan saja tidak cukup, kecuali laporan menyebut banjir bandang. Kurasi berdasarkan teks judul, sehingga rincian dampak yang hanya ada di isi artikel mungkin tidak terbaca.
 
 ANTARA, CNN Indonesia, dan detik mengambil RSS langsung serta hasil indeks. Sumber lain memakai indeks RSS per domain dengan pemeriksaan penerbit. URL dan judul yang sama dari penerbit yang sama digabung, dengan RSS langsung didahulukan agar metadata titik penerbit tetap tersedia. Artikel berumur lebih dari 14 hari disaring ketika snapshot baru dibuat. Hasil dibatasi hingga 300 artikel per snapshot berdasarkan ketersediaan indeks. Halaman menampilkan tiga headline lintas topik dan sumber, lalu mengurutkan berita lainnya berdasarkan waktu terbit terbaru dengan pemuatan bertahap. Waktu terbit artikel terbaru dan waktu feed terakhir berhasil dicek ditampilkan terpisah.
 
 Snapshot API berlaku **30 menit**. Browser menyegarkan berita sesuai `nextRefreshAt` saat halaman berita atau fitur berita di peta aktif. Saat tab kembali aktif, data yang sudah kedaluwarsa dimuat lagi. Tombol Perbarui meminta snapshot baru. Bila pengambilan gagal, salinan terakhir tetap ditandai dan percobaan ulang dijadwalkan lima menit kemudian. Refresh membutuhkan halaman aktif atau permintaan baru dan tidak menggunakan cron.
 
-Backend perlu HTTPS ke `www.antaranews.com`, `www.cnnindonesia.com`, `news.detik.com`, dan `news.google.com`. Pengujian lokal menggunakan fixture untuk parser, filter, refresh, dan UI. Cakupan artikel langsung mengikuti hasil feed dan indeks saat situs dijalankan.
+Backend perlu HTTPS ke `www.antaranews.com`, `www.cnnindonesia.com`, `news.detik.com`, `news.google.com`, dan `data.bmkg.go.id`. Pengujian lokal menggunakan fixture untuk parser, filter, refresh, dan UI. Cakupan artikel langsung mengikuti hasil feed dan indeks saat situs dijalankan.
 
 ## Layer prakiraan curah hujan CHIRPS3-GEFS
 
@@ -203,9 +203,9 @@ Regresi browser: `BASE_URL=http://localhost:3002 PLAYWRIGHT_MODULE=/path/to/play
 
 ## Penanda berita dan Prioritas Pantauan
 
-**Penanda berita** aktif saat peta dibuka. Sakelar ini bisa mematikan atau menampilkan lagi pin kuning. Koordinat dari RSS penerbit diutamakan. Bila kosong, judul dicocokkan dengan nama kota atau provinsi di daftar wilayah. Pin tanpa koordinat sumber ditampilkan di titik acuan kota atau kabupaten yang disebut, atau ibu kota untuk laporan tingkat provinsi. Popup menandai pin sebagai wilayah perkiraan. Artikel tanpa lokasi yang cocok tetap tersedia di menu **Berita kebencanaan**. Panel berita berada di dalam bingkai peta. Judul dan tombol tutup tetap terlihat saat daftar sumber, waktu terbit (WIB), dan tautan artikel digulir.
+**Penanda berita** aktif saat peta dibuka. Sakelar ini bisa mematikan atau menampilkan lagi pin berita. Koordinat dari BMKG dan RSS penerbit diutamakan. Bila kosong, judul dicocokkan dengan nama kota atau provinsi di daftar wilayah. Pin tanpa koordinat sumber ditampilkan di titik acuan kota atau kabupaten yang disebut, atau ibu kota untuk laporan tingkat provinsi. Popup menandai pin sebagai wilayah perkiraan. Artikel tanpa lokasi yang cocok tetap tersedia di menu **Berita kebencanaan**. Panel berita berada di dalam bingkai peta. Judul dan tombol tutup tetap terlihat saat daftar sumber, waktu terbit (WIB), dan tautan artikel digulir.
 
-**Prioritas Pantauan** merangkum wilayah yang disebut dalam berita banjir dan tanah longsor. Urutan mendahulukan jumlah butir sarpras KPw setempat yang tercatat kurang atau tidak tersedia, kemudian waktu berita terbaru. Data kosong tetap ditampilkan sebagai belum tersedia. Daftar ini membantu tindak lanjut dan tidak menetapkan lokasi kejadian atau tingkat risiko banjir.
+**Prioritas Pantauan** merangkum wilayah yang disebut dalam berita kebencanaan. Urutan mendahulukan jumlah butir sarpras KPw setempat yang tercatat kurang atau tidak tersedia, kemudian waktu berita terbaru. Data kosong tetap ditampilkan sebagai belum tersedia. Daftar ini membantu tindak lanjut dan tidak menetapkan lokasi kejadian atau tingkat risiko banjir.
 
 Peta dan menu berita berbagi cache dan jadwal refresh. Jika sumber gagal saat diperbarui, salinan terakhir tetap tersedia dan diberi keterangan.
 
@@ -215,7 +215,7 @@ Garis tipis pada peta menghubungkan KPw ke kas titipan berdasarkan kolom induk d
 
 Tombol **Korwil** di atas skala peta bisa diciutkan tanpa menghapus pilihan. Lingkup Korwil berlaku pada titik dan garis jaringan, pin berita, serta Prioritas Pantauan. Pin dengan koordinat penerbit yang terlalu jauh dari referensi wilayah atau dekat batas antarkorwil tetap tersedia dalam tampilan **Semua**.
 
-Penanda berita dan Prioritas Pantauan memuat hingga delapan lokasi dengan laporan banjir atau longsor yang terbit dalam 72 jam terakhir. Satu laporan dengan dampak nyata bisa masuk, atau beberapa judul berbeda dari penerbit independen. Dampak besar lalu jumlah penerbit membantu menentukan urutan. Tampilan nasional mendahulukan satu titik per Korwil yang memiliki laporan layak sebelum mengisi slot tersisa. Saat zoom mendekat, pemilihan dilakukan di area peta yang terlihat, tetap mengikuti filter Korwil. Berita Aceh juga dicari melalui Serambi Indonesia dan AJNN. Laporan lain tetap tersedia di menu berita.
+Penanda berita dan Prioritas Pantauan memuat hingga 20 lokasi dengan laporan bencana yang terbit dalam 72 jam terakhir. Satu laporan dengan dampak nyata bisa masuk, atau beberapa judul berbeda dari penerbit independen. Dampak besar lalu jumlah penerbit membantu menentukan urutan. Tampilan nasional mendahulukan satu titik per Korwil yang memiliki laporan layak sebelum mengisi slot tersisa. Saat zoom mendekat, pemilihan dilakukan di area peta yang terlihat, tetap mengikuti filter Korwil. Berita Aceh juga dicari melalui Serambi Indonesia dan AJNN. Laporan lain tetap tersedia di menu berita.
 
 ### Ringkasan kantor BI
 

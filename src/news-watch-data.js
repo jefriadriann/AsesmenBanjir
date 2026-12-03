@@ -1,9 +1,9 @@
-import {compareNewsArticles, NEWS_SOURCES} from './news-data.js';
+import {compareNewsArticles, NEWS_SOURCES, NEWS_TOPICS} from './news-data.js';
 import {newsPoint} from './news-location.js';
 import {extraCities, extraCityRegion, provinceCapitals, nearbyNewsRegion} from './news-areas.js';
 import {floodSummary} from './flood-readiness.js';
 
-const isWatchArticle = article => article.topics?.some(topic => topic === 'flood' || topic === 'landslide');
+const isWatchArticle = article => article.topics?.some(topic => NEWS_TOPICS.some(item => item.id === topic));
 const normalize = value => String(value ?? '').normalize('NFC').toLocaleLowerCase('id')
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
@@ -115,7 +115,7 @@ export function groupPublisherPoints(articles) {
   const points = new Map();
   for (const article of articles) {
     const url = safeArticleUrl(article.url);
-    const coords = article.via === 'RSS' && Array.isArray(article.coords)
+    const coords = (article.via === 'RSS' || article.sourceId === 'bmkg') && Array.isArray(article.coords)
       && article.coords.length === 2 && newsPoint(...article.coords);
     if (!coords || !url || !Number.isFinite(Date.parse(article.publishedAt))) continue;
     const key = coords.join(',');
@@ -147,7 +147,7 @@ export function groupNewsPoints(articles, areas, references = []) {
   return [...direct, ...fallback.values()];
 }
 
-const MAX_ALERTS = 8;
+const MAX_ALERTS = 20;
 const ALERT_WINDOW_MS = 72 * 60 * 60 * 1000;
 const alertKey = article => normalize(article.title);
 

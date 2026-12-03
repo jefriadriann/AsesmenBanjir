@@ -98,10 +98,10 @@ test('alerts accept recent confirmed damage or independent coverage and cap repe
   const points = [
     {key: 'one', articles: [major, ...Array.from({length: 4}, (_, i) => ({...major, title: `Longsor Bogor ${i}`}))]},
     {key: 'duplicate', articles: [{...major, url: 'https://example.com/duplicate'}]},
-    ...Array.from({length: 7}, (_, i) => ({key: `other${i}`, articles: [{...major, title: `Banjir di lokasi ${i}`}]})),
+    ...Array.from({length: 23}, (_, i) => ({key: `other${i}`, articles: [{...major, title: `Banjir di lokasi ${i}`}]})),
   ];
   const alerts = selectMapAlerts(points);
-  assert.equal(alerts.length, 8);
+  assert.equal(alerts.length, 20);
   assert.equal(alerts[0].articles.length, 2);
   assert.equal(alerts.some(point => point.key === 'duplicate'), false);
 });
@@ -125,13 +125,13 @@ test('local reports identify Lhokseumawe and Aceh Utara separately and prioritiz
 });
 
 test('national alerts reserve places for regions with eligible reports', () => {
-  const points = Array.from({length: 10}, (_, index) => ({
+  const points = Array.from({length: 22}, (_, index) => ({
     key: `aceh-${index}`, region: 'Sumatera', articles: [{...story(`Banjir Aceh lokasi ${index}`, String(index)), impact: 2}],
   }));
   points.push({key: 'jabar', region: 'Jawa', articles: [{...story('Longsor Bandung, dua rumah rusak', 'jabar'), impact: 1}]});
   assert.equal(selectMapAlerts(points).some(point => point.key === 'jabar'), false);
   const national = selectMapAlerts(points, true);
-  assert.equal(national.length, 8);
+  assert.equal(national.length, 20);
   assert.ok(national.some(point => point.key === 'jabar'));
 });
 

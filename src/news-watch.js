@@ -3,6 +3,8 @@ import {groupNewsPoints, isRecentIncident, matchNewsCities, rankNewsWatch, selec
 import {newsRegionReferences} from './news-areas.js';
 import './news-watch.css';
 
+const newsGlyph = '<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z M13 8h3 M13 12h3 M8 16h8"/><path d="M8 8h2v4H8z"/></svg>';
+
 const formatDate = new Intl.DateTimeFormat('id-ID', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta',
 });
@@ -94,7 +96,7 @@ export function mountNewsWatch({map, locations, readiness, onActive}) {
         if (matches.length) articles.append(element('h4', area.name), articleList(matches));
       }
     } else {
-      if (!areas.length) articles.append(element('p', 'Koordinat dicantumkan oleh penerbit.'));
+      if (!areas.length) articles.append(element('p', point.articles.some(article => article.sourceId === 'bmkg') ? 'Titik pusat gempa dari BMKG.' : 'Koordinat dicantumkan oleh penerbit.'));
       articles.append(articleList(point.articles));
     }
     info.classList.remove('hidden');
@@ -151,7 +153,8 @@ export function mountNewsWatch({map, locations, readiness, onActive}) {
       card.append(element('h3', names.join(' / ') || 'Titik laporan penerbit'));
       if (point.coverage > 1) card.append(element('p', `Diliput ${point.coverage} penerbit`));
       card.append(articleList(point.articles));
-      const offices = new Map(related.flatMap(city => city.offices).map(item => [item.office.id, item]));
+      const floodRelated = point.articles.some(article => article.topics.includes('flood') || article.topics.includes('landslide'));
+      const offices = new Map(floodRelated ? related.flatMap(city => city.offices).map(item => [item.office.id, item]) : []);
       for (const {office, summary} of offices.values()) {
         const readinessLink = element('a', `KPw ${office.name}`);
         readinessLink.href = `#sarpras/${encodeURIComponent(office.id)}`;
@@ -202,7 +205,8 @@ export function mountNewsWatch({map, locations, readiness, onActive}) {
         pane: 'newsCities',
         title: label,
         icon: L.divIcon({
-          className: 'news-city-marker', html: '<span aria-hidden="true">▤</span>',
+          className: 'news-city-marker' + ((point.articles[0].impact ?? 0) >= 2 ? ' news-city-marker-major' : ''),
+          html: newsGlyph,
           iconSize: [28, 28], iconAnchor: [14, 28],
         }),
       });
