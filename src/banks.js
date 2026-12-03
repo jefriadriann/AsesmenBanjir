@@ -8,6 +8,8 @@ export function bankBrand(location){
  [/rakyat indonesia|rakyta indonesia|rankyat indonesia|\bbri\b/,'bri','Bank Rakyat Indonesia'],
  [/negara indonesia|\bbni\b/,'bni','Bank Negara Indonesia'],
  [/mandiri/,'mandiri','Bank Mandiri'],
+ [/bank aceh|bpd aceh/,'bank-bpd-aceh','Bank Aceh Syariah'],
+ [/bank bengkulu|bpd bengkulu/,'bank-bengkulu','Bank Bengkulu'],
  [/kaltim|kaltara/,'bank-pembangunan-daerah-kaltim-dan-kaltara','Bank Kaltimtara'],
  [/kalbar/,'bank-bpd-kalbar','Bank Kalbar'],
  [/kalsel/,'bank-bpd-kalsel','Bank Kalsel'],

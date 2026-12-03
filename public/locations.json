@@ -1999,7 +1999,7 @@
     "region": "Sumatera",
     "kpw": "Bengkulu",
     "name": "Mukomuko",
-    "bank": "BPD KC Mukomuko",
+    "bank": "Bank Bengkulu KC Mukomuko",
     "plafond": 150000000000,
     "coords": null,
     "status": "not_found",
@@ -2023,9 +2023,10 @@
     "sourceUrl": "https://mbankingdev.bankbengkulu.co.id/lihatisimenu/24",
     "submissionStatus": "Perlu diperiksa",
     "submissionNotes": "Kandidat BPD adalah Bank Bengkulu. Direktori peta lain memberi titik yang jatuh di Manna. Pengelola perlu konfirmasi.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=BPD%20KC%20Mukomuko%20Mukomuko%20Indonesia",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Bengkulu%20KC%20Mukomuko%20Mukomuko%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
-    "legacyCoordinateStatus": "approximate"
+    "legacyCoordinateStatus": "approximate",
+    "bankAttribution": "Kandidat pengelola · perlu konfirmasi"
   },
   {
     "id": "KT-006",
@@ -2075,28 +2076,43 @@
     "name": "Kuala Tungkal",
     "bank": "BNI",
     "plafond": 150000000000,
-    "coords": null,
-    "status": "not_found",
+    "coords": [
+      -0.8147444,
+      103.4609135
+    ],
+    "status": "needs_confirmation",
     "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "missing",
+    "coordinateAccuracy": "submitted_office",
     "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/way/1043305409",
+        "note": "Bangunan BNI Kuala Tungkal pada OpenStreetMap. Perlu dicocokkan dengan alamat cabang dari BNI."
+      },
+      {
+        "url": "https://bniexperience.bni.co.id/lokasi/cabang/208",
+        "note": "Rujukan sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "not_found",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Alamat dari direktori resmi BNI. Pin numerik cabang belum terverifikasi."
+      "status": "needs_confirmation",
+      "reviewScope": "Kandidat direktori peta; gedung pengelola perlu dikonfirmasi.",
+      "sourceStatus": "Perlu konfirmasi",
+      "notes": "Bangunan BNI Kuala Tungkal pada OpenStreetMap. Perlu dicocokkan dengan alamat cabang dari BNI."
     },
     "legacyCityCoords": [
       -0.82,
       103.46
     ],
-    "submittedOfficeCoords": null,
+    "submittedOfficeCoords": [
+      -0.8147444,
+      103.4609135
+    ],
     "city": "",
     "address": "Jl. Merdeka No. 45, Tungkal IV Desa, Kuala Tungkal, Tanjung Jabung Barat",
-    "sourceUrl": "https://bniexperience.bni.co.id/lokasi/cabang/208",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Alamat dari direktori resmi BNI. Pin numerik cabang belum terverifikasi.",
+    "sourceUrl": "https://www.openstreetmap.org/way/1043305409",
+    "submissionStatus": "Perlu konfirmasi",
+    "submissionNotes": "Bangunan BNI Kuala Tungkal pada OpenStreetMap. Perlu dicocokkan dengan alamat cabang dari BNI.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=BNI%20Kuala%20Tungkal%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
@@ -2349,28 +2365,43 @@
     "name": "Sumenep",
     "bank": "BRI Cabang Sumenep",
     "plafond": 200000000000,
-    "coords": null,
-    "status": "not_found",
+    "coords": [
+      -7.0180384,
+      113.8647849
+    ],
+    "status": "needs_confirmation",
     "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "missing",
+    "coordinateAccuracy": "submitted_office",
     "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/way/1356799188",
+        "note": "Bangunan berlabel BRI di pusat Sumenep pada OpenStreetMap. Status sebagai KC pengelola perlu dikonfirmasi."
+      },
+      {
+        "url": "https://lokari.id/bank-bri-kantor-cabang-sumenep_YQxwQz8MR8",
+        "note": "Rujukan sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "not_found",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Beberapa listing BRI di kabupaten yang sama menunjuk unit atau lokasi berbeda. Perlu pin KC Sumenep."
+      "status": "needs_confirmation",
+      "reviewScope": "Kandidat direktori peta; gedung pengelola perlu dikonfirmasi.",
+      "sourceStatus": "Perlu konfirmasi",
+      "notes": "Bangunan berlabel BRI di pusat Sumenep pada OpenStreetMap. Status sebagai KC pengelola perlu dikonfirmasi."
     },
     "legacyCityCoords": [
       -7.01,
       113.86
     ],
-    "submittedOfficeCoords": null,
+    "submittedOfficeCoords": [
+      -7.0180384,
+      113.8647849
+    ],
     "city": "",
     "address": "Sumenep, Jawa Timur",
-    "sourceUrl": "https://lokari.id/bank-bri-kantor-cabang-sumenep_YQxwQz8MR8",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Beberapa listing BRI di kabupaten yang sama menunjuk unit atau lokasi berbeda. Perlu pin KC Sumenep.",
+    "sourceUrl": "https://www.openstreetmap.org/way/1356799188",
+    "submissionStatus": "Perlu konfirmasi",
+    "submissionNotes": "Bangunan berlabel BRI di pusat Sumenep pada OpenStreetMap. Status sebagai KC pengelola perlu dikonfirmasi.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=BRI%20Cabang%20Sumenep%20Sumenep%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
@@ -3157,28 +3188,39 @@
     "name": "Tobelo",
     "bank": "BRI KC Tobelo",
     "plafond": 150000000000,
-    "coords": null,
-    "status": "not_found",
+    "coords": [
+      1.7156,
+      128.01011
+    ],
+    "status": "needs_confirmation",
     "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "missing",
+    "coordinateAccuracy": "submitted_office",
     "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.semuabis.com/bank-bri-kc-tobelo-0924-2623886",
+        "note": "Direktori Semuabis mencantumkan koordinat dan nama Bank BRI KC Tobelo."
+      }
+    ],
     "coordinateReview": {
-      "status": "not_found",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Ejaan bank dikoreksi."
+      "status": "needs_confirmation",
+      "reviewScope": "Kandidat direktori peta; gedung pengelola perlu dikonfirmasi.",
+      "sourceStatus": "Perlu konfirmasi",
+      "notes": "Direktori Semuabis mencantumkan koordinat dan nama Bank BRI KC Tobelo."
     },
     "legacyCityCoords": [
       1.73,
       128.01
     ],
-    "submittedOfficeCoords": null,
+    "submittedOfficeCoords": [
+      1.7156,
+      128.01011
+    ],
     "city": "",
     "address": "Jl. Raya Trans Halmahera, Gosoma, Tobelo, Halmahera Utara",
     "sourceUrl": "https://www.semuabis.com/bank-bri-kc-tobelo-0924-2623886",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Ejaan bank dikoreksi.",
+    "submissionStatus": "Perlu konfirmasi",
+    "submissionNotes": "Direktori Semuabis mencantumkan koordinat dan nama Bank BRI KC Tobelo.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=PT%20Bank%20Rankyat%20Indonesia%20KC%20Tobelo%20Tobelo%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
@@ -3331,7 +3373,7 @@
     "region": "Sulampua",
     "kpw": "Papua",
     "name": "Biak",
-    "bank": "",
+    "bank": "Bank Mandiri",
     "plafond": null,
     "coords": null,
     "status": "not_found",
@@ -3355,9 +3397,10 @@
     "sourceUrl": "https://www.bi.go.id/id/publikasi/laporan/Documents/11_LPI2017_BAB9.pdf",
     "submissionStatus": "Perlu diperiksa",
     "submissionNotes": "Laporan BI 2017 menunjuk Bank Mandiri. Belum ada konfirmasi cabang pengelola terkini.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Biak%20Indonesia",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Mandiri%20Biak%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
-    "legacyCoordinateStatus": "approximate"
+    "legacyCoordinateStatus": "approximate",
+    "bankAttribution": "Pengelola pada rujukan terdahulu · status terkini perlu konfirmasi"
   },
   {
     "id": "KT-042",
@@ -3543,28 +3586,43 @@
     "name": "Waikabubak",
     "bank": "BPD NTT KC WAIKABUBAK",
     "plafond": 200000000000,
-    "coords": null,
-    "status": "not_found",
+    "coords": [
+      -9.6341125,
+      119.412556
+    ],
+    "status": "needs_confirmation",
     "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "missing",
+    "coordinateAccuracy": "submitted_office",
     "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/node/1668158823",
+        "note": "Titik Bank NTT di Jalan Malada, Waikabubak, pada OpenStreetMap. Cocokkan dengan kantor pengelola."
+      },
+      {
+        "url": "https://www.semuabis.com/pt-bank-ntt-waikabubak-0387-22348",
+        "note": "Rujukan sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "not_found",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Pin bangunan/cabang belum ditemukan pada sumber publik."
+      "status": "needs_confirmation",
+      "reviewScope": "Kandidat direktori peta; gedung pengelola perlu dikonfirmasi.",
+      "sourceStatus": "Perlu konfirmasi",
+      "notes": "Titik Bank NTT di Jalan Malada, Waikabubak, pada OpenStreetMap. Cocokkan dengan kantor pengelola."
     },
     "legacyCityCoords": [
       -9.64,
       119.41
     ],
-    "submittedOfficeCoords": null,
+    "submittedOfficeCoords": [
+      -9.6341125,
+      119.412556
+    ],
     "city": "",
     "address": "Jl. Gajah Mada, Kampung Sawah, Waikabubak, Sumba Barat",
-    "sourceUrl": "https://www.semuabis.com/pt-bank-ntt-waikabubak-0387-22348",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Pin bangunan/cabang belum ditemukan pada sumber publik.",
+    "sourceUrl": "https://www.openstreetmap.org/node/1668158823",
+    "submissionStatus": "Perlu konfirmasi",
+    "submissionNotes": "Titik Bank NTT di Jalan Malada, Waikabubak, pada OpenStreetMap. Cocokkan dengan kantor pengelola.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=BPD%20NTT%20KC%20WAIKABUBAK%20Waikabubak%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
@@ -3735,7 +3793,7 @@
     "region": "Sulampua",
     "kpw": "Papua",
     "name": "Sorong",
-    "bank": "",
+    "bank": "Bank Mandiri",
     "plafond": null,
     "coords": null,
     "status": "not_found",
@@ -3759,9 +3817,10 @@
     "sourceUrl": "https://www.bi.go.id/id/publikasi/laporan/Documents/11_LPI2017_BAB9.pdf",
     "submissionStatus": "Perlu diperiksa",
     "submissionNotes": "Laporan BI 2017 menunjuk Bank Mandiri. Terdapat beberapa kantor Mandiri di Sorong.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Sorong%20Indonesia",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Mandiri%20Sorong%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
-    "legacyCoordinateStatus": "approximate"
+    "legacyCoordinateStatus": "approximate",
+    "bankAttribution": "Pengelola pada rujukan terdahulu · status terkini perlu konfirmasi"
   },
   {
     "id": "KT-053",
@@ -3769,7 +3828,7 @@
     "region": "Sulampua",
     "kpw": "Papua",
     "name": "Timika",
-    "bank": "",
+    "bank": "Bank Mandiri KC Timika",
     "plafond": null,
     "coords": [
       -4.54736,
@@ -3799,9 +3858,10 @@
     "sourceUrl": "https://indonesia.worldplaces.me/review/168781812-bank-mandiri-cabang-timika.html",
     "submissionStatus": "Perlu diperiksa",
     "submissionNotes": "Kandidat titik Bank Mandiri Cabang Timika berdasarkan listing. Bank Mandiri tercantum sebagai pengelola di laporan BI 2017.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Timika%20Indonesia",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Mandiri%20KC%20Timika%20Timika%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
-    "legacyCoordinateStatus": "approximate"
+    "legacyCoordinateStatus": "approximate",
+    "bankAttribution": "Pengelola pada rujukan terdahulu · status terkini perlu konfirmasi"
   },
   {
     "id": "KT-054",
@@ -3891,28 +3951,43 @@
     "name": "Nabire",
     "bank": "Bank Papua KCU Nabire",
     "plafond": null,
-    "coords": null,
-    "status": "not_found",
+    "coords": [
+      -3.3599412,
+      135.4991723
+    ],
+    "status": "needs_confirmation",
     "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "missing",
+    "coordinateAccuracy": "submitted_office",
     "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/node/4225187392",
+        "note": "Titik Bank Papua di Jalan Yos Sudarso, Nabire, pada OpenStreetMap. Berita peresmian menyebut Bank Papua sebagai pengelola."
+      },
+      {
+        "url": "https://arsip.jubi.id/bupati-nabire-apresiasi-peresmian-kas-titipan-bi-di-bank-papua/",
+        "note": "Rujukan sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "not_found",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Peresmian mengidentifikasi Bank Papua. Alamat sesuai jaringan Bank Papua. Pin bangunan belum terverifikasi."
+      "status": "needs_confirmation",
+      "reviewScope": "Kandidat direktori peta; gedung pengelola perlu dikonfirmasi.",
+      "sourceStatus": "Perlu konfirmasi",
+      "notes": "Titik Bank Papua di Jalan Yos Sudarso, Nabire, pada OpenStreetMap. Berita peresmian menyebut Bank Papua sebagai pengelola."
     },
     "legacyCityCoords": [
       -3.36,
       135.5
     ],
-    "submittedOfficeCoords": null,
+    "submittedOfficeCoords": [
+      -3.3599412,
+      135.4991723
+    ],
     "city": "",
     "address": "Jl. Yos Sudarso No. 15, Nabire, Papua Tengah 98800",
-    "sourceUrl": "https://arsip.jubi.id/bupati-nabire-apresiasi-peresmian-kas-titipan-bi-di-bank-papua/",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Peresmian mengidentifikasi Bank Papua. Alamat sesuai jaringan Bank Papua. Pin bangunan belum terverifikasi.",
+    "sourceUrl": "https://www.openstreetmap.org/node/4225187392",
+    "submissionStatus": "Perlu konfirmasi",
+    "submissionNotes": "Titik Bank Papua di Jalan Yos Sudarso, Nabire, pada OpenStreetMap. Berita peresmian menyebut Bank Papua sebagai pengelola.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Nabire%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
@@ -4033,28 +4108,43 @@
     "name": "Parepare",
     "bank": "PT Bank Pembangunan Daerah Sulawesi Selatan dan Sulawesi Barat, Kantor Cabang Parepare",
     "plafond": 200000000000,
-    "coords": null,
-    "status": "not_found",
+    "coords": [
+      -4.0105777,
+      119.6223216
+    ],
+    "status": "needs_confirmation",
     "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "missing",
+    "coordinateAccuracy": "submitted_office",
     "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/way/221094676",
+        "note": "Bangunan Bank Sulselbar, Jalan Bau Massepe, Parepare, pada OpenStreetMap. Cocokkan dengan kantor cabang pada data sumber."
+      },
+      {
+        "url": "https://www.waze.com/live-map/directions/id/sulawesi-selatan/bank-sulselbar?to=place.ChIJZy3gmCO7lS0R3ECsdYF40ek",
+        "note": "Rujukan sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "not_found",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Listing cabang Bank Sulselbar."
+      "status": "needs_confirmation",
+      "reviewScope": "Kandidat direktori peta; gedung pengelola perlu dikonfirmasi.",
+      "sourceStatus": "Perlu konfirmasi",
+      "notes": "Bangunan Bank Sulselbar, Jalan Bau Massepe, Parepare, pada OpenStreetMap. Cocokkan dengan kantor cabang pada data sumber."
     },
     "legacyCityCoords": [
       -4.01,
       119.63
     ],
-    "submittedOfficeCoords": null,
+    "submittedOfficeCoords": [
+      -4.0105777,
+      119.6223216
+    ],
     "city": "",
     "address": "Jl. Bau Massepe No. 468, Ujung Sabbang, Parepare",
-    "sourceUrl": "https://www.waze.com/live-map/directions/id/sulawesi-selatan/bank-sulselbar?to=place.ChIJZy3gmCO7lS0R3ECsdYF40ek",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Listing cabang Bank Sulselbar.",
+    "sourceUrl": "https://www.openstreetmap.org/way/221094676",
+    "submissionStatus": "Perlu konfirmasi",
+    "submissionNotes": "Bangunan Bank Sulselbar, Jalan Bau Massepe, Parepare, pada OpenStreetMap. Cocokkan dengan kantor cabang pada data sumber.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=PT%20Bank%20Pembangunan%20Daerah%20Sulawesi%20Selatan%20dan%20Sulawesi%20Barat%2C%20Kantor%20Cabang%20Parepare%20Parepare%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
@@ -4107,28 +4197,43 @@
     "name": "Pasir Pengaraian",
     "bank": "Bank Riau Kepri Syariah Cabang Pasir Pengaraian",
     "plafond": 150000000000,
-    "coords": null,
-    "status": "not_found",
+    "coords": [
+      0.8913828,
+      100.3067982
+    ],
+    "status": "needs_confirmation",
     "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "missing",
+    "coordinateAccuracy": "submitted_office",
     "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/node/5360501491",
+        "note": "Titik Bank Riau Kepri Pasir Pengaraian pada OpenStreetMap. Berita peresmian menyebut Bank Riau Kepri sebagai pengelola."
+      },
+      {
+        "url": "https://goriau.com/site/bank-riau-kepri-syariah/news/baca/kas-titipan-bi-resmi-beroperasi-di-bank-riau-kepri-pasir-pengaraian",
+        "note": "Rujukan sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "not_found",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Sumber peresmian mengidentifikasi Bank Riau Kepri sebagai pengelola."
+      "status": "needs_confirmation",
+      "reviewScope": "Kandidat direktori peta; gedung pengelola perlu dikonfirmasi.",
+      "sourceStatus": "Perlu konfirmasi",
+      "notes": "Titik Bank Riau Kepri Pasir Pengaraian pada OpenStreetMap. Berita peresmian menyebut Bank Riau Kepri sebagai pengelola."
     },
     "legacyCityCoords": [
       0.86,
       100.3
     ],
-    "submittedOfficeCoords": null,
+    "submittedOfficeCoords": [
+      0.8913828,
+      100.3067982
+    ],
     "city": "",
     "address": "Pasir Pengaraian, Kab. Rokan Hulu",
-    "sourceUrl": "https://goriau.com/site/bank-riau-kepri-syariah/news/baca/kas-titipan-bi-resmi-beroperasi-di-bank-riau-kepri-pasir-pengaraian",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Sumber peresmian mengidentifikasi Bank Riau Kepri sebagai pengelola.",
+    "sourceUrl": "https://www.openstreetmap.org/node/5360501491",
+    "submissionStatus": "Perlu konfirmasi",
+    "submissionNotes": "Titik Bank Riau Kepri Pasir Pengaraian pada OpenStreetMap. Berita peresmian menyebut Bank Riau Kepri sebagai pengelola.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Pasir%20Pengaraian%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
@@ -4259,7 +4364,7 @@
     "region": "Sulampua",
     "kpw": "Sulawesi Barat",
     "name": "Polewali Mandar",
-    "bank": "PT BPD KC Polewali Mandar",
+    "bank": "Bank Sulselbar KC Polewali Mandar",
     "plafond": 150000000000,
     "coords": null,
     "status": "not_found",
@@ -4283,9 +4388,10 @@
     "sourceUrl": "https://tebaran.com/read/11007/bank-sulselbar-cabang-polman-sulbar-pindah-alamat-berikut-rinciannya/",
     "submissionStatus": "Perlu diperiksa",
     "submissionNotes": "Bank Sulselbar Cabang Polman menjadi kandidat pengelola. Perlu konfirmasi lokasi, karena terdapat perpindahan kantor fungsional.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=PT%20BPD%20KC%20Polewali%20Mandar%20Polewali%20Mandar%20Indonesia",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Sulselbar%20KC%20Polewali%20Mandar%20Polewali%20Mandar%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
-    "legacyCoordinateStatus": "approximate"
+    "legacyCoordinateStatus": "approximate",
+    "bankAttribution": "Kandidat pengelola · perlu konfirmasi"
   },
   {
     "id": "KT-067",
@@ -4367,7 +4473,7 @@
     "region": "Sulampua",
     "kpw": "Sulawesi Selatan",
     "name": "Palopo",
-    "bank": "",
+    "bank": "Bank Sulselbar KC Palopo",
     "plafond": null,
     "coords": [
       -3.0078528,
@@ -4394,10 +4500,10 @@
     ],
     "city": "",
     "address": "Palopo, Sulawesi Selatan",
-    "sourceUrl": "https://vymaps.com/ID/Bank-Sulselbar-Kantor-Kas-RSU-Sawerigading-Palopo-3772403/",
+    "sourceUrl": "https://www.inspirasitimur.com/2025/03/penukaran-uang-baru-bank-indonesia.html",
     "submissionStatus": "Perlu konfirmasi",
     "submissionNotes": "Pengelola Kastip dikonfirmasi berita Maret2025: https://www.inspirasitimur.com/2025/03/penukaran-uang-baru-bank-indonesia.html. Pin q Maps pada VYMaps berjudul KC Palopo, tetapi slugURL masih KantorKasRSUSawerigading dan alamat hanyaTompotika. PERLU KONFIRMASI bahwa pin ini KC pengelola, bukan kantor kas rumah sakit; alamat KC lain terdaftar AndiBasoRachim1. Peta: https://www.google.com/maps?q=-3.0078528,120.200959. Ditelusuri18-11-2026.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Palopo%20Indonesia",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Sulselbar%20KC%20Palopo%20Palopo%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
   },
@@ -4481,7 +4587,7 @@
     "region": "Sulampua",
     "kpw": "Sulawesi Selatan",
     "name": "Bulukumba",
-    "bank": "",
+    "bank": "Bank Sulselbar KC Bulukumba",
     "plafond": null,
     "coords": [
       -5.5595857,
@@ -4508,10 +4614,10 @@
     ],
     "city": "",
     "address": "Bulukumba, Sulawesi Selatan",
-    "sourceUrl": "https://vymaps.com/ID/BPD-Sulselbar-3660515/",
+    "sourceUrl": "https://www.sulselsatu.com/2025/07/11/news/transaksi-tertinggi-agen-laku-pandai-di-agangku-mobile-bank-sulselbar-siapkan-penghargaan.html/amp",
     "submissionStatus": "Perlu konfirmasi",
     "submissionNotes": "Pengelola Kastip dikonfirmasi pemberitaan2025: https://www.sulselsatu.com/2025/07/11/news/transaksi-tertinggi-agen-laku-pandai-di-agangku-mobile-bank-sulselbar-siapkan-penghargaan.html/amp. Pin q Maps listing bernama BPD Sulselbar diBentengnge. Listing tidak merinci nomorjalan/levelcabang; perlu cocokkan dengan KC JendSudirman48 sebelum dianggap benar. Peta: https://www.google.com/maps?q=-5.5595857,120.1942683. Ditelusuri18-11-2026.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Bulukumba%20Indonesia",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Sulselbar%20KC%20Bulukumba%20Bulukumba%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
   },
@@ -4555,7 +4661,7 @@
     "region": "Sulampua",
     "kpw": "Sulawesi Tengah",
     "name": "Toli-toli",
-    "bank": "",
+    "bank": "Bank Mandiri",
     "plafond": null,
     "coords": null,
     "status": "not_found",
@@ -4579,9 +4685,10 @@
     "sourceUrl": "https://www.bi.go.id/id/publikasi/laporan/Documents/11_LPI2017_BAB9.pdf",
     "submissionStatus": "Perlu diperiksa",
     "submissionNotes": "Laporan BI 2017 mencantumkan Bank Mandiri sebagai pengelola. Perlu konfirmasi cabang terkini.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Toli-toli%20Indonesia",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Mandiri%20Toli-toli%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
-    "legacyCoordinateStatus": "approximate"
+    "legacyCoordinateStatus": "approximate",
+    "bankAttribution": "Pengelola pada rujukan terdahulu · status terkini perlu konfirmasi"
   },
   {
     "id": "KT-075",
@@ -4629,33 +4736,45 @@
     "region": "Sulampua",
     "kpw": "Sulawesi Tengah",
     "name": "Poso",
-    "bank": "",
+    "bank": "BRI KC Poso",
     "plafond": null,
-    "coords": null,
-    "status": "not_found",
+    "coords": [
+      -1.38508,
+      120.75806
+    ],
+    "status": "needs_confirmation",
     "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "missing",
+    "coordinateAccuracy": "submitted_office",
     "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.semuabis.com/bank-bri-poso-branch_1I-0452-21133",
+        "note": "Direktori Semuabis mencantumkan koordinat dan nama BRI cabang Poso."
+      }
+    ],
     "coordinateReview": {
-      "status": "not_found",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Alamat kandidat BRI KC Poso. Laporan BI 2017 mencantumkan BRI sebagai pengelola. Status terkini perlu konfirmasi."
+      "status": "needs_confirmation",
+      "reviewScope": "Kandidat direktori peta; gedung pengelola perlu dikonfirmasi.",
+      "sourceStatus": "Perlu konfirmasi",
+      "notes": "Direktori Semuabis mencantumkan koordinat dan nama BRI cabang Poso."
     },
     "legacyCityCoords": [
       -1.4,
       120.75
     ],
-    "submittedOfficeCoords": null,
+    "submittedOfficeCoords": [
+      -1.38508,
+      120.75806
+    ],
     "city": "",
     "address": "Jl. Jend. Sudirman No. 10, Kasintuwu, Poso Kota Utara, Kab. Poso",
     "sourceUrl": "https://www.semuabis.com/bank-bri-poso-branch_1I-0452-21133",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Alamat kandidat BRI KC Poso. Laporan BI 2017 mencantumkan BRI sebagai pengelola. Status terkini perlu konfirmasi.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Poso%20Indonesia",
+    "submissionStatus": "Perlu konfirmasi",
+    "submissionNotes": "Direktori Semuabis mencantumkan koordinat dan nama BRI cabang Poso.",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=BRI%20KC%20Poso%20Poso%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
-    "legacyCoordinateStatus": "approximate"
+    "legacyCoordinateStatus": "approximate",
+    "bankAttribution": "Pengelola pada rujukan terdahulu · status terkini perlu konfirmasi"
   },
   {
     "id": "KT-077",
@@ -4987,7 +5106,7 @@
     "region": "Sumatera",
     "kpw": "Sumatera Utara",
     "name": "Kabanjahe",
-    "bank": "",
+    "bank": "BRI Kabanjahe",
     "plafond": null,
     "coords": null,
     "status": "not_found",
@@ -5011,9 +5130,10 @@
     "sourceUrl": "https://wartaekonomi.co.id/read140653/dukung-perekonomian-daerah-bi-sumut-resmikan-kas-titipan-di-kota-kabanjahe",
     "submissionStatus": "Perlu diperiksa",
     "submissionNotes": "Sumber peresmian dan laporan BI 2017 menunjuk BRI. Perlu konfirmasi cabang pengelola sekarang.",
-    "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Kabanjahe%20Indonesia",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=BRI%20Kabanjahe%20Kabanjahe%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
-    "legacyCoordinateStatus": "approximate"
+    "legacyCoordinateStatus": "approximate",
+    "bankAttribution": "Pengelola pada rujukan terdahulu · status terkini perlu konfirmasi"
   },
   {
     "id": "KT-087",
@@ -5054,5 +5174,43 @@
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20pengelola%20belum%20tersedia%20Subulussalam%20Indonesia",
     "legacySource": "Rekap Kas Titipan (1).xlsx",
     "legacyCoordinateStatus": "approximate"
+  },
+  {
+    "id": "KT-088",
+    "type": "kas",
+    "region": "Sulampua",
+    "kpw": "Maluku Utara",
+    "name": "Tidore",
+    "city": "Tidore",
+    "bank": "BRI",
+    "plafond": null,
+    "coords": null,
+    "status": "not_found",
+    "source": "Keterangan pengguna dan OpenStreetMap",
+    "coordinateAccuracy": "missing",
+    "verifiedOfficeCoords": null,
+    "submittedOfficeCoords": null,
+    "legacyCityCoords": [
+      0.6840663,
+      127.4528082
+    ],
+    "legacyCoordinateStatus": "approximate",
+    "address": "Pulau Tidore, Kota Tidore Kepulauan",
+    "sourceUrl": "https://www.openstreetmap.org/node/1308634751",
+    "searchUrl": "https://www.google.com/maps/search/?api=1&query=BRI+Pulau+Tidore",
+    "submissionStatus": "Titik gedung belum tersedia",
+    "submissionNotes": "Pengelola BRI dan Pulau Tidore berdasarkan keterangan pengguna. Penanda menggunakan titik acuan Soa Sio, Pulau Tidore. Kantor BRI pengelola belum teridentifikasi sampai alamat gedung.",
+    "coordinateReview": {
+      "status": "not_found",
+      "reviewScope": "Titik acuan wilayah",
+      "sourceStatus": "Titik gedung belum tersedia",
+      "notes": "Pengelola BRI dan Pulau Tidore berdasarkan keterangan pengguna. Penanda menggunakan titik acuan Soa Sio, Pulau Tidore. Kantor BRI pengelola belum teridentifikasi sampai alamat gedung."
+    },
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/node/1308634751",
+        "note": "Titik acuan Soa Sio di Pulau Tidore"
+      }
+    ]
   }
 ]

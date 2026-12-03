@@ -1,16 +1,16 @@
 {
   "sourceFile": "Database-Koordinat-133-Lokasi.xlsx",
   "sha256": "7530a2dfd8a62968ae72e12d3d2c9c14cadfec2343b3d45def9788fdd1f6d461",
-  "total": 133,
-  "withCoordinates": 89,
+  "total": 134,
+  "withCoordinates": 97,
   "statusCounts": {
     "ready_for_review": 61,
-    "needs_confirmation": 28,
-    "not_found": 44
+    "needs_confirmation": 36,
+    "not_found": 37
   },
   "heldCoordinateIds": [
     "KPW-13"
   ],
-  "additionalRowsImported": 0,
-  "policy": "Submitted coordinates are candidates; questionable Jakarta coordinates are held for review."
+  "additionalRowsImported": 1,
+  "policy": "Workbook asal ditambah pembaruan SKMU. Titik direktori adalah kandidat dan titik acuan wilayah tidak dihitung sebagai koordinat kantor."
 }
