@@ -24,8 +24,8 @@ export function createNews({onUpdate = () => {}} = {}) {
     const reference = referencePhoto(tags[0]);
     return `<article class="news-card ${headline ? 'news-headline' : 'news-row'}">
       ${headline ? `<a href="${esc(article.url)}" target="_blank" rel="noopener noreferrer" class="news-picture" tabindex="-1" aria-hidden="true">
-        <img src="${esc(article.image || reference)}" data-reference="${esc(reference)}" alt="" loading="eager" referrerpolicy="no-referrer">
-        <span class="news-headline-number">${article.image ? (article.sourceId === 'bmkg' ? 'Peta BMKG' : 'Foto sumber') : 'Foto arsip'}</span>
+        <img src="${esc(reference)}" data-source-image="${esc(article.image || '')}" alt="" loading="eager" referrerpolicy="no-referrer">
+        <span class="news-headline-number">Foto arsip</span>
       </a>` : ''}
       <div class="news-copy"><div class="news-source">${esc(article.source)}${sourceKinds.get(article.sourceId) ? `<small>${esc(sourceKinds.get(article.sourceId))}</small>` : ''}${article.via === 'Google News' ? '<small>via Google News</small>' : ''}</div>
         <h2><a href="${esc(article.url)}" target="_blank" rel="noopener noreferrer">${esc(article.title)}</a></h2>
@@ -50,7 +50,17 @@ export function createNews({onUpdate = () => {}} = {}) {
     more.textContent = `Tampilkan lebih banyak (${Math.max(0, rest.length - limit)} tersisa)`;
     host.querySelector('#news-empty').classList.toggle('hidden', items.length > 0);
     host.querySelector('#news-latest-heading').classList.toggle('hidden', rest.length === 0);
-    host.querySelectorAll('img').forEach(image => { image.onerror = () => { image.onerror = null; image.src = image.dataset.reference; image.nextElementSibling.textContent = 'Foto arsip'; }; });
+    for (const image of host.querySelectorAll('img[data-source-image]')) {
+      if (!image.dataset.sourceImage) continue;
+      const source = new Image();
+      source.referrerPolicy = 'no-referrer';
+      source.src = image.dataset.sourceImage;
+      source.decode().then(() => {
+        if (!image.isConnected) return;
+        image.src = source.src;
+        image.nextElementSibling.textContent = new URL(source.src).hostname === 'data.bmkg.go.id' ? 'Peta BMKG' : 'Foto sumber';
+      }).catch(() => { /* Keep the archive photo if the publisher image fails. */ });
+    }
   }
   function render() {
     onUpdate({data, loading, error});
