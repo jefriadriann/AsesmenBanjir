@@ -167,7 +167,7 @@
 }
 #readiness-workspace .readiness-detail-nav button {min-height: 38px}
 #readiness-workspace .readiness-page-head h1,
-#simulation-workspace > h1 {font-size: clamp(28px, 4vw, 46px); letter-spacing: -.045em}
+#simulation-workspace > h1 {font-size: clamp(23px, 2.2vw, 30px); letter-spacing: -.045em}
 #readiness-workspace .readiness-page-head p,
 #readiness-workspace .sarpras-photo-note,
 #readiness-workspace .equipment-gallery:not(.survey-form *) :is(p,a) {color: #38546c}
@@ -186,7 +186,7 @@
 .survey-form > header:first-child {
   margin: 0 0 8px;
 }
-.survey-form h2 {font-size: clamp(23px, 3vw, 36px); letter-spacing: -.04em}
+.survey-form h2 {font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -.04em}
 .survey-form .survey-eyebrow, .survey-form > p,
 .survey-form .equipment-gallery :is(p,a), .inventory-toolbar label {color: #425f77}
 .survey-form .equipment-card, .survey-form .survey-drill-banner {color: #ecf6ff}
@@ -261,7 +261,7 @@
   gap: clamp(14px,3vw,36px);
   background: linear-gradient(115deg,#102942,#1c4c70);
   color: #f8fcff;
-  padding: clamp(18px,4vw,44px);
+  padding: clamp(16px,2.5vw,28px);
   border-radius: 18px;
   box-shadow: 0 14px 35px #153f6326;
   margin: 0 0 20px;
@@ -269,15 +269,15 @@
 }
 .survey-landing-hero h1, .survey-office-hero h1 {
   margin: 5px 0 9px;
-  font-size: clamp(30px,4.5vw,56px);
-  line-height: 1.02;
+  font-size: clamp(24px,2.5vw,34px);
+  line-height: 1.15;
   letter-spacing: -.045em;
   color: #fff;
 }
 .survey-landing-hero p, .survey-office-hero p {margin: 0;color:#c8e4fc;font-size: 13px;font-weight: 700}
-.survey-landing-hero > img {width: min(30%,320px); aspect-ratio: 3/2; height: auto; object-fit: cover; border-radius:12px}
+.survey-landing-hero > img {width: min(28%,220px); aspect-ratio: 3/2; height: auto; object-fit: cover; border-radius:12px}
 .survey-landing-hero a {display: block; margin-top: 12px; color: #c7f4ff; font-weight:750}
-.survey-office-hero {justify-content:flex-start;padding:clamp(16px,3vw,30px)}
+.survey-office-hero {justify-content:flex-start;padding:clamp(14px,2vw,22px)}
 .survey-office-hero .landmark-logo {width:55px;height:55px;border-radius:14px;outline:1px solid #7faac477}
 .survey-nav {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .survey-nav :is(a,button) {display:inline-flex;align-items:center;gap:6px;border:1px solid #bed3e5;background:#ffffffe0;color:#173c5b;padding:8px 12px;border-radius:9px;text-decoration:none;font-weight:650}
