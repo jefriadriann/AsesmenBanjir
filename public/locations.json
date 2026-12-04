@@ -379,19 +379,26 @@
     "kpw": "Bengkulu",
     "bank": "Bank Indonesia",
     "coords": [
-      -3.7901230585927723,
-      102.25331428256683
+      -3.7893629807641007,
+      102.25393656126744
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -3.7893629807641007,
+      102.25393656126744
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       -3.8,
@@ -405,8 +412,8 @@
     "plafond": null,
     "address": "Jl. Jend. Ahmad Yani No. 1, Bengkulu 38116",
     "sourceUrl": "https://www.bi.go.id/id/tentang-bi/profil/organisasi/Pages/Kantor-Perwakilan-Provinsi-Bengkulu.aspx",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Bengkulu%20Bengkulu%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -1360,19 +1367,26 @@
     "kpw": "Balikpapan",
     "bank": "Bank Indonesia",
     "coords": [
-      -1.2784288,
-      116.8233043
+      -1.2781926612585113,
+      116.82430451069156
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -1.2781926612585113,
+      116.82430451069156
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": "[PIN KANDIDAT—ALAMAT BERBEDA] Bank Indonesia Sudirman KlandasanUlu; direktori menulisNo.1, workbookNo.20. Kandidat yang telah dicatat sebelumnya; belum konfirmasi kantor aktif. Pasangan Geo Location digunakan, bukan kolom longitude situs yang salah mengulang latitude. Peta: https://www.google.com/maps?q=-1.2784288,116.8233043. Ditelusuri18-11-2026."
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       -1.24,
@@ -1386,8 +1400,8 @@
     "plafond": null,
     "address": "Jl. Jend. Sudirman No. 20, Klandasan Ulu, Balikpapan 76111",
     "sourceUrl": "https://opencorpdata.com/place/ChIJk3li0jlH8S0RaIOUnjkQ81E",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "[PIN KANDIDAT—ALAMAT BERBEDA] Bank Indonesia Sudirman KlandasanUlu; direktori menulisNo.1, workbookNo.20. Kandidat yang telah dicatat sebelumnya; belum konfirmasi kantor aktif. Pasangan Geo Location digunakan, bukan kolom longitude situs yang salah mengulang latitude. Peta: https://www.google.com/maps?q=-1.2784288,116.8233043. Ditelusuri18-11-2026.",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Balikpapan%20Balikpapan%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -1400,19 +1414,26 @@
     "kpw": "Kalimantan Utara",
     "bank": "Bank Indonesia",
     "coords": [
-      3.3220824100947772,
-      117.57487816721986
+      3.3218949743129977,
+      117.57573648001578
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      3.3218949743129977,
+      117.57573648001578
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       3.3,
@@ -1426,8 +1447,8 @@
     "plafond": null,
     "address": "Jl. Mulawarman No. 123, Tarakan 77117",
     "sourceUrl": "https://idalamat.com/alamat/kantor-perwakilan-bank-indonesia-provinsi-kalimantan-utara-1076700",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Kalimantan%20Utara%20Tarakan%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -1612,19 +1633,26 @@
     "kpw": "Gorontalo",
     "bank": "Bank Indonesia",
     "coords": [
-      0.5356983235359496,
-      123.0775014672101
+      0.5356285896898446,
+      123.07796281304961
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      0.5356285896898446,
+      123.07796281304961
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       0.54,
@@ -1638,8 +1666,8 @@
     "plafond": null,
     "address": "Jl. By Pass, Tamalate, Kota Timur, Gorontalo 96113",
     "sourceUrl": "https://berita.gorontaloprov.go.id/2018/07/27/gedung-perwakilan-bi-kantor-termegah-di-gorontalo/",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Gorontalo%20Gorontalo%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -1652,19 +1680,26 @@
     "kpw": "Sulawesi Barat",
     "bank": "Bank Indonesia",
     "coords": [
-      -2.6775646206257036,
-      118.88968542488846
+      -2.6776021332531377,
+      118.89065102604707
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -2.6776021332531377,
+      118.89065102604707
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       -2.68,
@@ -1678,8 +1713,8 @@
     "plafond": null,
     "address": "Jl. Andi P. Pettarani No. 1, Binanga, Mamuju 91511",
     "sourceUrl": "https://www.bi.go.id/id/tentang-bi/profil/organisasi/Pages/Kantor-Perwakilan-Sulawesi-Barat.aspx",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Sulawesi%20Barat%20Mamuju%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -1732,19 +1767,26 @@
     "kpw": "Maluku Utara",
     "bank": "Bank Indonesia",
     "coords": [
-      0.787424878250693,
-      127.38062603466882
+      0.7873766038374486,
+      127.38113029588825
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      0.7873766038374486,
+      127.38113029588825
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       0.79,
@@ -1758,8 +1800,8 @@
     "plafond": null,
     "address": "Jl. Yos Sudarso No. 1, Maliaro, Ternate Tengah, Ternate",
     "sourceUrl": "https://www.waze.com/live-map/directions/id/maluku-utara/kantor-perwakilan-bank-indonesia-provinsi-maluku-utara?to=place.ChIJac4wLvyznDIR36R9wf3gYzw",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Maluku%20Utara%20Ternate%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -1812,19 +1854,26 @@
     "kpw": "Papua Barat",
     "bank": "Bank Indonesia",
     "coords": [
-      -0.9233765404540589,
-      134.03481202488274
+      -0.9231190827546216,
+      134.05601221474228
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -0.9231190827546216,
+      134.05601221474228
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       -0.86,
@@ -1838,8 +1887,8 @@
     "plafond": null,
     "address": "Jl. Brigjen Marinir Abraham O. Atururi, Arfai, Manokwari 98315",
     "sourceUrl": "https://rri.co.id/manokwari/regional/2352397/gedung-bank-indonesia-perwakilan-papua-barat-di-resmikan",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Papua%20Barat%20Manokwari%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"

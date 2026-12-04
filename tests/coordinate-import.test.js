@@ -8,6 +8,8 @@ test('cross-checked KPw use mapped office points and preserve the existing candi
  assert.equal(jakarta.status,'verified');
  assert.deepEqual(meta.heldCoordinateIds,[]);
  const papua=data.find(d=>d.id==='KPW-45');
- assert.equal(papua.status,'needs_confirmation');
+ assert.equal(papua.status,'verified');
+ assert.deepEqual(locationCoords(papua),[-0.9231190827546216,134.05601221474228]);
+ assert.equal(data.find(d=>d.id==='KPW-39').status,'needs_confirmation');
 });
 test('all SKMU use supplied coordinates and Tidore uses the Soa Sio point',()=>{const skmu=data.filter(d=>d.type==='kas');assert.ok(skmu.every(d=>d.status==='provided'&&locationCoords(d)?.length===2));const d=skmu.find(d=>d.id==='KT-088');assert.equal(d.bank,'BRI');assert.equal(d.kpw,'Maluku Utara');assert.deepEqual(locationCoords(d),[0.6739744983082754,127.45425117365735]);});
