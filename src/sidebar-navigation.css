@@ -6,39 +6,66 @@
   isolation: isolate;
 }
 
-#site-sidebar::before {
+#site-sidebar::before,
+#site-sidebar::after {
   position: absolute;
   inset: auto 0 0;
-  height: 190px;
+  height: 200px;
   z-index: -1;
   content: "";
   pointer-events: none;
   background: url('/brand/sidebar-batik.webp') right bottom / auto 100% no-repeat;
-  opacity: .64;
+  mask-image: linear-gradient(to top, #000 0%, #000c 40%, transparent 100%);
+  opacity: .65;
+}
+
+#site-sidebar::after {
+  inset: 0 0 auto;
+  height: 154px;
+  transform: rotate(180deg);
+  opacity: .35;
 }
 
 #site-sidebar .wordmark {
   font-size: 25px;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 #site-sidebar .wordmark small {
-  margin-top: 4px;
+  display: inline-block;
+  margin: 0 0 0 4px;
   font-size: 13px;
-  letter-spacing: .16em;
+  letter-spacing: .14em;
 }
 
-.sidebar-compact #site-sidebar::before {
-  opacity: .3;
+.sidebar-compact #site-sidebar::before,
+.sidebar-compact #site-sidebar::after {
+  opacity: .26;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 641px) {
+  #app:not(.sidebar-compact) {
+    --navigation-width: clamp(230px, 24vw, 274px);
+  }
+
+  #app:not(.sidebar-compact) #site-sidebar {
+    width: var(--navigation-width);
+    padding-inline: 12px;
+  }
+
+  #app:not(.sidebar-compact) .app-main {
+    margin-left: var(--navigation-width);
+  }
+}
+
+@media (max-width: 1000px) {
   #site-sidebar .wordmark { font-size: 20px; }
-  #site-sidebar .wordmark small { font-size: 10px; }
+  #site-sidebar .wordmark small { font-size: 11px; }
 }
 
 @media (max-width: 640px) {
-  #site-sidebar::before { display: none; }
+  #site-sidebar::before, #site-sidebar::after { display: none; }
   #site-sidebar .wordmark { font-size: 18px; }
   #site-sidebar .wordmark small { font-size: 9px; }
 }
