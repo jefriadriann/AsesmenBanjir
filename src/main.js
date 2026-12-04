@@ -92,7 +92,7 @@ document.querySelector('#app').innerHTML=`
 <div class="map-layer-group" role="group" aria-labelledby="assessment-layer-title"><span id="assessment-layer-title">Asesmen Risiko</span><div class="map-layer-buttons" id="assessment-layer-buttons"><button id="layer-settings" type="button" title="Pengaturan Asesmen Risiko" aria-label="Pengaturan Asesmen Risiko">${i('sliders-horizontal')}</button></div></div>
 <button id="reset" title="Kembali ke seluruh Indonesia" aria-label="Tampilkan Indonesia">${i('maximize')}<span> Seluruh Indonesia</span></button><span class="control-separator"></span><button id="panel-toggle" aria-label="Tampilkan daftar lokasi" aria-expanded="false">${i('panel-right-open')}<span>Daftar lokasi</span></button></div></div>
 <div class="explorer-body"><div class="map-column"><div class="map-frame"><button id="map-measure" class="map-measure-button" aria-pressed="false">${i('ruler')}<span>Ukur jarak</span></button><div id="map" aria-label="Peta Indonesia interaktif"></div><div class="map-vignette"></div><div id="family-map-context" class="family-map-context hidden"></div><aside id="mktbi-highlight" class="mktbi-highlight" aria-label="Status MKTBI">
- ${data.filter(d=>mktbiStatuses[d.id]).map(d=>`<a class="mktbi-${mktbiStatuses[d.id]}" href="#peta/${d.id}"><span>KPw ${esc(d.name)}</span><strong>${mktbiLevels[mktbiStatuses[d.id]].label}</strong>${mktbiDeclarations[d.id]?`<time datetime="${mktbiDeclarations[d.id].effectiveAt}">${mktbiDeclarations[d.id].dateLabel}</time><small>${esc(mktbiDeclarations[d.id].headline)}</small>`: ''}</a>`).join('')}
+ ${data.filter(d=>mktbiStatuses[d.id]).map(d=>`<button type="button" class="mktbi-${mktbiStatuses[d.id]}" data-office-id="${d.id}"><span>KPw ${esc(d.name)}</span><strong>${mktbiLevels[mktbiStatuses[d.id]].label}</strong>${mktbiDeclarations[d.id]?`<time datetime="${mktbiDeclarations[d.id].effectiveAt}">${mktbiDeclarations[d.id].dateLabel}</time><small>${esc(mktbiDeclarations[d.id].headline)}</small>`: ''}</button>`).join('')}
 </aside><div class="map-watermark">SEKAR BENCANA<span>INDONESIA NETWORK EXPLORER</span></div><div class="map-filters" aria-label="Filter jenis jaringan"><button data-type="all" class="active" aria-pressed="true">Semua <span>${network.length}</span></button><button data-type="kpw" aria-pressed="false"><b class="dot cyan"></b>KPw BI <span>46</span></button><button data-type="kas" aria-pressed="false"><b class="dot amber"></b>SKMU <span>${skmuCount}</span></button><button id="show-bi-pusat" type="button" title="Jl. M.H. Thamrin No. 2, Jakarta Pusat">BI Pusat</button></div>
 <div class="map-stamp"><span class="stamp-rule"></span><span>KEPULAUAN INDONESIA<small>05° N — 11° S &nbsp; / &nbsp; 95° E — 141° E</small></span></div><div class="compass" title="Utara"><span>N</span>${i('compass')}</div><div class="zoom-controls"><button id="zoom-in" aria-label="Perbesar">${i('plus')}</button><button id="zoom-out" aria-label="Perkecil">${i('minus')}</button></div>
 <div class="map-bottom"><button id="layers" class="basemap-button" aria-expanded="false">${i('layers')}<span>Jenis peta</span>${i('chevron-down')}</button></div><div id="layer-menu" class="layer-menu hidden"><span class="menu-caption">JENIS PETA</span><button data-basemap="satellite" class="active"><span class="basemap-swatch satellite"></span><span>Peta satelit<small>Esri · citra dan relief laut</small></span>${i('check')}</button><button data-basemap="atlas"><span class="basemap-swatch atlas"></span><span>Peta sederhana<small>Gambaran wilayah · tersedia tanpa internet</small></span>${i('check')}</button><button data-basemap="street"><span class="basemap-swatch street"></span><span>Peta jalan<small>OpenStreetMap · jalan dan nama tempat</small></span>${i('check')}</button><div id="tile-status" role="status"></div></div>
@@ -429,6 +429,17 @@ mountDisasterCenter({map,trigger:document.querySelector('#disaster-trigger'),
   id:office.id,name:office.type==='kpw'?'KPw '+office.name:office.name,coords:locationCoords(office),
  })),
 });
+document.querySelectorAll('#mktbi-highlight button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  clearFilters('all',false);
+  openLocation(button.dataset.officeId);
+ });
+});
+// Older MKTBI cards left their focused office in the URL.
+const [initialView,initialOffice]=location.hash.slice(1).split('/');
+if(initialView==='peta'&&Object.hasOwn(mktbiStatuses,initialOffice)){
+ history.replaceState(history.state,'','#peta');
+}
 applyWorkspace();
 const sidebarToggle = document.querySelector('#sidebar-toggle');
 sidebarToggle.onclick = () => {

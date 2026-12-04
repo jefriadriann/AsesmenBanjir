@@ -109,11 +109,11 @@
   display:grid; gap:5px; max-width:min(200px,65%);
 }
 .mktbi-highlight:empty {display:none}
-.mktbi-highlight a {
+.mktbi-highlight button {
   display:grid; gap:2px; padding:7px 11px; background:#132b43;
   color:#f2f8ff; border:1px solid #50708d;
   border-left:4px solid var(--mktbi-color); border-radius:8px;
-  text-decoration:none; font-size:12px; box-shadow:0 2px 8px #06152566;
+  text-align:left; font-size:12px; box-shadow:0 2px 8px #06152566;
 }
 .mktbi-highlight strong,.network-popup-card .mktbi-popup {color:var(--mktbi-color)}
 
@@ -129,7 +129,7 @@
   outline-width:var(--mktbi-ring);
 }
 .mktbi-highlight {top:76px;max-width:min(240px,59%)}
-.mktbi-highlight a {
+.mktbi-highlight button {
   box-sizing:border-box;width:var(--mktbi-card-width);max-width:100%;
   padding:var(--mktbi-card-padding) 10px;gap:3px;font-size:12px;
   border-left-width:var(--mktbi-ring);
