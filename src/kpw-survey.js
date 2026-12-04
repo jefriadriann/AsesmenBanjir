@@ -57,8 +57,15 @@ function appliesToSurveyAnswer(id, answers) {
     if (id === 24 && isNo(answers[23])) return false;
   }
   if (id === 61 || id === 62) return !isNo(answers[60]);
-  if (id >= 74 && id <= 79 && isNo(answers[73])) return false;
-  if (id === 79 && isNo(answers[78])) return false;
+  if (id >= 73 && id <= 79) {
+    const units = Number(answers[68]);
+    if (units === 1) return false;
+    if (id >= 74 && isNo(answers[73])) return false;
+    if (id >= 78 && units === 2) return false;
+    if (id === 79 && isNo(answers[78])) return false;
+  }
+  if (id === 132 && isNo(answers[131])) return false;
+  if (id === 32 && /^ketiganya tersedia\b/i.test(answers[31])) return false;
   if (id >= 82 && id <= 87 && simulationStatus(answers) === 'Belum') return false;
   if (id === 87) return !/^sudah semua\b/i.test(answers[86]);
   return true;
@@ -67,11 +74,12 @@ function appliesToSurveyAnswer(id, answers) {
 function equipmentGallery(answers) {
   return `<section class="equipment-gallery"><header><div><h3>Peralatan utama</h3><p>Jumlah siap pakai mengikuti hasil survei.</p></div>
     <a href="/sarpras/kredit-foto.html" target="_blank" rel="noopener noreferrer">Foto referensi ↗</a></header>
-    <div class="equipment-grid">${equipment.map(([key,label,status,ready,total]) => {
+    <div class="equipment-grid">${equipment.map(([key,fallbackLabel,status,ready,total]) => {
+      const label = inventoryLabel(questions.find(question => question.id === status)?.label || fallbackLabel);
       const quantity = (ready && answers[ready] != null)
         ? `${escape(answers[ready])}${total && answers[total] != null ? ` / ${escape(answers[total])}` : ''} siap`
         : total && answers[total] != null ? `${escape(answers[total])} tercatat` : 'Jumlah —';
-      return `<article class="equipment-card">${photo(key)}<div><h4>${label}</h4>${isUnavailable(answers[status]) ? '' : `<strong>${quantity}</strong>`}
+      return `<article class="equipment-card">${photo(key)}<div><h4>${escape(label)}</h4>${isUnavailable(answers[status]) ? '' : `<strong>${quantity}</strong>`}
         <span>${escape(answers[status] ?? 'Belum ada data')}</span></div></article>`;
     }).join('')}</div></section>`;
 }
@@ -189,8 +197,9 @@ function renderInventoryRows(fields, answers, record, office) {
     rows.get(row).push(field);
   }
   return Array.from(rows, ([row, group]) => {
-    const [,, title, image] = Array.isArray(row) ? row : [null,null,inventoryLabel(row.label)];
+    const [,, fallbackTitle, image] = Array.isArray(row) ? row : [null,null,inventoryLabel(row.label)];
     const status = group[0];
+    const title = /^(?:Kesiapan|Ketersediaan)\s/i.test(status.label) ? inventoryLabel(status.label) : fallbackTitle;
     const statusValue = String(answers[status.id] ?? '').trim();
     const ready = group.find(({label}) => /^jumlah .+ yang (?:berfungsi dengan baik|siap digunakan)(?: \([^)]+\))?$/i.test(label));
     const total = ready && group.find(({id,label}) => id !== ready.id && /^jumlah /i.test(label) && !/\byang\b/i.test(label));
@@ -198,11 +207,16 @@ function renderInventoryRows(fields, answers, record, office) {
     const allReady = total && !/\btidak (?:tersedia|berfungsi)\b/i.test(statusValue)
       && Number(answers[total.id]) > 0 && Number(answers[ready.id]) === Number(answers[total.id]);
     const missingEquipment = isUnavailable(statusValue);
+    const allSatelliteActive = status.id === 55 && /^tersedia\b/i.test(statusValue)
+      && Number(answers[56]) > 0 && Number(answers[57]) === Number(answers[56])
+      && (answers[58] == null || Number(answers[58]) === 0)
+      && isNo(answers[60]) && (answers[61] == null || Number(answers[61]) === 0);
     const fieldsToShow = group.filter(({id,label}) => {
       if (/^apa alasan /i.test(label)) return missingEquipment && String(answers[id] ?? '').trim();
       if (!appliesToSurveyAnswer(id, answers)) return false;
       if (id !== status.id && missingEquipment) return false;
       if (id !== status.id && ![16,18,21,24,59].includes(id) && !String(answers[id] ?? '').trim()) return false;
+      if (allSatelliteActive && [55,57,58,60].includes(id)) return false;
       if (!allReady) return true;
       return id !== ready.id && !(id === status.id && /^tersedia(?: dan berfungsi dengan baik)?\.?$/i.test(statusValue));
     });
@@ -214,10 +228,11 @@ function renderInventoryRows(fields, answers, record, office) {
         const privateField = [1,16,18,21,24,59].includes(id) && published[office.id] === record;
         const displayed = value == null ? (privateField ? 'Lihat rekap internal' : '—')
           : renderInventoryAnswer(id, value);
-        const fieldLabel = id === total?.id ? 'Jumlah' : id === ready?.id ? (/siap digunakan/i.test(label) ? 'Siap digunakan' : 'Berfungsi dengan baik')
+        const fieldLabel = id === total?.id || id === 56 || id === 68 ? 'Jumlah' : id === ready?.id ? (/siap digunakan/i.test(label) ? 'Siap digunakan' : 'Berfungsi dengan baik')
           : /^apa alasan /i.test(label) ? 'Alasan ketidakadaan' : id === status.id && availability ? 'Status' : shortLabels[id] || inventoryLabel(label);
-        const readyNote = allReady && id === total.id
-          ? `<small>${/siap digunakan/i.test(ready.label) ? 'Semuanya siap digunakan' : 'Semuanya berfungsi dengan baik'}</small>` : '';
+        const note = allSatelliteActive && id === 56 ? 'Semuanya Berfungsi dengan Baik dan dengan Layanan Aktif'
+          : allReady && id === total.id ? (/siap digunakan/i.test(ready.label) ? 'Semuanya siap digunakan' : 'Semuanya berfungsi dengan baik') : '';
+        const readyNote = note ? `<small>${note}</small>` : '';
         return `<div class="inventory-value" data-result="${id}"><dt>${escape(fieldLabel)}</dt>
           <dd class="${value == null ? 'survey-no-result' : ''}">${displayed}${readyNote}</dd></div>`;
       }).join('')}</dl></article>`;
