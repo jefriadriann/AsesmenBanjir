@@ -1,6 +1,7 @@
 /* Four intersecting ovals evoke the kawung batik motif. */
 :root[data-theme] #site-sidebar {
-  --kawung: #d6af6733;
+  --kawung: #e8b6758c;
+  --kawung-fill: #b87b442d;
   background:
     radial-gradient(ellipse at 2% 1%, #34576b 0%, transparent 38%),
     radial-gradient(ellipse at 100% 100%, #40333c 0%, transparent 60%),
@@ -15,13 +16,14 @@
   content: "";
   pointer-events: none;
   background:
-    radial-gradient(ellipse 18px 8px at 18px 27px, transparent 83%, var(--kawung) 90%, transparent 100%),
-    radial-gradient(ellipse 18px 8px at 54px 27px, transparent 83%, var(--kawung) 90%, transparent 100%),
-    radial-gradient(ellipse 8px 13.5px at 36px 13.5px, transparent 82%, var(--kawung) 90%, transparent 100%),
-    radial-gradient(ellipse 8px 13.5px at 36px 40.5px, transparent 82%, var(--kawung) 90%, transparent 100%),
-    radial-gradient(circle at 36px 27px, var(--kawung) 1px, transparent 2px);
-  background-size: 72px 54px;
-  mask-image: linear-gradient(155deg, #000 0%, transparent 22%, transparent 52%, #000 100%);
+    radial-gradient(ellipse 13px 6px at 13px 20px, var(--kawung-fill) 69%, var(--kawung) 78% 90%, transparent 100%),
+    radial-gradient(ellipse 13px 6px at 39px 20px, var(--kawung-fill) 69%, var(--kawung) 78% 90%, transparent 100%),
+    radial-gradient(ellipse 6px 10px at 26px 10px, var(--kawung-fill) 65%, var(--kawung) 76% 89%, transparent 100%),
+    radial-gradient(ellipse 6px 10px at 26px 30px, var(--kawung-fill) 65%, var(--kawung) 76% 89%, transparent 100%),
+    radial-gradient(circle at 26px 20px, #f4c989b0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 0 0, #e8b67568 1px, transparent 2px);
+  background-size: 52px 40px;
+  mask-image: linear-gradient(175deg, #000c 0%, #0008 18%, #0007 66%, #000 88%);
 }
 
 :root[data-theme] #site-sidebar .nav-item {
@@ -31,11 +33,12 @@
   padding-block: 9px;
   line-height: 1.3;
   border: 1px solid transparent;
+  background: #111f34b8;
   transition: background .18s ease, border-color .18s ease;
 }
 
 :root[data-theme] #site-sidebar .nav-item:hover {
-  background: #dcecff14;
+  background: #304862ee;
   border-color: #a2c2e23b;
 }
 
