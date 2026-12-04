@@ -103,7 +103,7 @@
       "129": 6,
       "130": "Tidak tersedia."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-42": {
     "answers": {
@@ -207,7 +207,7 @@
       "129": 18,
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-01": {
     "answers": {
@@ -256,7 +256,7 @@
       "121": "Tidak tersedia.",
       "124": "Tidak tersedia."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-03": {
     "answers": {
@@ -345,7 +345,7 @@
       "127": "Tidak tersedia.",
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-37": {
     "answers": {
@@ -447,7 +447,7 @@
       "129": 4,
       "130": "Tidak tersedia."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-05": {
     "answers": {
@@ -542,7 +542,7 @@
       "129": 10,
       "130": "Tidak tersedia."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-32": {
     "answers": {
@@ -649,7 +649,7 @@
       "129": 89,
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-38": {
     "answers": {
@@ -753,7 +753,7 @@
       "129": 17,
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-39": {
     "answers": {
@@ -864,7 +864,7 @@
       "129": 12,
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-16": {
     "answers": {
@@ -972,7 +972,7 @@
       "127": "Tidak tersedia.",
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-26": {
     "answers": {
@@ -1079,7 +1079,7 @@
       "127": "Tidak tersedia.",
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-09": {
     "answers": {
@@ -1171,7 +1171,7 @@
       "129": 56,
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-29": {
     "answers": {
@@ -1275,7 +1275,7 @@
       "129": 3,
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-08": {
     "answers": {
@@ -1383,7 +1383,7 @@
       "129": 1,
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-25": {
     "answers": {
@@ -1477,7 +1477,7 @@
       "127": "Tidak tersedia.",
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
   },
   "KPW-28": {
     "answers": {
@@ -1585,6 +1585,104 @@
       "129": 36,
       "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
     },
-    "source": "Survei KPwDN · pembaruan 4 Desember 2026"
+    "source": "Survei KPwDN · Data Prep2"
+  },
+  "KPW-31": {
+    "answers": {
+      "3": "Ya, saya pegawai yang menangani aset dan logistik MI",
+      "4": "Tersedia dan berfungsi dengan baik (pengumuman terdengar jelas).",
+      "5": "Tersedia.",
+      "6": 2,
+      "7": "Tidak tersedia.",
+      "9": "Tersedia dan jumlahnya mencukupi.",
+      "10": "Tersedia.",
+      "11": 70,
+      "12": "Tersedia.",
+      "13": 15,
+      "14": "Sudah ditetapkan, tetapi belum siap digunakan.",
+      "17": "1 LKA",
+      "19": "Siap digunakan.",
+      "20": "Tidak.",
+      "25": "Tersedia.",
+      "26": 70,
+      "27": "Tersedia dan berfungsi dengan baik.",
+      "28": "Tidak tersedia.",
+      "29": "Tersedia dan berfungsi dengan baik.",
+      "30": "Tersedia dan berfungsi dengan baik.",
+      "31": "Ketiganya tersedia.",
+      "33": "Tersedia.",
+      "34": 1,
+      "35": "Tersedia.",
+      "36": 6,
+      "37": "Tersedia.",
+      "38": 101,
+      "39": "Tersedia.",
+      "40": 2,
+      "41": "Tidak tersedia.",
+      "43": "Tersedia.",
+      "44": 7,
+      "45": "Tersedia.",
+      "46": 2,
+      "47": "Tersedia.",
+      "48": 2,
+      "49": "Tersedia.",
+      "50": 24,
+      "51": 0,
+      "52": "Tersedia dan berfungsi dengan baik.",
+      "53": 1,
+      "54": 1,
+      "55": "Tersedia.",
+      "56": 1,
+      "57": 1,
+      "58": 0,
+      "60": "Tidak.",
+      "63": "Tersedia",
+      "64": "Sudah dan berfungsi dengan baik",
+      "65": 1,
+      "66": 1,
+      "67": "Tersedia.",
+      "68": 7,
+      "69": "400, 400, 100, 100, 20, 10, 5",
+      "70": "8 jam",
+      "71": "500 l",
+      "72": "Berfungsi dengan baik.",
+      "73": "Tidak.",
+      "80": "400 l",
+      "81": "Belum.",
+      "88": "Ya.",
+      "89": "Tidak tersedia.",
+      "90": "-",
+      "93": "Tersedia.",
+      "95": 2,
+      "96": 2,
+      "97": "Tidak tersedia.",
+      "98": "-",
+      "101": "Tersedia dan aliran air lancar.",
+      "102": "Tersedia.",
+      "104": 2,
+      "105": 2,
+      "106": "Tidak tersedia.",
+      "107": "-",
+      "110": "Tersedia.",
+      "112": 13,
+      "113": 13,
+      "114": "Tersedia. ",
+      "115": 50,
+      "116": 5,
+      "117": "Tidak tersedia.",
+      "118": "Tersedia dan berfungsi dengan baik.",
+      "119": "Tersedia dan berfungsi dengan baik.",
+      "121": "Tersedia dan berfungsi dengan baik.",
+      "122": 115,
+      "123": 104,
+      "124": "Tersedia dan berfungsi dengan baik.",
+      "125": 120,
+      "126": 120,
+      "127": "Tersedia dan berfungsi dengan baik.",
+      "128": 72,
+      "129": 72,
+      "130": "Tersedia, terpasang, dan berfungsi pada kendaraan pengangkut."
+    },
+    "source": "Survei KPwDN · Data Prep2"
   }
 }

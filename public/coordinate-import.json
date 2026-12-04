@@ -1,16 +1,17 @@
 {
   "sourceFile": "Database-Koordinat-133-Lokasi.xlsx",
   "sha256": "7530a2dfd8a62968ae72e12d3d2c9c14cadfec2343b3d45def9788fdd1f6d461",
-  "total": 134,
-  "withCoordinates": 97,
+  "total": 114,
+  "withCoordinates": 113,
   "statusCounts": {
-    "ready_for_review": 61,
-    "needs_confirmation": 36,
-    "not_found": 37
+    "ready_for_review": 30,
+    "needs_confirmation": 15,
+    "not_found": 1,
+    "provided": 68
   },
   "heldCoordinateIds": [
     "KPW-13"
   ],
-  "additionalRowsImported": 1,
-  "policy": "Workbook asal ditambah pembaruan SKMU. Titik direktori adalah kandidat dan titik acuan wilayah tidak dihitung sebagai koordinat kantor."
+  "policy": "Koordinat SKMU mengikuti rekap pengguna. Entri tanpa titik dikeluarkan; titik Soa Sio ditampilkan sebagai Tidore.",
+  "skmuSource": "Rekap Kas Titipan (1).xlsx · pembaruan koordinat"
 }
