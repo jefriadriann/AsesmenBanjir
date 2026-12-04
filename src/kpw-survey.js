@@ -154,6 +154,15 @@ export function mountResultsImport(host, offices, onApplied) {
   };
 }
 
+function renderInventoryAnswer(id, value) {
+  if (![82,83,84,85,87].includes(id)) return escape(value).replace(/ \| |;\s*/g, '<br>');
+  const items = (Array.isArray(value) ? value : String(value).split(/[;|\r\n]+|(?<=\b\d{4})\s+dan\s+(?=simulasi\b)/i))
+    .map(item => String(item).trim().replace(/^\d+[.)]\s*/, '')).filter(Boolean);
+  return items.length > 1
+    ? `<ul>${items.map(item => `<li>${escape(item)}</li>`).join('')}</ul>`
+    : escape(items[0] ?? value);
+}
+
 function renderInventoryRows(fields, answers, record, office) {
   const rows = new Map();
   for (const field of fields) {
@@ -163,16 +172,31 @@ function renderInventoryRows(fields, answers, record, office) {
   }
   return Array.from(rows, ([row, group]) => {
     const [,, title, image] = Array.isArray(row) ? row : [null,null,inventoryLabel(row.label)];
+    const status = group[0];
+    const statusValue = String(answers[status.id] ?? '').trim();
+    const ready = group.find(({label}) => /^jumlah .+ yang (?:berfungsi dengan baik|siap digunakan)(?: \([^)]+\))?$/i.test(label));
+    const total = ready && group.find(({id,label}) => id !== ready.id && /^jumlah /i.test(label) && !/\byang\b/i.test(label));
+    const availability = /^(?:tidak )?tersedia\b/i.test(statusValue);
+    const allReady = total && !/\btidak (?:tersedia|berfungsi)\b/i.test(statusValue)
+      && Number(answers[total.id]) > 0 && Number(answers[ready.id]) === Number(answers[total.id]);
+    const fieldsToShow = group.filter(({id,label}) => {
+      if (/^apa alasan /i.test(label)) return /^tidak tersedia\b/i.test(statusValue) && String(answers[id] ?? '').trim();
+      if (!allReady) return true;
+      return id !== ready.id && !(id === status.id && /^tersedia(?: dan berfungsi dengan baik)?\.?$/i.test(statusValue));
+    });
     return `<article class="inventory-row" data-inventory-row>
       <header>${image && availableRowPhotos.has(image) ? photo(image,'inventory-photo') : ''}<h4>${escape(title)}</h4></header>
-      <dl>${group.map(({id,label}) => {
+      <dl>${fieldsToShow.map(({id,label}) => {
         const value = id === 2 ? office.name : answers[id];
         const privateField = [1,16,18,21,24,59].includes(id) && published[office.id] === record;
         const displayed = value == null ? (privateField ? 'Lihat rekap internal' : '—')
-          : escape(value).replace(/ \| |;\s*/g, '<br>');
-        const fieldLabel = shortLabels[id] || inventoryLabel(label);
+          : renderInventoryAnswer(id, value);
+        const fieldLabel = id === total?.id ? 'Jumlah' : id === ready?.id ? (/siap digunakan/i.test(label) ? 'Siap digunakan' : 'Berfungsi dengan baik')
+          : /^apa alasan /i.test(label) ? 'Alasan ketidakadaan' : id === status.id && availability ? 'Status' : shortLabels[id] || inventoryLabel(label);
+        const readyNote = allReady && id === total.id
+          ? `<small>${/siap digunakan/i.test(ready.label) ? 'Semuanya siap digunakan' : 'Semuanya berfungsi dengan baik'}</small>` : '';
         return `<div class="inventory-value" data-result="${id}"><dt>${escape(fieldLabel)}</dt>
-          <dd class="${value == null ? 'survey-no-result' : ''}">${displayed}</dd></div>`;
+          <dd class="${value == null ? 'survey-no-result' : ''}">${displayed}${readyNote}</dd></div>`;
       }).join('')}</dl></article>`;
   }).join('');
 }

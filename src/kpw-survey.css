@@ -241,6 +241,9 @@
 .inventory-value {min-width: 0}
 .inventory-value dt {font-size: 12px; color: #4a657d; margin-bottom: 4px}
 .inventory-value dd {margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; font-weight: 660}
+.inventory-value dd small {display:block;color:#365570;font-weight:500}
+.inventory-value dd ul {margin:0;padding-inline-start:1.2em;list-style:disc;white-space:normal}
+.inventory-value dd li + li {margin-top:4px}
 .inventory-value .survey-no-result {color: #536c82}
 .inventory-row[hidden], .survey-section[hidden], [data-inventory-message][hidden] {display: none}
 @media (max-width: 720px) {
