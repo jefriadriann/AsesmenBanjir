@@ -29,7 +29,7 @@
 #site-sidebar .wordmark {
   font-size: 25px;
   line-height: 1.1;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 #site-sidebar .wordmark small {
@@ -46,7 +46,7 @@
 
 @media (min-width: 641px) {
   #app:not(.sidebar-compact) {
-    --navigation-width: clamp(230px, 24vw, 274px);
+    --navigation-width: clamp(174px, 14vw, 198px);
   }
 
   #app:not(.sidebar-compact) #site-sidebar {
