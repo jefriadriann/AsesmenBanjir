@@ -1,4 +1,4 @@
-import {mountKnowledge} from './chat-workspace.js';
+import {mountJuknis} from './juknis-workspace.js';
 import {mktbiStatuses,mktbiLevels,highestMktbiStatus,mktbiDeclarations} from './mktbi-status.js';
 import {mountRainfall} from './rainfall.js';
 import {createMapMeasure} from './map-measure.js';
@@ -16,7 +16,7 @@ import {bankLogo,bankBrand} from './banks.js';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './fonts.css';
-import {createIcons,CloudRain,Map as MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,MessageCircle,BookOpen} from 'lucide';
+import {createIcons,CloudRain,Map as MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen} from 'lucide';
 import './style.css';
 import './studio.css';
 import './aurora.css';
@@ -26,7 +26,7 @@ import './modern.css';
 import './map-workspace.css';
 import {mountDisasterCenter} from './disaster-center.js';
 import {mountInteractionEffects} from './interaction-effects.js';
-const icons={CloudRain,Map:MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,MessageCircle,BookOpen};
+const icons={CloudRain,Map:MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen};
 const i=(name,cls='')=>`<i data-lucide="${name}" class="${cls}"></i>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function mktbiSummary(id) {
@@ -72,7 +72,6 @@ document.querySelector('#app').innerHTML=`
  <a id="map-nav" aria-label="Asesmen Risiko Banjir" title="Asesmen Risiko Banjir" class="nav-item active" href="#peta" aria-current="page">${i('map')}<span>Asesmen Risiko Banjir</span></a>
  <a class="nav-item" id="news-nav" aria-label="Berita kebencanaan" title="Berita kebencanaan" href="#berita">${i('file-spreadsheet')}<span>Berita kebencanaan</span></a><a class="nav-item" id="readiness-nav" aria-label="Kesiapan sarpras" title="Kesiapan sarpras" href="#sarpras">${i('shield-check')}<span>Kesiapan sarpras</span></a>
  <a id="simulation-nav" class="nav-item" href="#simulasi" title="Simulasi Bencana" aria-label="Simulasi Bencana">${i('triangle-alert')}<span>Simulasi Bencana</span></a>
- <a id="chatbot-nav" class="nav-item" href="#chatbot" aria-label="Chatbot" title="Chatbot">${i('message-circle')}<span>Chatbot</span></a>
  <a id="juknis-nav" class="nav-item" href="#juknis" aria-label="Referensi Juknis" title="Referensi Juknis">${i('book-open')}<span>Referensi Juknis</span></a>
  <div class="sidebar-bottom"><div class="source-mini">${i('file-spreadsheet')}<span>Data bersumber dari Excel<small>Rekap jaringan SKMU</small></span></div><div class="sidebar-signature"><span class="profile-avatar">JA</span><div>Asesmen Banjir<small>Peta jaringan kas</small></div><span class="version">v0.2</span></div></div>
 </aside>
@@ -360,14 +359,14 @@ const watch = mountNewsWatch({
   map, locations: data, readiness: surveyOfficeSummary,
   onActive: (active, refresh) => news.setMapActive(active, refresh),
 });
-const showKnowledge=mountKnowledge(document.querySelector('.app-main'));
+const showJuknis=mountJuknis(document.querySelector('.app-main'));
 function applyWorkspace(){
  const [view,id]=location.hash.slice(1).split('/');
  const isReadiness=view==='sarpras', isNews=view==='berita', isSummary=view==='ringkasan', isSimulation=view==='simulasi';
- const isChat=view==='chatbot', isJuknis=view==='juknis';
- const isMap=!(isReadiness||isNews||isSummary||isSimulation||isChat||isJuknis);
- showKnowledge(view);
- for(const [nav,active] of [['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['simulation',isSimulation],['chatbot',isChat],['juknis',isJuknis]]){
+ const isJuknis=view==='juknis';
+ const isMap=!(isReadiness||isNews||isSummary||isSimulation||isJuknis);
+ showJuknis(isJuknis);
+ for(const [nav,active] of [['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['simulation',isSimulation],['juknis',isJuknis]]){
   const link=document.querySelector('#'+nav+'-nav');
   link.classList.toggle('active',active);
   link.setAttribute('aria-current',active?'page':'false');
@@ -378,7 +377,7 @@ function applyWorkspace(){
  document.querySelector('#peta').classList.toggle('hidden',!isMap);
  document.querySelector('#monitoring-summary').hidden=!isSummary;
  document.querySelector('.app-main').classList.toggle('readiness-active',isReadiness);
- document.querySelector('.map-title h1').textContent=isChat?'Chatbot':isJuknis?'Referensi Juknis':isSummary?'Ringkasan Pantauan':isNews?'Berita kebencanaan':isReadiness?'Kesiapan Sarpras':isSimulation?'Simulasi Bencana':'Asesmen Risiko Banjir';
+ document.querySelector('.map-title h1').textContent=isJuknis?'Referensi Juknis':isSummary?'Ringkasan Pantauan':isNews?'Berita kebencanaan':isReadiness?'Kesiapan Sarpras':isSimulation?'Simulasi Bencana':'Asesmen Risiko Banjir';
  document.querySelector('.title-tag').innerHTML=i('globe')+(isReadiness?'46 KPw':'Indonesia');
  if(!isMap){
   toggleDistance(false);map.closePopup();
