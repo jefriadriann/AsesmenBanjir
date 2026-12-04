@@ -19,6 +19,15 @@ test('maps survey results by office and header, preserving zero and distinguishi
   assert.equal(simulationStatus({81:'Belum.'}), 'Belum');
 });
 
-test('rejects duplicate KPw responses before applying import', () => {
-  assert.throws(() => readSurveyRows([[label(2), label(81)], ['Sibolga','Sudah'], ['Sibolga','Belum']], questions, offices), /beberapa respons/);
+test('keeps the latest valid Kepala MI response ahead of newer submissions by other roles', () => {
+  const result = readSurveyRows([
+    [label(2),label(81),label(3),label(1),'Completion time'],
+    ['Sibolga','Belum','Ya, saya Kepala MI','Contoh A','2026-12-01T10:00:00Z'],
+    ['Sibolga','Sudah','Ya, saya Kepala MI','Contoh B','2026-12-02T10:00:00Z'],
+    ['Sibolga','Belum','Ya, saya PAM organik','Contoh C','2026-12-03T10:00:00Z'],
+    ['Sibolga','Belum','Ya, saya Kepala MI','test','2026-12-04T10:00:00Z'],
+  ], questions, offices);
+  assert.equal(result.data['KPW-04'][81],'Sudah');
+  assert.deepEqual(result.selectedRows,[3]);
+  assert.equal(result.ignored,3);
 });

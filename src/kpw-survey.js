@@ -101,7 +101,7 @@ function scoreSummary(record) {
 
 export function mountResultsImport(host, offices, onApplied) {
   host.innerHTML = `<details class="survey-import"><summary>Impor hasil survei Excel</summary>
-    <p>Pilih ekspor Excel dari Microsoft Forms yang berisi satu respons final per KPw. Data impor tersedia di browser ini dan menggantikan tampilan contoh.</p>
+    <p>Pilih ekspor Excel dari Microsoft Forms dengan prioritas respons Kepala Unit MI per KPw. Data impor tersedia di browser ini dan menggantikan tampilan contoh.</p>
     <label>Berkas .xlsx <input type="file" accept=".xlsx"></label>
     <div data-import-review role="status"></div>
     <button type="button" data-apply disabled>Terapkan hasil</button></details>`;
@@ -131,6 +131,7 @@ export function mountResultsImport(host, offices, onApplied) {
       if (!parsed) throw lastError || Error('Lembar respons tidak ditemukan.');
       const replacements = Object.keys(parsed.data).filter(id => readImportedResults()[id]).length;
       review.textContent = `${Object.keys(parsed.data).length} KPw · ${parsed.columns}/${questions.length} kolom dikenali`
+        + (parsed.ignored ? ` · ${parsed.ignored} respons tidak dipakai setelah seleksi` : '')
         + (replacements ? ` · ${replacements} hasil KPw akan diganti` : '')
         + (parsed.unmatched.length ? ` · Kolom belum cocok: ${parsed.unmatched.join(', ')}. Samakan judulnya dengan butir PDF lalu unggah ulang untuk menangkap kolom tersebut.` : '');
       pending = {data: parsed.data, source: file.name};
@@ -169,7 +170,7 @@ export function mountSurveyResults(host, office, {simulationOnly = false} = {}) 
     ${record && simulationOnly ? `<div class="survey-drill-banner">${photo('personnel')}<div><span>Pelaporan ke DMR</span><strong>${escape(answers[86] || 'Belum ada data')}</strong></div></div>` : ''}
     ${record ? '<h3 class="survey-inventory-title">Rincian per kelompok</h3>' : ''}
     ${record ? groups.map(([label, first, last, image]) => {
-      const fields = questions.filter(question => question.id >= first && question.id <= last);
+      const fields = questions.filter(question => question.id >= first && question.id <= last || first === 33 && [131,132].includes(question.id));
       const filled = fields.filter(({id}) => id === 2 || answers[id] != null).length;
       return `<details class="survey-section" ${first === 81 ? 'open' : ''}><summary>${image ? photo(image, 'survey-section-photo') : ''}<span>${label}<small>${filled}/${fields.length} butir terisi</small></span></summary>
         <dl class="survey-fields">${fields.map(({id, label}) => {

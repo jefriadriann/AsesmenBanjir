@@ -26,13 +26,14 @@ export function readSurveyRows(rows, questions, offices) {
   if (new Set(columns.map(c => c.id)).size !== columns.length) throw Error('Ada judul butir survei yang muncul lebih dari sekali.');
   const officeColumn = columns.find(column => column.id === 2).index;
   const officeByName = new Map(offices.flatMap(office => [office.id, office.name, office.city, officeCode(office)].filter(Boolean).map(name => [officeKey(name), office.id])));
-  const data = {};
+  const completedIndex = rows[headerIndex].findIndex(cell => /^(?:completion time|waktu penyelesaian|waktu selesai)$/.test(normalize(cell)));
+  const selected = new Map();
+  let ignored = 0;
   for (const [index, row] of rows.entries()) {
     if (index <= headerIndex || row.every(cell => cell == null || cell === '')) continue;
     const office = String(row[officeColumn] ?? '').trim();
     const id = officeByName.get(officeKey(office));
     if (!id) throw Error(`Baris ${index + 1}. KPwDN tidak dikenali (${office || 'kosong'}).`);
-    if (data[id]) throw Error(`Ada beberapa respons untuk ${office}. Sisakan satu respons final per KPw sebelum mengimpor.`);
     const answers = {};
     for (const column of columns) {
       if (column.id === 2) continue;
@@ -40,13 +41,25 @@ export function readSurveyRows(rows, questions, offices) {
       if (value != null && String(value).trim() !== '') answers[column.id] = value instanceof Date
         ? new Intl.DateTimeFormat('id-ID', {dateStyle:'medium', timeZone:'UTC'}).format(value) : value;
     }
-    if (Object.keys(answers).length) data[id] = answers;
+    const testName = /^(?:test|tes|dummy|uji coba)$/.test(normalize(answers[1]));
+    if (testName || normalize(answers[3]) === 'bukan'
+      || !Object.keys(answers).some(key => Number(key) >= 4)) { ignored++; continue; }
+    const candidate = {
+      answers, row: index + 1,
+      head: Number(/\bkepala(?: unit)? mi\b/.test(normalize(answers[3]))),
+      completed: Date.parse(row[completedIndex]) || 0,
+    };
+    const previous = selected.get(id);
+    if (previous) ignored++;
+    if (!previous || candidate.head > previous.head
+      || candidate.head === previous.head && candidate.completed >= previous.completed) selected.set(id, candidate);
   }
+  const data = Object.fromEntries([...selected].map(([id, record]) => [id, record.answers]));
   if (!Object.keys(data).length) throw Error('Belum ada jawaban KPw di berkas ini.');
   const used = new Set(columns.map(column => column.index));
   const metadata = /^(?:id|waktu mulai|waktu penyelesaian|waktu selesai|email|nama|start time|completion time|name|last modified time|waktu modifikasi terakhir)$/;
   const unmatched = rows[headerIndex].filter((cell, i) => cell && !used.has(i) && !excluded.test(normalize(cell)) && !metadata.test(normalize(cell)));
-  return {data, columns: columns.length, unmatched};
+  return {data, columns: columns.length, unmatched, ignored, selectedRows: [...selected.values()].map(record => record.row)};
 }
 
 export function simulationStatus(answers) {

@@ -969,9 +969,9 @@
   },
   {
     "id": 129,
-    "label": "Jumlah penjernih udara (air purifier) di kantor yang",
+    "label": "Jumlah penjernih udara (air purifier) di kantor yang berfungsi dengan baik (unit)",
     "type": "number",
-    "hint": "berfungsi dengan baik (unit) * Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
+    "hint": "Masukkan 0 jika seluruhnya tidak layak atau tidak berfungsi. Angka maksimal sama dengan jumlah yang tersedia."
   },
   {
     "id": 130,
@@ -983,5 +983,15 @@
       "Tidak tersedia"
     ],
     "hint": "Periksa perlengkapan kendaraan pengangkut yang disiapkan untuk evakuasi."
+  },
+  {
+    "id": 131,
+    "label": "Apakah ada tangki genset yang dipakai bersama?",
+    "type": "select"
+  },
+  {
+    "id": 132,
+    "label": "Kapasitas tangki genset yang dipakai bersama (liter)",
+    "type": "number"
   }
 ]
