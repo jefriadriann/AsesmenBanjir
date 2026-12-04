@@ -1,22 +1,26 @@
 [
   {
-    "title": "Juknis Penanggulangan Banjir",
+    "title": "Penanggulangan Banjir",
     "url": "/juknis/banjir.pdf",
-    "pages": 17
+    "pages": 17,
+    "cover": "banjir"
   },
   {
-    "title": "Juknis Penanggulangan Gempa Bumi dan Tsunami",
+    "title": "Penanggulangan Gempa Bumi dan Tsunami",
     "url": "/juknis/gempa.pdf",
-    "pages": 15
+    "pages": 15,
+    "cover": "gempa"
   },
   {
-    "title": "Juknis Penanggulangan Erupsi Gunung Api",
+    "title": "Penanggulangan Erupsi Gunung Api",
     "url": "/juknis/erupsi.pdf",
-    "pages": 15
+    "pages": 15,
+    "cover": "erupsi"
   },
   {
-    "title": "Juknis Penanggulangan Kabut Asap",
+    "title": "Penanggulangan Kabut Asap",
     "url": "/juknis/asap.pdf",
-    "pages": 13
+    "pages": 13,
+    "cover": "asap"
   }
 ]
