@@ -370,10 +370,24 @@ export function createSimulationWorkspace(data) {
       const results = readResults();
       const status = office => simulationStatus(results[office.id]?.answers);
       const statuses = ['Sudah','Belum',''];
+      const completed = offices.filter(office => status(office) === 'Sudah');
+      const reporting = [
+        ['sudah semua', 'Sudah melaporkan semua'],
+        ['belum semua', 'Melaporkan sebagian'],
+        ['belum sama sekali', 'Belum melaporkan sama sekali'],
+      ];
+      const reportStatuses = completed.map(office => String(results[office.id]?.answers[86] ?? '')
+        .trim().toLowerCase().replace(/[.!]+$/, ''));
+      const counts = reporting.map(([key,label]) => ({label,count:reportStatuses.filter(value => value === key).length}));
+      const unknownReports = completed.length - counts.reduce((sum, item) => sum + item.count, 0);
+      const breakdown = `<ul class="simulation-reporting" aria-label="Pelaporan ke DMR">
+        ${counts.map(({label,count}) => `<li><span>${label}</span><b>${count}</b></li>`).join('')}
+      </ul>${unknownReports ? `<small class="simulation-reporting-unknown">${unknownReports} KPw belum mengisi status DMR</small>` : ''}`;
+
       const visible = offices.filter(office => !filter || (status(office) || 'unknown') === filter);
       host.innerHTML = `<header class="survey-landing-hero simulation-landing"><div><p>Survei KPwDN · Akhir 2026</p><h1>Simulasi Bencana</h1>
         <span>Pantau pelaksanaan, mitra, dan pelaporan ke DMR per kantor.</span><a href="#sarpras">Lihat Kesiapan Sarpras ↗</a></div></header>
-        <div class="simulation-metrics">${statuses.map(s => `<div><span>${statusLabel(s)}</span><strong>${offices.filter(o => status(o) === s).length}</strong></div>`).join('')}</div>
+        <div class="simulation-metrics">${statuses.map(s => `<div><span>${statusLabel(s)}</span><strong>${offices.filter(o => status(o) === s).length}</strong>${s === 'Sudah' ? breakdown : ''}</div>`).join('')}</div>
         <div data-import></div>
         <label class="survey-filter">Status simulasi <select data-sim-filter>
         ${[['','Semua KPw'],['Sudah','Sudah simulasi'],['Belum','Belum simulasi'],['unknown','Belum ada data']].map(([v,s]) => `<option value="${v}" ${v === filter ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
