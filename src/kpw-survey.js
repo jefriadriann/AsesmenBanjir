@@ -1,4 +1,5 @@
 import demo from './kpw-demo-results.json';
+import published from './kpw-published-results.json';
 import questions from './kpw-survey.json';
 import {bankLogo} from './banks.js';
 import {readSurveyRows, simulationStatus} from './kpw-results-import.js';
@@ -45,9 +46,7 @@ function readImportedResults() {
 }
 
 function readResults() {
-  const imported = readImportedResults();
-  if (Object.keys(imported).length) return imported;
-  return Object.fromEntries(Object.entries(demo.offices).map(([id, values]) => [id, {...values, source: demo.source, sample: true}]));
+  return {...readImportedResults(), ...published};
 }
 
 const percentage = new Intl.NumberFormat('id-ID', {style:'percent', maximumFractionDigits:1});
@@ -75,7 +74,7 @@ export function surveyOverview() {
   const results = readResults();
   const records = Object.values(results);
   if (!records.length || !records.every(record => record.sample)) {
-    return `<p class="survey-sample">Hasil impor · ${records.length}/46 KPw memiliki respons di browser ini.</p>${networkEquipment(records)}`;
+    return `<p class="survey-sample">Hasil survei aktual · ${records.length}/46 KPw memiliki respons.</p>${networkEquipment(records)}`;
   }
   const average = records.reduce((sum, record) => sum + record.score, 0) / records.length;
   return `${demoNotice}<div class="simulation-metrics">
@@ -101,7 +100,7 @@ function scoreSummary(record) {
 
 export function mountResultsImport(host, offices, onApplied) {
   host.innerHTML = `<details class="survey-import"><summary>Impor hasil survei Excel</summary>
-    <p>Pilih ekspor Excel dari Microsoft Forms dengan prioritas respons Kepala Unit MI per KPw. Data impor tersedia di browser ini dan menggantikan tampilan contoh.</p>
+    <p>Pilih ekspor Excel dari Microsoft Forms dengan prioritas respons Kepala Unit MI per KPw. Hasil yang sudah diterbitkan berlaku untuk semua pengguna. Impor di browser dapat menambahkan KPw di luar rekap terbit.</p>
     <label>Berkas .xlsx <input type="file" accept=".xlsx"></label>
     <div data-import-review role="status"></div>
     <button type="button" data-apply disabled>Terapkan hasil</button></details>`;
@@ -182,7 +181,7 @@ export function mountSurveyResults(host, office, {simulationOnly = false} = {}) 
                ${rubric.options.length ? `<ul>${rubric.options.map(([answer, points]) => `<li>${escape(answer)} · ${typeof points === 'number' ? percent(points) : escape(points)}</li>`).join('')}</ul>` : ''}</details>`
             : '';
           return `<div class="survey-field" data-result="${id}"><dt>${escape(shortLabels[id] || inventoryLabel(label))}</dt>
-            <dd class="${value == null ? 'survey-no-result' : ''}">${value == null ? '—' : escape(value).replace(/ \| /g, '<br>')}</dd>
+            <dd class="${value == null ? 'survey-no-result' : ''}">${value == null ? ([1,16,18,21,24,59].includes(id) && published[office.id] === record ? 'Lihat rekap internal' : '—') : escape(value).replace(/ \| /g, '<br>')}</dd>
             ${score == null ? '' : `<small>${id === 81 ? 'Kontribusi simulasi' : 'Nilai butir'} · ${percent(score)}</small>`}${details}</div>`;
         }).join('')}</dl></details>`;
     }).join('') : ''}`;
