@@ -23,4 +23,9 @@ export function bankBrand(location){
  [/sumatera selatan dan bangka belitung/,'bank-bpd-sumsel-babel','Bank Sumsel Babel']];
  const match=tests.find(([pattern])=>pattern.test(bank));return match?{slug:match[1],name:match[2]}:null;
 }
-export function bankLogo(location){const brand=bankBrand(location);return brand?`<img class="bank-logo" src="/bank-logos/${brand.slug}.svg" alt="Logo ${brand.name}" draggable="false" loading="eager">`:'<span class="bank-logo-fallback" title="Bank pengelola belum dapat dipastikan"><span></span><span></span><span></span></span>';}
+export function bankLogo(location) {
+ const brand=bankBrand(location);
+ if(brand) return `<img class="bank-logo" src="/bank-logos/${brand.slug}.svg" alt="Logo ${brand.name}" draggable="false" loading="eager">`;
+ const label=/\bbpd\b/i.test(location.bank||'')?'BPD':'SKMU';
+ return `<span class="bank-logo-fallback">${label}</span>`;
+}
