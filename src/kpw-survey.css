@@ -151,3 +151,102 @@
 .survey-drill-banner {display: flex; align-items: center; gap: 14px; margin-block: 12px; overflow: hidden; border-radius: 10px; background: #1a3249}
 .survey-drill-banner img {width: min(33%,180px); height: 88px; object-fit: cover}
 .survey-drill-banner strong {display: block}
+
+/* The two readiness workspaces use a shared light canvas and navy accents. */
+#readiness-workspace, #simulation-workspace {
+  background: #fff;
+  color: #142c43;
+  color-scheme: light;
+  filter: none;
+  padding-inline: clamp(14px, 3vw, 48px);
+}
+#readiness-workspace .readiness-detail-nav {
+  position: static;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+#readiness-workspace .readiness-detail-nav button {min-height: 38px}
+#readiness-workspace .readiness-page-head h1,
+#simulation-workspace > h1 {font-size: clamp(28px, 4vw, 46px); letter-spacing: -.045em}
+#readiness-workspace .readiness-page-head p,
+#readiness-workspace .sarpras-photo-note,
+#readiness-workspace .equipment-gallery:not(.survey-form *) :is(p,a) {color: #38546c}
+#readiness-workspace .sarpras-photo-note a, #simulation-workspace > .survey-back {color: #285779}
+#readiness-workspace .equipment-card, #simulation-workspace .simulation-metrics div,
+#simulation-workspace .simulation-list a {color: #ecf6ff}
+#simulation-workspace > .survey-filter select {color-scheme: dark}
+
+.survey-form {
+  color: #162e46;
+  color-scheme: light;
+  background: #fff;
+  border-color: #d6e0ea;
+  padding: clamp(14px, 2.4vw, 28px);
+}
+.survey-form > header:first-child {
+  margin: 0 0 8px;
+}
+.survey-form h2 {font-size: clamp(23px, 3vw, 36px); letter-spacing: -.04em}
+.survey-form .survey-eyebrow, .survey-form > p,
+.survey-form .equipment-gallery :is(p,a), .inventory-toolbar label {color: #425f77}
+.survey-form .equipment-card, .survey-form .survey-drill-banner {color: #ecf6ff}
+.survey-form .survey-callout {background: #142d46}
+.inventory-toolbar {
+  display: flex;
+  gap: 12px 20px;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 24px 0 12px;
+}
+.inventory-toolbar h3 {margin: 0}
+.inventory-toolbar label {
+  display: grid;
+  gap: 4px;
+  flex: 0 1 340px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.inventory-toolbar input {
+  width: 100%;
+  border: 1px solid #a1b6c9;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: #fff;
+  color: #142c43;
+  font: inherit;
+}
+.inventory-toolbar p {flex: 1 0 100%; margin: 0; font-size: 13px}
+.survey-section:has(.inventory-rows) {border-color: #d5e0e9; overflow: hidden}
+.survey-section:has(.inventory-rows) > summary {background: #17334e; color: #f1f7fe}
+.survey-section > summary small {color: #bdd2e7}
+.inventory-row {
+  display: grid;
+  grid-template-columns: minmax(150px, .9fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 10px 20px;
+  padding: 14px;
+  background: #fff;
+}
+.inventory-row + .inventory-row {border-top: 1px solid #dce5ee}
+.inventory-row > header {justify-content: flex-start; flex-wrap: nowrap; align-items: center}
+.inventory-row h4 {margin: 0; font-size: 14px}
+.inventory-photo {width: 72px; height: 50px; object-fit: cover; border-radius: 6px; flex: none}
+.inventory-row dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px,100%),1fr));
+  gap: 12px 16px;
+  margin: 0;
+}
+.inventory-value {min-width: 0}
+.inventory-value dt {font-size: 12px; color: #4a657d; margin-bottom: 4px}
+.inventory-value dd {margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; font-weight: 660}
+.inventory-value .survey-no-result {color: #536c82}
+.inventory-row[hidden], .survey-section[hidden], [data-inventory-message][hidden] {display: none}
+@media (max-width: 720px) {
+  .inventory-row {grid-template-columns: 1fr}
+  .inventory-row dl {grid-template-columns: repeat(auto-fit,minmax(min(115px,100%),1fr))}
+}
+[data-theme=dark] #readiness-workspace :is(.readiness-page-head p, .readiness-directory-head > div > span) {
+  color: #38546c !important;
+}

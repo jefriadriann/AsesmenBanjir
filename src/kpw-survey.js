@@ -14,6 +14,29 @@ const sections = [
   ['Gempa & tsunami', 118, 123, 'evacplan'], ['Erupsi gunung api', 124, 126, 'lights'],
   ['Kabut asap & karhutla', 127, 130, 'ppe'],
 ];
+const inventoryRows = [
+  [1,3,'Administrasi KPw'], [5,6,'Kendaraan evakuasi','vehicles'], [7,8,'Ambulans','ambulance'],
+  [9,9,'Perlengkapan P3K','medical'], [10,11,'Kacamata pelindung'], [12,13,'Oksigen portabel'],
+  [14,16,'Shelter','shelter'], [17,24,'Kesiapan LKA','lka'], [25,26,'Masker'],
+  [31,32,'Jalur keluar & titik kumpul','evacplan'], [33,34,'SCBA','scba'],
+  [35,36,'Baju tahan panas'], [37,38,'Helm keselamatan','helmet'], [39,40,'Body harness','harness'],
+  [41,42,'Sepatu keselamatan'], [43,44,'Lampu darurat','lights'], [45,46,'Kursi roda','wheelchair'],
+  [47,48,'Tandu','stretcher'], [49,51,'Radio HT','radio'], [52,54,'Repeater'],
+  [55,62,'Telepon satelit','satphone'], [63,66,'Starlink'], [67,80,'Genset & BBM','generator',131,132],
+  [81,84,'Pelaksanaan simulasi','personnel'], [85,85,'Mitra pelaksanaan'],
+  [86,87,'Pelaporan ke DMR'], [88,88,'Kesiapan pegawai'],
+  [89,92,'Karung pasir','sandbags'], [93,96,'Pompa portabel','pump'], [97,100,'Pompa sump pit'],
+  [101,101,'Saluran drainase','assets'], [102,105,'Perahu karet','boat'],
+  [106,109,'Motor tempel','outboard'], [110,113,'Dayung','paddles'],
+  [114,116,'Rompi pelampung','lifejackets'], [117,117,'Pelindung peralatan listrik','tarpaulin'],
+  [119,120,'Tangga darurat'], [121,123,'APAR','apar'], [124,126,'Senter','lights'],
+  [127,129,'Penjernih udara','air-purifier'],
+];
+const availableRowPhotos = new Set(["apar", "stretcher", "assets", "barrier", "bedding", "boat", "drainage", "evac-firstaid", "evacplan", "food", "generator", "lifejackets", "lights", "lka", "medical", "monitoring", "outboard", "paddles", "personnel", "ppe", "pump", "radio", "rope", "sandbags", "sanitation", "satphone", "shelter", "tarpaulin", "ups", "vehicles"]);
+const rowByField = new Map(inventoryRows.flatMap(row => {
+  const [first,last,,, ...extra] = row;
+  return questions.filter(({id}) => (id >= first && id <= last) || extra.includes(id)).map(({id}) => [id,row]);
+}));
 const equipment = [
   ['sandbags','Karung pasir',89,92,91], ['pump','Pompa portabel',93,96,95],
   ['boat','Perahu karet',102,105,104], ['lifejackets','Rompi pelampung',114,116,115],
@@ -153,6 +176,54 @@ export function mountResultsImport(host, offices, onApplied) {
   };
 }
 
+function renderInventoryRows(fields, answers, record, office) {
+  const rows = new Map();
+  for (const field of fields) {
+    const row = rowByField.get(field.id) || field;
+    if (!rows.has(row)) rows.set(row, []);
+    rows.get(row).push(field);
+  }
+  return Array.from(rows, ([row, group]) => {
+    const [,, title, image] = Array.isArray(row) ? row : [null,null,inventoryLabel(row.label)];
+    return `<article class="inventory-row" data-inventory-row>
+      <header>${image && availableRowPhotos.has(image) ? photo(image,'inventory-photo') : ''}<h4>${escape(title)}</h4></header>
+      <dl>${group.map(({id,label}) => {
+        const value = id === 2 ? office.name : answers[id];
+        const privateField = [1,16,18,21,24,59].includes(id) && published[office.id] === record;
+        const displayed = value == null ? (privateField ? 'Lihat rekap internal' : '—')
+          : escape(value).replace(/ \| |;\s*/g, '<br>');
+        const fieldLabel = shortLabels[id] || inventoryLabel(label);
+        return `<div class="inventory-value" data-result="${id}"><dt>${escape(fieldLabel)}</dt>
+          <dd class="${value == null ? 'survey-no-result' : ''}">${displayed}</dd></div>`;
+      }).join('')}</dl></article>`;
+  }).join('');
+}
+
+function bindInventorySearch(host) {
+  const input = host.querySelector('[data-inventory-search]');
+  if (!input) return;
+  const sections = [...host.querySelectorAll('.survey-section:has(.inventory-rows)')];
+  const initial = sections.map(section => section.open);
+  const message = host.querySelector('[data-inventory-message]');
+  input.addEventListener('input', () => {
+    const terms = input.value.toLocaleLowerCase('id').trim().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const [index, section] of sections.entries()) {
+      let matches = 0;
+      for (const row of section.querySelectorAll('[data-inventory-row]')) {
+        const text = row.textContent.toLocaleLowerCase('id');
+        row.hidden = !terms.every(term => text.includes(term));
+        if (!row.hidden) matches++;
+      }
+      section.hidden = matches === 0;
+      section.open = terms.length ? matches > 0 : initial[index];
+      count += matches;
+    }
+    message.hidden = !terms.length;
+    message.textContent = count ? `${count} baris cocok` : 'Tidak ada hasil. Coba nama peralatan atau istilah lain.';
+  });
+}
+
 export function mountSurveyResults(host, office, {simulationOnly = false} = {}) {
   const record = readResults()[office.id];
   const answers = record?.answers || {};
@@ -167,24 +238,16 @@ export function mountSurveyResults(host, office, {simulationOnly = false} = {}) 
     ${record ? `<p>Sumber · ${escape(record.source)}</p>` : '<p>Hasil survei 2026 belum tersedia untuk KPw ini.</p>'}
     ${record && !simulationOnly ? equipmentGallery(answers) : ''}
     ${record && simulationOnly ? `<div class="survey-drill-banner">${photo('personnel')}<div><span>Pelaporan ke DMR</span><strong>${escape(answers[86] || 'Belum ada data')}</strong></div></div>` : ''}
-    ${record ? '<h3 class="survey-inventory-title">Rincian per kelompok</h3>' : ''}
+    ${record ? `<div class="inventory-toolbar"><div><h3 class="survey-inventory-title">Rincian per kelompok</h3></div>
+      <label>${simulationOnly ? 'Cari rincian simulasi' : 'Cari sarpras'}<input type="search" data-inventory-search placeholder="${simulationOnly ? 'Jenis, tanggal, mitra, atau status DMR' : 'Dayung, genset, LKA, APAR…'}"></label>
+      <p data-inventory-message role="status" hidden></p></div>` : ''}
     ${record ? groups.map(([label, first, last, image]) => {
       const fields = questions.filter(question => question.id >= first && question.id <= last || first === 33 && [131,132].includes(question.id));
       const filled = fields.filter(({id}) => id === 2 || answers[id] != null).length;
       return `<details class="survey-section" ${first === 81 ? 'open' : ''}><summary>${image ? photo(image, 'survey-section-photo') : ''}<span>${label}<small>${filled}/${fields.length} butir terisi</small></span></summary>
-        <dl class="survey-fields">${fields.map(({id, label}) => {
-          const value = id === 2 ? office.name : answers[id];
-          const score = id === 81 ? record.drillContribution : record.scores?.[id];
-          const rubric = record.sample && demo.rubric[id];
-          const details = rubric && (score != null || rubric.options.length)
-            ? `<details><summary>Rubrik butir</summary><p>${escape(rubric.note)}</p>
-               ${rubric.options.length ? `<ul>${rubric.options.map(([answer, points]) => `<li>${escape(answer)} · ${typeof points === 'number' ? percent(points) : escape(points)}</li>`).join('')}</ul>` : ''}</details>`
-            : '';
-          return `<div class="survey-field" data-result="${id}"><dt>${escape(shortLabels[id] || inventoryLabel(label))}</dt>
-            <dd class="${value == null ? 'survey-no-result' : ''}">${value == null ? ([1,16,18,21,24,59].includes(id) && published[office.id] === record ? 'Lihat rekap internal' : '—') : escape(value).replace(/ \| /g, '<br>')}</dd>
-            ${score == null ? '' : `<small>${id === 81 ? 'Kontribusi simulasi' : 'Nilai butir'} · ${percent(score)}</small>`}${details}</div>`;
-        }).join('')}</dl></details>`;
+        <div class="inventory-rows">${renderInventoryRows(fields, answers, record, office)}</div></details>`;
     }).join('') : ''}`;
+  bindInventorySearch(host);
 }
 
 export function createSimulationWorkspace(data) {
