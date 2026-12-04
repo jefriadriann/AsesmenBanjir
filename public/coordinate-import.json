@@ -5,8 +5,8 @@
   "withCoordinates": 114,
   "statusCounts": {
     "ready_for_review": 30,
-    "verified": 11,
-    "needs_confirmation": 5,
+    "verified": 16,
+    "needs_confirmation": 0,
     "provided": 68
   },
   "heldCoordinateIds": [],

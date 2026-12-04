@@ -567,19 +567,26 @@
     "kpw": "Banten",
     "bank": "Bank Indonesia",
     "coords": [
-      -6.174815357853397,
-      106.14934771393702
+      -6.175781001315204,
+      106.15015290933398
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -6.175781001315204,
+      106.15015290933398
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       -6.12,
@@ -593,8 +600,8 @@
     "plafond": null,
     "address": "Jl. Raya Serang–Pandeglang Km 7, Sindangsari, Pabuaran, Kab. Serang",
     "sourceUrl": "https://idalamat.com/alamat/654117/bank-indonesia-banten-pandeglang-banten",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Banten%20Serang%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -727,19 +734,26 @@
     "kpw": "Tegal",
     "bank": "Bank Indonesia",
     "coords": [
-      -6.87513441107682,
-      109.12573909423529
+      -6.874864612298862,
+      109.12632784374325
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -6.874864612298862,
+      109.12632784374325
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       -6.87,
@@ -753,8 +767,8 @@
     "plafond": null,
     "address": "Jl. Kompol Suprapto No. 7, Kemandungan, Tegal Barat, Tegal",
     "sourceUrl": "https://tegal.inews.id/read/611884/kantor-perwakilan-kpw-bank-indonesia-tegal-pindah-lokasi/all",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Tegal%20Tegal%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -767,19 +781,26 @@
     "kpw": "Purwokerto",
     "bank": "Bank Indonesia",
     "coords": [
-      -7.413016509390159,
-      109.23080704820833
+      -7.413011197206954,
+      109.23174046280693
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -7.413011197206954,
+      109.23174046280693
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       -7.42,
@@ -793,8 +814,8 @@
     "plafond": null,
     "address": "Jl. Jend. Ahmad Yani No. 30, Sokanegara, Purwokerto Timur, Banyumas",
     "sourceUrl": "https://www.bi.go.id/id/tentang-bi/profil/organisasi/Pages/Kantor-Perwakilan-BI-Purwokerto.aspx",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Purwokerto%20Purwokerto%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -1127,19 +1148,26 @@
     "kpw": "Nusa Tenggara Barat",
     "bank": "Bank Indonesia",
     "coords": [
-      -8.5808,
-      116.1025
+      -8.580861234594478,
+      116.10295462652658
     ],
-    "status": "needs_confirmation",
-    "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -8.580861234594478,
+      116.10295462652658
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Titik alamat No. 2 dari direktori alamat, cocok dengan profil BI dan perlu dicek pada bangunan."
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       -8.58,
@@ -1153,8 +1181,8 @@
     "plafond": null,
     "address": "Jl. Pejanggik No. 2, Mataram 83126",
     "sourceUrl": "https://www.sejarahalamat.com/jl-pejanggik-no-2-mataram-bar-kec-selaparang-kota-mataram-nusa-tenggara-bar-83122-indonesia",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Titik alamat No. 2 dari direktori alamat, cocok dengan profil BI dan perlu dicek pada bangunan.",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Nusa%20Tenggara%20Barat%20Mataram%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -1593,19 +1621,26 @@
     "kpw": "Sulawesi Tenggara",
     "bank": "Bank Indonesia",
     "coords": [
-      -4.0285454,
-      122.540292
+      -4.0282997069174575,
+      122.541322210685
     ],
-    "status": "needs_confirmation",
-    "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Konfirmasi pengguna · koordinat KPw",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -4.0282997069174575,
+      122.541322210685
+    ],
+    "coordinateEvidence": [
+      {
+        "note": "Titik kantor dikonfirmasi pengguna."
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Kandidat pin lokasi proyek di Jl. Haluoleo, sesuai jalan yang dicantumkan profil BI. Perlu cek posisi terhadap bangunan yang beroperasi."
+      "status": "verified",
+      "reviewScope": "Konfirmasi pengguna",
+      "sourceStatus": "Terverifikasi",
+      "notes": "Titik kantor dikonfirmasi pengguna."
     },
     "legacyCityCoords": [
       -3.99,
@@ -1619,8 +1654,8 @@
     "plafond": null,
     "address": "Jl. Haluoleo, Mokoau, Kambu, Kendari",
     "sourceUrl": "https://vymaps.com/ID/Proyek-Bank-Indonesia-Sultra-151785/",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Kandidat pin lokasi proyek di Jl. Haluoleo, sesuai jalan yang dicantumkan profil BI. Perlu cek posisi terhadap bangunan yang beroperasi.",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Titik kantor dikonfirmasi pengguna.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Sulawesi%20Tenggara%20Kendari%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"

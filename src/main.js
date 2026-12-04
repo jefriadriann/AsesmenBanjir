@@ -245,7 +245,7 @@ function renderMarkers(){
  markers.clearLayers();const groups=[];const biSize=z<6?27:z<9?34:42,bankSize=z<6?19:z<9?25:30,clusterSize=z<6?32:z<9?40:46;document.querySelector('#map').style.setProperty('--bi-marker',biSize+'px');document.querySelector('#map').style.setProperty('--bank-marker',bankSize+'px');document.querySelector('#map').style.setProperty('--cluster-marker',clusterSize+'px');const cellSize=z<6?38:z<8?39:34;
  for(const d of rows){const point=map.project(mapCoords(d),z);let group=groups.find(g=>Math.hypot(g.point.x-point.x,g.point.y-point.y)<cellSize);if(d.id===selected)group=null;if(group&&!group.items.some(x=>x.id===selected)){group.items.push(d);const n=group.items.length;group.point=L.point((group.point.x*(n-1)+point.x)/n,(group.point.y*(n-1)+point.y)/n);}else groups.push({point,items:[d]});}
  for(const group of groups){const many=group.items.length>1;const d=group.items[0];const latLng=many?map.unproject(group.point,z):mapCoords(d);const kpw=group.items.filter(x=>x.type==='kpw').length;const pusat=group.items.some(x=>x.type==='pusat');const status=highestMktbiStatus(group.items);const ring=status?' mktbi-'+status:'';
-  const extraSize=status?18+mktbiLevels[status].rank*12:0;
+  const extraSize=(mktbiLevels[status]?.rank??0)*6;
   const size=(many?clusterSize:d.type==='kas'?bankSize:biSize)+extraSize;
   const markerSize=extraSize?` style="--mktbi-marker-size:${size}px"`:'';
   let html;
