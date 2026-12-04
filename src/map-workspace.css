@@ -116,3 +116,22 @@
   text-decoration:none; font-size:12px; box-shadow:0 2px 8px #06152566;
 }
 .mktbi-highlight strong,.network-popup-card .mktbi-popup {color:var(--mktbi-color)}
+
+.mktbi-watch {--mktbi-card-width:216px;--mktbi-status-size:15px;--mktbi-card-padding:10px;--mktbi-ring:4px}
+.mktbi-alert {--mktbi-card-width:240px;--mktbi-status-size:17px;--mktbi-card-padding:12px;--mktbi-ring:5px}
+.mktbi-crisis {--mktbi-card-width:268px;--mktbi-status-size:19px;--mktbi-card-padding:14px;--mktbi-ring:6px}
+.map-frame .map-pin[style*="--mktbi-marker-size"],
+.map-frame .logo-cluster[style*="--mktbi-marker-size"],
+.map-frame .logo-cluster[style*="--mktbi-marker-size"] .cluster-brand {
+  width:var(--mktbi-marker-size);height:var(--mktbi-marker-size);
+}
+.map-frame :is(.map-pin,.cluster-brand):is(.mktbi-watch,.mktbi-alert,.mktbi-crisis) {
+  outline-width:var(--mktbi-ring);
+}
+.mktbi-highlight {top:76px;max-width:min(268px,65%)}
+.mktbi-highlight a {
+  box-sizing:border-box;width:var(--mktbi-card-width);max-width:100%;
+  padding:var(--mktbi-card-padding) 13px;gap:3px;font-size:13px;
+  border-left-width:var(--mktbi-ring);
+}
+.mktbi-highlight strong {font-size:var(--mktbi-status-size);line-height:1.25}
