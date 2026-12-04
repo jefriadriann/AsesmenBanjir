@@ -16,7 +16,7 @@ import {bankLogo,bankBrand} from './banks.js';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './fonts.css';
-import {createIcons,CloudRain,Map as MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen} from 'lucide';
+import {createIcons,CloudRain,Map as MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen,LayoutDashboard,Newspaper,Siren} from 'lucide';
 import './style.css';
 import './studio.css';
 import './aurora.css';
@@ -24,9 +24,10 @@ import './clean.css';
 import './accessibility.css';
 import './modern.css';
 import './map-workspace.css';
+import './sidebar-navigation.css';
 import {mountDisasterCenter} from './disaster-center.js';
 import {mountInteractionEffects} from './interaction-effects.js';
-const icons={CloudRain,Map:MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen};
+const icons={CloudRain,Map:MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen,LayoutDashboard,Newspaper,Siren};
 const i=(name,cls='')=>`<i data-lucide="${name}" class="${cls}"></i>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function mktbiSummary(id) {
@@ -68,11 +69,11 @@ document.querySelector('#app').innerHTML=`
  <a class="wordmark" href="/" aria-label="SEKAR BENCANA beranda"><span class="brand-symbol sekar-brand-symbol"><img src="/brand/sekar-badge.png" alt="" width="44" height="44" decoding="async" fetchpriority="high"></span><span>SEKAR <small>BENCANA</small></span></a>
  <div class="workspace-switch"><span class="workspace-symbol">BI</span><span>Jaringan kas Indonesia<small>Seluruh Indonesia</small></span><span class="workspace-status" title="Data lokal tersedia"></span></div>
 
- <a id="summary-nav" class="nav-item" aria-label="Ringkasan pantauan" title="Ringkasan pantauan" href="#ringkasan">${i('network')}<span>Ringkasan pantauan</span></a>
- <a id="map-nav" aria-label="Asesmen Risiko Banjir" title="Asesmen Risiko Banjir" class="nav-item active" href="#peta" aria-current="page">${i('map')}<span>Asesmen Risiko Banjir</span></a>
- <a class="nav-item" id="news-nav" aria-label="Berita kebencanaan" title="Berita kebencanaan" href="#berita">${i('file-spreadsheet')}<span>Berita kebencanaan</span></a><a class="nav-item" id="readiness-nav" aria-label="Kesiapan sarpras" title="Kesiapan sarpras" href="#sarpras">${i('shield-check')}<span>Kesiapan sarpras</span></a>
- <a id="simulation-nav" class="nav-item" href="#simulasi" title="Simulasi Bencana" aria-label="Simulasi Bencana">${i('triangle-alert')}<span>Simulasi Bencana</span></a>
- <a id="juknis-nav" class="nav-item" href="#juknis" aria-label="Referensi Juknis" title="Referensi Juknis">${i('book-open')}<span>Referensi Juknis</span></a>
+ <a id="summary-nav" class="nav-item" aria-label="Ringkasan pantauan" title="Ringkasan pantauan" href="#ringkasan"><em class="nav-art" aria-hidden="true">${i('layout-dashboard')}</em><span>Ringkasan pantauan</span></a>
+ <a id="map-nav" aria-label="Asesmen Risiko Banjir" title="Asesmen Risiko Banjir" class="nav-item active" href="#peta" aria-current="page"><em class="nav-art" aria-hidden="true">${i('map')}</em><span>Asesmen Risiko Banjir</span></a>
+ <a class="nav-item" id="news-nav" aria-label="Berita kebencanaan" title="Berita kebencanaan" href="#berita"><em class="nav-art" aria-hidden="true">${i('newspaper')}</em><span>Berita kebencanaan</span></a><a class="nav-item" id="readiness-nav" aria-label="Kesiapan sarpras" title="Kesiapan sarpras" href="#sarpras"><em class="nav-art" aria-hidden="true">${i('shield-check')}</em><span>Kesiapan sarpras</span></a>
+ <a id="simulation-nav" class="nav-item" href="#simulasi" title="Simulasi Bencana" aria-label="Simulasi Bencana"><em class="nav-art" aria-hidden="true">${i('siren')}</em><span>Simulasi Bencana</span></a>
+ <a id="juknis-nav" class="nav-item" href="#juknis" aria-label="Referensi Juknis" title="Referensi Juknis"><em class="nav-art" aria-hidden="true">${i('book-open')}</em><span>Referensi Juknis</span></a>
  <div class="sidebar-bottom"><div class="source-mini">${i('file-spreadsheet')}<span>Data bersumber dari Excel<small>Rekap jaringan SKMU</small></span></div><div class="sidebar-signature"><span class="profile-avatar">JA</span><div>Asesmen Banjir<small>Peta jaringan kas</small></div><span class="version">v0.2</span></div></div>
 </aside>
 <div class="app-main"><header class="topbar"><div class="topbar-leading"><button type="button" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="true" aria-label="Ringkas navigasi" title="Ringkas navigasi">${i('menu')}</button><div class="map-title"><h1>Asesmen Risiko Banjir</h1><span class="title-tag">${i('globe')} Indonesia</span></div></div><div class="topbar-actions"><button type="button" id="disaster-trigger" class="header-icon" aria-label="Pusat pantauan bencana" aria-haspopup="dialog" aria-controls="disaster-center">${i('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span></button><a class="news-mobile" href="#berita">Berita</a><button id="readiness-header" class="readiness-header" aria-label="Buka kesiapan sarpras">${i('shield-check')}</button><a class="export-button" id="export" href="/Database-Koordinat-SKMU.xlsx" download title="Unduh Database Koordinat (Excel)" aria-label="Unduh Database Koordinat (Excel)">${i('download')}<span>Database Koordinat</span></a><button id="help" class="header-icon" aria-label="Tentang data">${i('info')}</button></div></header>
