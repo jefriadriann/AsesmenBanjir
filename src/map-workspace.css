@@ -96,3 +96,23 @@
   #site-sidebar .wordmark { gap: 7px; }
   #site-sidebar .wordmark small { font-size: 8px; }
 }
+
+.mktbi-watch {--mktbi-color:#ffcf24}
+.mktbi-alert {--mktbi-color:#ff8b32}
+.mktbi-crisis {--mktbi-color:#ff4f55}
+.map-frame :is(.map-pin,.cluster-brand):is(.mktbi-watch,.mktbi-alert,.mktbi-crisis) {
+  outline: 4px solid var(--mktbi-color);
+  outline-offset: 1px;
+}
+.mktbi-highlight {
+  position:absolute; top:64px; right:12px; z-index:540;
+  display:grid; gap:5px; max-width:min(200px,65%);
+}
+.mktbi-highlight:empty {display:none}
+.mktbi-highlight a {
+  display:grid; gap:2px; padding:7px 11px; background:#132b43;
+  color:#f2f8ff; border:1px solid #50708d;
+  border-left:4px solid var(--mktbi-color); border-radius:8px;
+  text-decoration:none; font-size:12px; box-shadow:0 2px 8px #06152566;
+}
+.mktbi-highlight strong,.network-popup-card .mktbi-popup {color:var(--mktbi-color)}

@@ -207,19 +207,31 @@
     "kpw": "Riau",
     "bank": "Bank Indonesia",
     "coords": [
-      0.5138,
-      101.4469
+      0.5144897,
+      101.4467734
     ],
-    "status": "needs_confirmation",
-    "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Pencocokan alamat KPw dan OpenStreetMap",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      0.5144897,
+      101.4467734
+    ],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/way/932903224",
+        "note": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap."
+      },
+      {
+        "url": "https://www.sejarahalamat.com/jl-jend-sudirman-no-464-tanah-datar-pekanbaru-kota-jadirejo-kec-sukajadi-kota-pekanbaru-riau-28156-indonesia",
+        "note": "Rujukan alamat sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Titik alamat No. 464 dari direktori alamat, dengan presisi empat angka desimal."
+      "status": "verified",
+      "reviewScope": "Pencocokan sumber publik",
+      "sourceStatus": "Peta dan alamat",
+      "notes": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap."
     },
     "legacyCityCoords": [
       0.51,
@@ -232,9 +244,9 @@
     "region": "",
     "plafond": null,
     "address": "Jl. Jend. Sudirman No. 464, Pekanbaru",
-    "sourceUrl": "https://www.sejarahalamat.com/jl-jend-sudirman-no-464-tanah-datar-pekanbaru-kota-jadirejo-kec-sukajadi-kota-pekanbaru-riau-28156-indonesia",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Titik alamat No. 464 dari direktori alamat, dengan presisi empat angka desimal.",
+    "sourceUrl": "https://www.openstreetmap.org/way/932903224",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Riau%20Pekanbaru%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -407,19 +419,31 @@
     "kpw": "Lampung",
     "bank": "Bank Indonesia",
     "coords": [
-      -5.44402164661005,
-      105.26874692490829
+      -5.4434567,
+      105.2675632
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Pencocokan alamat KPw dan OpenStreetMap",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -5.4434567,
+      105.2675632
+    ],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/node/9784258321",
+        "note": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap."
+      },
+      {
+        "url": "https://www.bi.go.id/id/tentang-bi/profil/organisasi/Pages/Kantor-Perwakilan-Provinsi-Lampung.aspx",
+        "note": "Rujukan alamat sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Pencocokan sumber publik",
+      "sourceStatus": "Peta dan alamat",
+      "notes": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap."
     },
     "legacyCityCoords": [
       -5.43,
@@ -432,9 +456,9 @@
     "region": "",
     "plafond": null,
     "address": "Jl. Hasanuddin No. 38, Bandar Lampung 35211",
-    "sourceUrl": "https://www.bi.go.id/id/tentang-bi/profil/organisasi/Pages/Kantor-Perwakilan-Provinsi-Lampung.aspx",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "sourceUrl": "https://www.openstreetmap.org/node/9784258321",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Lampung%20Bandar%20Lampung%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -486,17 +510,32 @@
     "city": "Jakarta",
     "kpw": "DKI Jakarta",
     "bank": "Bank Indonesia",
-    "coords": null,
-    "status": "not_found",
-    "source": "Koordinat_KPw_dan_Kas_Titipan_133_Lokasi (1).xlsx",
-    "coordinateAccuracy": "missing",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "coords": [
+      -6.1806889,
+      106.8358129
+    ],
+    "status": "verified",
+    "source": "Pencocokan alamat KPw dan OpenStreetMap",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -6.1806889,
+      106.8358129
+    ],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/way/1426002487",
+        "note": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap."
+      },
+      {
+        "url": "https://www.bi.go.id/id/tentang-bi/profil/organisasi/Pages/Kantor-Perwakilan-DKI-Jakarta.aspx",
+        "note": "Rujukan alamat sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "not_found",
-      "reviewScope": "Diimpor apa adanya dari file pengguna; sumber belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu diperiksa",
-      "notes": "Alamat KPw DKI di Senen."
+      "status": "verified",
+      "reviewScope": "Pencocokan sumber publik",
+      "sourceStatus": "Peta dan alamat",
+      "notes": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap."
     },
     "legacyCityCoords": [
       -6.18,
@@ -506,9 +545,9 @@
     "region": "",
     "plafond": null,
     "address": "Jl. Prajurit KKO Usman dan Harun No. 42, Senen, Jakarta Pusat 10410",
-    "sourceUrl": "https://www.bi.go.id/id/tentang-bi/profil/organisasi/Pages/Kantor-Perwakilan-DKI-Jakarta.aspx",
-    "submissionStatus": "Perlu diperiksa",
-    "submissionNotes": "Alamat KPw DKI di Senen.",
+    "sourceUrl": "https://www.openstreetmap.org/way/1426002487",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20DKI%20Jakarta%20Jakarta%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
@@ -1401,19 +1440,31 @@
     "kpw": "Sulawesi Selatan",
     "bank": "Bank Indonesia",
     "coords": [
-      -5.133902937459454,
-      119.41389028257771
+      -5.1340165,
+      119.4143258
     ],
-    "status": "needs_confirmation",
-    "source": "Database-Koordinat-133-Lokasi.xlsx",
-    "coordinateAccuracy": "submitted_office",
-    "verifiedOfficeCoords": null,
-    "coordinateEvidence": [],
+    "status": "verified",
+    "source": "Pencocokan alamat KPw dan OpenStreetMap",
+    "coordinateAccuracy": "verified_office",
+    "verifiedOfficeCoords": [
+      -5.1340165,
+      119.4143258
+    ],
+    "coordinateEvidence": [
+      {
+        "url": "https://www.openstreetmap.org/way/1385216832",
+        "note": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap."
+      },
+      {
+        "url": "https://www.waze.com/id/live-map/directions/id/sulawesi-selatan/bank-indonesia-cabang-sulawesi-selatan?to=place.ChIJ198_k6gCvy0RxZqJpR7E94o",
+        "note": "Rujukan alamat sebelumnya"
+      }
+    ],
     "coordinateReview": {
-      "status": "needs_confirmation",
-      "reviewScope": "Dikirim melalui lembar koreksi koordinat. Belum diverifikasi ulang oleh aplikasi.",
-      "sourceStatus": "Perlu konfirmasi",
-      "notes": ""
+      "status": "verified",
+      "reviewScope": "Pencocokan sumber publik",
+      "sourceStatus": "Peta dan alamat",
+      "notes": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap."
     },
     "legacyCityCoords": [
       -5.14,
@@ -1426,9 +1477,9 @@
     "region": "",
     "plafond": null,
     "address": "Jl. Jend. Sudirman No. 3, Makassar",
-    "sourceUrl": "https://www.waze.com/id/live-map/directions/id/sulawesi-selatan/bank-indonesia-cabang-sulawesi-selatan?to=place.ChIJ198_k6gCvy0RxZqJpR7E94o",
-    "submissionStatus": "Perlu konfirmasi",
-    "submissionNotes": "",
+    "sourceUrl": "https://www.openstreetmap.org/way/1385216832",
+    "submissionStatus": "Terverifikasi",
+    "submissionNotes": "Nama gedung dan jalan dicocokkan dengan alamat KPw. Titik dari OpenStreetMap.",
     "searchUrl": "https://www.google.com/maps/search/?api=1&query=Bank%20Indonesia%20Sulawesi%20Selatan%20Makassar%20Indonesia",
     "legacySource": "Daftar awal KPw — perlu validasi direktori BI",
     "legacyCoordinateStatus": "approximate"
