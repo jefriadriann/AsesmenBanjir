@@ -135,3 +135,13 @@
   border-left-width:var(--mktbi-ring);
 }
 .mktbi-highlight strong {font-size:var(--mktbi-status-size);line-height:1.25}
+
+.mktbi-highlight time {font-weight:700;font-size:12px;color:#e3f1ff}
+.mktbi-highlight small {font-size:12px;line-height:1.4;color:#d3e5f7}
+.mktbi-declaration {padding:14px;border:1px solid #ba9e51;border-radius:12px;background:#182c45;color:#eaf3ff;margin-bottom:12px}
+.mktbi-declaration h4 {margin:0 0 4px;color:#ffdc65}
+.mktbi-declaration time,.mktbi-declaration small {font-size:12px;color:#c9d9ea}
+.mktbi-declaration dl {margin:10px 0}
+.mktbi-declaration dl div {display:block;margin-bottom:8px}
+.mktbi-declaration dt {font-weight:700;color:#f2f7ff}
+.mktbi-declaration dd {margin:3px 0 0;text-align:left;color:#eaf3ff;line-height:1.5}
