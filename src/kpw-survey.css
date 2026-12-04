@@ -105,12 +105,19 @@
   text-decoration: none;
 }
 .simulation-metrics strong {display: block; font-size: 26px}
+.simulation-reporting-label {
+  margin: 8px 0 5px;
+  padding-top: 8px;
+  border-top: 1px solid #69839b66;
+  color: #f4f8ff;
+  font-size: 11px;
+  font-weight: 700;
+}
 .simulation-reporting {
   display: grid;
   gap: 5px;
-  margin: 8px 0 0;
-  padding: 8px 0 0;
-  border-top: 1px solid #69839b66;
+  margin: 0;
+  padding: 0;
   list-style: none;
   color: #c5d7e8;
   font-size: 11px;

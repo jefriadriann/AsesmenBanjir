@@ -380,7 +380,8 @@ export function createSimulationWorkspace(data) {
         .trim().toLowerCase().replace(/[.!]+$/, ''));
       const counts = reporting.map(([key,label]) => ({label,count:reportStatuses.filter(value => value === key).length}));
       const unknownReports = completed.length - counts.reduce((sum, item) => sum + item.count, 0);
-      const breakdown = `<ul class="simulation-reporting" aria-label="Pelaporan ke DMR">
+      const breakdown = `<p class="simulation-reporting-label" id="simulation-reporting-label">Pelaporan ke DMR</p>
+      <ul class="simulation-reporting" aria-labelledby="simulation-reporting-label">
         ${counts.map(({label,count}) => `<li><span>${label}</span><b>${count}</b></li>`).join('')}
       </ul>${unknownReports ? `<small class="simulation-reporting-unknown">${unknownReports} KPw belum mengisi status DMR</small>` : ''}`;
 
