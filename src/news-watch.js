@@ -160,8 +160,8 @@ export function mountNewsWatch({map, locations, readiness, onActive}) {
         readinessLink.onclick = () => dialog.close();
         const row = element('p');
         row.append(readinessLink, document.createTextNode(summary.evidence
-          ? ` · ${summary.gaps} butir kurang atau tidak tersedia · ${summary.missing} tanpa data`
-          : ' · Data sarpras banjir belum tersedia'));
+          ? ` · ${summary.gaps} butir dengan kekurangan tercatat`
+          : ' · Hasil survei sarpras belum tersedia'));
         card.append(row);
       }
       const show = element('button', point.areas ? 'Lihat wilayah di peta' : 'Lihat titik dari penerbit');

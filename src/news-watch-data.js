@@ -103,7 +103,7 @@ export function rankNewsWatch(cities, readiness) {
   return cities.flatMap(city => {
     const articles = city.articles.filter(isWatchArticle);
     if (!articles.length) return [];
-    const offices = city.offices.map(office => ({office, summary: floodSummary(readiness, office.id)}));
+    const offices = city.offices.map(office => ({office, summary: typeof readiness === 'function' ? readiness(office.id) : floodSummary(readiness, office.id)}));
     const gaps = offices.reduce((total, {summary}) => total + summary.gaps, 0);
     return [{...city, articles, offices, gaps}];
   }).sort((a, b) => b.gaps - a.gaps

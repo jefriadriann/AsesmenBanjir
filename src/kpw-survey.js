@@ -1,4 +1,3 @@
-import demo from './kpw-demo-results.json';
 import published from './kpw-published-results.json';
 import questions from './kpw-survey.json';
 import {bankLogo} from './banks.js';
@@ -10,29 +9,29 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp
 const sections = [
   ['Informasi responden', 1, 3], ['Logistik & lokasi cadangan', 4, 26, 'vehicles'],
   ['Proteksi gedung & jalur keluar', 27, 32, 'evacplan'], ['Peralatan, komunikasi & daya', 33, 80, 'generator'],
-  ['Simulasi & kesiapan pegawai', 81, 88, 'personnel'], ['Perlengkapan respons banjir', 89, 117, 'sandbags'],
+  ['Simulasi & kesiapan pegawai', 81, 88], ['Perlengkapan respons banjir', 89, 117, 'sandbags'],
   ['Gempa & tsunami', 118, 123, 'evacplan'], ['Erupsi gunung api', 124, 126, 'lights'],
   ['Kabut asap & karhutla', 127, 130, 'ppe'],
 ];
 const inventoryRows = [
-  [1,3,'Administrasi KPw'], [5,6,'Kendaraan evakuasi','vehicles'], [7,8,'Ambulans','ambulance'],
-  [9,9,'Perlengkapan P3K','medical'], [10,11,'Kacamata pelindung'], [12,13,'Oksigen portabel'],
-  [14,16,'Shelter','shelter'], [17,24,'Kesiapan LKA','lka'], [25,26,'Masker'],
+  [1,3,'Administrasi KPw'], [4,4,'Sistem paging','paging'], [5,6,'Kendaraan evakuasi','vehicles'], [7,8,'Ambulans','ambulance'],
+  [9,9,'Perlengkapan P3K','medical'], [10,11,'Kacamata pelindung','goggles'], [12,13,'Oksigen portabel','oxygen'],
+  [14,16,'Shelter','shelter'], [17,24,'Kesiapan LKA','lka'], [25,26,'Masker','mask'], [27,27,'Alarm kebakaran','fire-alarm'], [28,28,'Sistem pemadam','sprinkler'], [29,29,'Hidran','hydrant'], [30,30,'Otomasi gedung','automation'],
   [31,32,'Jalur keluar & titik kumpul','evacplan'], [33,34,'SCBA','scba'],
-  [35,36,'Baju tahan panas'], [37,38,'Helm keselamatan','helmet'], [39,40,'Body harness','harness'],
-  [41,42,'Sepatu keselamatan'], [43,44,'Lampu darurat','lights'], [45,46,'Kursi roda','wheelchair'],
-  [47,48,'Tandu','stretcher'], [49,51,'Radio HT','radio'], [52,54,'Repeater'],
-  [55,62,'Telepon satelit','satphone'], [63,66,'Starlink'], [67,80,'Genset & BBM','generator',131,132],
-  [81,84,'Pelaksanaan simulasi','personnel'], [85,85,'Mitra pelaksanaan'],
+  [35,36,'Baju tahan panas','fire-suit'], [37,38,'Helm keselamatan','helmet'], [39,40,'Body harness','harness'],
+  [41,42,'Sepatu keselamatan','safety-shoes'], [43,44,'Lampu darurat','lights'], [45,46,'Kursi roda','wheelchair'],
+  [47,48,'Tandu','stretcher'], [49,51,'Radio HT','radio'], [52,54,'Repeater','repeater'],
+  [55,62,'Telepon satelit','satphone'], [63,66,'Starlink','starlink'], [67,80,'Genset & BBM','generator',131,132],
+  [81,84,'Pelaksanaan simulasi'], [85,85,'Mitra pelaksanaan'],
   [86,87,'Pelaporan ke DMR'], [88,88,'Kesiapan pegawai'],
-  [89,92,'Karung pasir','sandbags'], [93,96,'Pompa portabel','pump'], [97,100,'Pompa sump pit'],
+  [89,92,'Karung pasir','sandbags'], [93,96,'Pompa portabel','pump'], [97,100,'Pompa sump pit','sump'],
   [101,101,'Saluran drainase','assets'], [102,105,'Perahu karet','boat'],
   [106,109,'Motor tempel','outboard'], [110,113,'Dayung','paddles'],
   [114,116,'Rompi pelampung','lifejackets'], [117,117,'Pelindung peralatan listrik','tarpaulin'],
-  [119,120,'Tangga darurat'], [121,123,'APAR','apar'], [124,126,'Senter','lights'],
-  [127,129,'Penjernih udara','air-purifier'],
+  [118,118,'Pintu akses darurat','door'], [119,120,'Tangga darurat','stairs'], [121,123,'APAR','apar'], [124,126,'Senter','lights'],
+  [127,129,'Penjernih udara','air-purifier'], [130,130,'Foglamp atau rotator','rotator'],
 ];
-const availableRowPhotos = new Set(["apar", "stretcher", "assets", "barrier", "bedding", "boat", "drainage", "evac-firstaid", "evacplan", "food", "generator", "lifejackets", "lights", "lka", "medical", "monitoring", "outboard", "paddles", "personnel", "ppe", "pump", "radio", "rope", "sandbags", "sanitation", "satphone", "shelter", "tarpaulin", "ups", "vehicles"]);
+const availableRowPhotos = new Set(["air-purifier", "ambulance", "apar", "assets", "barrier", "bedding", "boat", "door", "drainage", "evac-firstaid", "evacplan", "fire-alarm", "fire-suit", "fire-training", "food", "generator", "goggles", "harness", "helmet", "hydrant", "lifejackets", "lights", "lka", "mask", "medical", "monitoring", "outboard", "oxygen", "paddles", "paging", "personnel", "ppe", "pump", "radio", "repeater", "rope", "rotator", "safety-shoes", "sandbags", "sanitation", "satphone", "scba", "shelter", "sprinkler", "stairs", "starlink", "stretcher", "sump", "tarpaulin", "ups", "vehicles", "wheelchair"]);
 const rowByField = new Map(inventoryRows.flatMap(row => {
   const [first,last,,, ...extra] = row;
   return questions.filter(({id}) => (id >= first && id <= last) || extra.includes(id)).map(({id}) => [id,row]);
@@ -72,14 +71,12 @@ function readResults() {
   return {...readImportedResults(), ...published};
 }
 
-const percentage = new Intl.NumberFormat('id-ID', {style:'percent', maximumFractionDigits:1});
-const percent = value => percentage.format(value);
-const demoNotice = '<p class="survey-sample">Data simulasi · Jawaban fiktif dan nilai contoh dari workbook skoring.</p>';
-
-export function surveyOfficeCaption(id) {
+export function surveyOfficeSummary(id) {
   const record = readResults()[id];
-  if (record?.sample) return `Simulasi skoring · ICK ${record.ick} · ${percent(record.score)}`;
-  return record ? statusLabel(simulationStatus(record.answers)) : 'Hasil survei belum tersedia';
+  const entries = Object.entries(record?.answers || {}).filter(([key]) => Number(key) >= 4);
+  const evidence = entries.length;
+  const gaps = entries.filter(([, value]) => /^(?:tidak tersedia|tersedia[,.]? tetapi tidak berfungsi|belum siap digunakan)\b/i.test(String(value))).length;
+  return {evidence,gaps,caption:statusLabel(simulationStatus(record?.answers))};
 }
 
 function networkEquipment(records) {
@@ -94,31 +91,12 @@ function networkEquipment(records) {
 }
 
 export function surveyOverview() {
-  const results = readResults();
-  const records = Object.values(results);
-  if (!records.length || !records.every(record => record.sample)) {
-    return `<p class="survey-sample">Hasil survei aktual · ${records.length}/46 KPw memiliki respons.</p>${networkEquipment(records)}`;
-  }
-  const average = records.reduce((sum, record) => sum + record.score, 0) / records.length;
-  return `${demoNotice}<div class="simulation-metrics">
-    <div><span>KPw dinilai</span><strong>${records.length}</strong></div>
-    <div><span>Rata-rata skor akhir</span><strong>${percent(average)}</strong></div>
-    ${[6,5,4].map(ick => `<div><span>ICK ${ick}</span><strong>${records.filter(record => record.ick === ick).length}</strong></div>`).join('')}
-    </div>${networkEquipment(records)}<details class="survey-import"><summary>Rubrik skoring simulasi</summary>
-    <p>Kesiapan sarpras ${percent(demo.weights[0])} + pelaksanaan simulasi ${percent(demo.weights[1])}. Jawaban “Sudah” memberi 50 poin persentase pada skor akhir. Jenis, tanggal, mitra, dan pelaporan DMR tetap ditampilkan sebagai informasi.</p>
-    <p>ICK 6 di atas ${percent(demo.thresholds[0])}. ICK 5 mulai ${percent(demo.thresholds[1])} sampai ${percent(demo.thresholds[0])}. ICK 4 di bawah ${percent(demo.thresholds[1])}.</p>
-    <ul>${demo.areas.map(area => `<li>${escape(area.name)} · ${percent(area.weight)}</li>`).join('')}</ul></details>`;
-}
-
-function scoreSummary(record) {
-  if (!record?.sample) return '';
-  return `<div class="simulation-metrics">
-    <div><span>Skor akhir</span><strong>${percent(record.score)}</strong></div>
-    <div><span>Nilai ICK</span><strong>${record.ick}</strong></div>
-    <div><span>Kontribusi sarpras</span><strong>${percent(record.equipmentContribution)}</strong></div>
-    <div><span>Kontribusi simulasi</span><strong>${percent(record.drillContribution)}</strong></div>
-    </div><details class="survey-section"><summary>Skor dan bobot per area</summary>
-    <dl class="survey-fields">${demo.areas.map((area, i) => `<div class="survey-field"><dt>${escape(area.name)} · bobot ${percent(area.weight)}</dt><dd>${percent(record.areas[i])}</dd></div>`).join('')}</dl></details>`;
+  const records = Object.values(readResults());
+  const simulated = records.filter(record => simulationStatus(record.answers) === 'Sudah').length;
+  return `<div class="survey-kpi-grid"><div><span>Hasil survei aktual</span><strong>${records.length}<small> / 46 KPw</small></strong></div>
+    <div><span>Sudah simulasi</span><strong>${simulated}</strong></div>
+    <div><span>Belum ada hasil</span><strong>${46-records.length}</strong></div></div>
+    ${networkEquipment(records)}`;
 }
 
 export function mountResultsImport(host, offices, onApplied) {
@@ -224,6 +202,29 @@ function bindInventorySearch(host) {
   });
 }
 
+function drillGallery(answers) {
+  if (simulationStatus(answers) !== 'Sudah') return '';
+  const activityPhotos = [
+    [/kebakaran/i,'fire-training','apar'], [/gempa|tsunami/i,'earthquake-drill','evacplan'],
+    [/titik kumpul|evakuasi/i,'evacplan','evacplan'], [/lka|split operation/i,'lka','lka'],
+    [/banjir/i,'sandbags','sandbags'], [/unjuk rasa/i,'protest',null],
+    [/kabut asap/i,'mask','ppe'],
+  ];
+  const raw = answers[82];
+  const activities = (Array.isArray(raw) ? raw : String(raw || '').split(/[;|\n]+/)).filter(item => item.trim());
+  if (!activities.length) return '';
+  const cards = [...new Set(activities.map(item => item.trim()))].map(activity => {
+    const [,image,fallback] = activityPhotos.find(([pattern]) => pattern.test(activity)) || [];
+    const archive = /erupsi/i.test(activity) ? 'volcano' : /gempa|tsunami/i.test(activity) && !availableRowPhotos.has(image) ? 'earthquake' : '';
+    const picture = archive
+      ? `<img src="/news/${archive}.webp" alt="" loading="lazy" width="240" height="144">`
+      : availableRowPhotos.has(image) ? photo(image) : fallback ? photo(fallback) : '';
+    return `<article class="drill-card ${picture?'':'drill-card-text'}">${picture}<h4>${escape(activity)}</h4></article>`;
+  });
+  return `<section class="drill-gallery"><header><h3>Jenis simulasi yang tercatat</h3><a href="/sarpras/kredit-foto.html" target="_blank" rel="noopener noreferrer">Kredit foto sarpras ↗</a><a href="/news/kredit-foto.html" target="_blank" rel="noopener noreferrer">Kredit foto bencana ↗</a></header>
+    <div class="drill-grid">${cards.join('')}</div></section>`;
+}
+
 export function mountSurveyResults(host, office, {simulationOnly = false} = {}) {
   const record = readResults()[office.id];
   const answers = record?.answers || {};
@@ -234,10 +235,9 @@ export function mountSurveyResults(host, office, {simulationOnly = false} = {}) 
     <h2>${simulationOnly ? 'Pelaksanaan simulasi' : 'Hasil survei kesiapan sarpras'}</h2></div></header>
     <div class="survey-callout"><strong>${statusLabel(state)}</strong><a href="#${simulationOnly ? 'sarpras' : 'simulasi'}/${office.id}">
       ${simulationOnly ? 'Buka hasil sarpras' : 'Buka status simulasi'} ↗</a></div>
-    ${record?.sample ? demoNotice + scoreSummary(record) : ''}
     ${record ? `<p>Sumber · ${escape(record.source)}</p>` : '<p>Hasil survei 2026 belum tersedia untuk KPw ini.</p>'}
     ${record && !simulationOnly ? equipmentGallery(answers) : ''}
-    ${record && simulationOnly ? `<div class="survey-drill-banner">${photo('personnel')}<div><span>Pelaporan ke DMR</span><strong>${escape(answers[86] || 'Belum ada data')}</strong></div></div>` : ''}
+    ${record && simulationOnly ? drillGallery(answers) : ''}
     ${record ? `<div class="inventory-toolbar"><div><h3 class="survey-inventory-title">Rincian per kelompok</h3></div>
       <label>${simulationOnly ? 'Cari rincian simulasi' : 'Cari sarpras'}<input type="search" data-inventory-search placeholder="${simulationOnly ? 'Jenis, tanggal, mitra, atau status DMR' : 'Dayung, genset, LKA, APAR…'}"></label>
       <p data-inventory-message role="status" hidden></p></div>` : ''}
@@ -268,8 +268,8 @@ export function createSimulationWorkspace(data) {
       const status = office => simulationStatus(results[office.id]?.answers);
       const statuses = ['Sudah','Belum',''];
       const visible = offices.filter(office => !filter || (status(office) || 'unknown') === filter);
-      host.innerHTML = `<h1>Simulasi Bencana</h1><p>Status pelaksanaan dan pelaporan ke DMR dari hasil survei KPwDN 2026.</p>
-        ${Object.values(results).some(record => record.sample) ? demoNotice : ''}
+      host.innerHTML = `<header class="survey-landing-hero simulation-landing"><div><p>Survei KPwDN · Akhir 2026</p><h1>Simulasi Bencana</h1>
+        <span>Pantau pelaksanaan, mitra, dan pelaporan ke DMR per kantor.</span><a href="#sarpras">Lihat Kesiapan Sarpras ↗</a></div></header>
         <div class="simulation-metrics">${statuses.map(s => `<div><span>${statusLabel(s)}</span><strong>${offices.filter(o => status(o) === s).length}</strong></div>`).join('')}</div>
         <div data-import></div>
         <label class="survey-filter">Status simulasi <select data-sim-filter>
