@@ -24,6 +24,10 @@ export function readSurveyRows(rows, questions, offices) {
   const nameColumns = columns.filter(column => column.id === 1);
   if (nameColumns.length > 1) columns.splice(columns.indexOf(nameColumns[0]), 1);
   if (new Set(columns.map(c => c.id)).size !== columns.length) throw Error('Ada judul butir survei yang muncul lebih dari sekali.');
+  const eligibilityColumn = 7;
+  if (!columns.some(column => column.id === 3 && column.index === eligibilityColumn)) {
+    throw Error('Kolom H harus memuat pertanyaan peran responden.');
+  }
   const officeColumn = columns.find(column => column.id === 2).index;
   const officeByName = new Map(offices.flatMap(office => [office.id, office.name, office.city, officeCode(office)].filter(Boolean).map(name => [officeKey(name), office.id])));
   const completedIndex = rows[headerIndex].findIndex(cell => /^(?:completion time|waktu penyelesaian|waktu selesai)$/.test(normalize(cell)));
@@ -31,6 +35,8 @@ export function readSurveyRows(rows, questions, offices) {
   let ignored = 0;
   for (const [index, row] of rows.entries()) {
     if (index <= headerIndex || row.every(cell => cell == null || cell === '')) continue;
+    const role = normalize(row[eligibilityColumn]);
+    if (index < 8 || !/^ya(?: |$)/.test(role)) { ignored++; continue; }
     const office = String(row[officeColumn] ?? '').trim();
     const id = officeByName.get(officeKey(office));
     if (!id) throw Error(`Baris ${index + 1}. KPwDN tidak dikenali (${office || 'kosong'}).`);
@@ -42,11 +48,10 @@ export function readSurveyRows(rows, questions, offices) {
         ? new Intl.DateTimeFormat('id-ID', {dateStyle:'medium', timeZone:'UTC'}).format(value) : value;
     }
     const testName = /^(?:test|tes|dummy|uji coba)$/.test(normalize(answers[1]));
-    if (testName || normalize(answers[3]) === 'bukan'
-      || !Object.keys(answers).some(key => Number(key) >= 4)) { ignored++; continue; }
+    if (testName || !Object.keys(answers).some(key => Number(key) >= 4)) { ignored++; continue; }
     const candidate = {
       answers, row: index + 1,
-      head: Number(/\bkepala(?: unit)? mi\b/.test(normalize(answers[3]))),
+      head: Number(/\bkepala(?: unit)? mi\b/.test(role)),
       completed: Date.parse(row[completedIndex]) || 0,
     };
     const previous = selected.get(id);

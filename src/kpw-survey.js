@@ -4,7 +4,7 @@ import {bankLogo} from './banks.js';
 import {readSurveyRows, simulationStatus} from './kpw-results-import.js';
 import './kpw-survey.css';
 
-const storageKey = 'sekar.kpw-results.2026';
+const storageKey = 'sekar.kpw-results.2026.eligible-rows';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const sections = [
   ['Informasi responden', 1, 3], ['Logistik & lokasi cadangan', 4, 26, 'vehicles'],
