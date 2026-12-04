@@ -105,15 +105,56 @@ export function surveyOfficeSummary(id) {
   return {evidence,gaps,caption:statusLabel(simulationStatus(record?.answers))};
 }
 
+function reportedFuel(value) {
+  if (typeof value === 'number') return Number.isFinite(value) && value >= 0 ? value : null;
+  const text = String(value ?? '').trim().replace(/\s*(?:liter|l)$/i, '').trim();
+  if (/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(text)) return Number(text.replaceAll('.', '').replace(',', '.'));
+  return /^\d+(?:[.,]\d+)?$/.test(text) ? Number(text.replace(',', '.')) : null;
+}
+
+function lkaCategory(answers) {
+  const count = String(answers[17] ?? '').trim();
+  const yes = value => /^ya\b/i.test(String(value ?? '').trim());
+  if (/^tidak memiliki LKA\b/i.test(count) && !yes(answers[20]) && !yes(answers[23])) return 'Belum punya LKA';
+  if (/^1 LKA\b/i.test(count) && !yes(answers[20]) && !yes(answers[23])) return '1 LKA';
+  if (/^2 LKA\b/i.test(count) && !isNo(answers[20])) {
+    if (yes(answers[23])) return '3 LKA atau lebih';
+    if (isNo(answers[23])) return '2 LKA';
+    return '2 LKA atau lebih';
+  }
+  return count ? 'Perlu konfirmasi' : 'Belum mengisi';
+}
+
 function networkEquipment(records) {
-  return `<section class="equipment-gallery"><header><div><h3>Inventaris utama</h3><p>Jumlah unit siap pakai yang tercatat dari respons KPw.</p></div>
+  const format = new Intl.NumberFormat('id-ID', {maximumFractionDigits:1});
+  const answers = records.map(record => record.answers);
+  const lkaCounts = new Map(['Belum punya LKA','1 LKA','2 LKA','3 LKA atau lebih','2 LKA atau lebih','Perlu konfirmasi','Belum mengisi'].map(label => [label, 0]));
+  for (const entry of answers) {
+    const label = lkaCategory(entry);
+    lkaCounts.set(label, lkaCounts.get(label) + 1);
+  }
+  const lka = [...lkaCounts].filter(([,count], index) => index < 4 || count > 0)
+    .map(([label,count]) => `<span>${label}</span><b>${count}</b>`).join('');
+  const equipment = [
+    ['radio','HT',50,'unit berfungsi'],
+    ['starlink','Starlink',66,'unit berfungsi'],
+    ['satphone','Telepon Satelit',57,'unit berfungsi dengan layanan aktif'],
+  ].map(([image,label,field,unit]) => {
+    const values = answers.map(entry => entry[field]).filter(value => /^\d+$/.test(String(value ?? '').trim())).map(Number);
+    return `<article class="equipment-card">${photo(image)}<div><h4>${label}</h4>
+      <strong>${values.length ? format.format(values.reduce((a,b)=>a+b,0)) : '—'}</strong><span>${unit} · ${values.length} KPw melapor</span></div></article>`;
+  }).join('');
+  const fuel = answers.map(entry => reportedFuel(entry[80])).filter(value => value !== null && Number.isFinite(value));
+  const average = fuel.length ? format.format(fuel.reduce((a,b)=>a+b,0) / fuel.length) : '—';
+  return `<section class="equipment-gallery"><header><div><h3>Inventaris utama</h3>
+    <p>Ringkasan dari respons KPw yang mengisi tiap butir.</p></div>
     <a href="/sarpras/kredit-foto.html" target="_blank" rel="noopener noreferrer">Foto referensi ↗</a></header>
-    <div class="equipment-grid">${equipment.filter(([, , , ready]) => ready != null).map(([key,label,,ready]) => {
-      const values = records.map(record => record.answers[ready]).filter(value => value != null && /^\d+(?:[.,]\d+)?$/.test(String(value).trim()));
-      const total = values.reduce((sum, value) => sum + Number(String(value).replace(',', '.')), 0);
-      return `<article class="equipment-card">${photo(key)}<div><h4>${label}</h4>
-        <strong>${values.length ? total.toLocaleString('id-ID') + ' siap' : '—'}</strong><span>${values.length} KPw mencatat jumlah siap</span></div></article>`;
-    }).join('')}</div></section>`;
+    <div class="equipment-grid">
+      <article class="equipment-card">${photo('lka')}<div><h4>Kesiapan LKA</h4><div class="lka-overview">${lka}</div></div></article>
+      ${equipment}
+      <article class="equipment-card">${photo('generator')}<div><h4>Rata-rata Stok BBM KPw</h4>
+        <strong>${average} L</strong><span>per KPw · ${fuel.length} KPw melapor</span></div></article>
+    </div></section>`;
 }
 
 export function surveyOverview() {

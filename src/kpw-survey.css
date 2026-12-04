@@ -312,3 +312,6 @@
 .drill-card h4 {margin:0;padding:10px;color:#17344d;font-size:14px}
 .drill-card-text {display:grid;align-content:center;min-height:84px}
 @media(max-width:580px){.survey-landing-hero>img{display:none}.survey-directory-toolbar :is(input,select){width:100%}}
+
+.equipment-card .lka-overview {grid-template-columns: 1fr auto; column-gap: 9px; padding: 0}
+.equipment-card .lka-overview b {font-size: 11px; text-align: right}
