@@ -79,3 +79,22 @@
   #site-sidebar .nav-art { flex-basis: 24px; width: 24px; height: 24px; border-radius: 6px; }
   #site-sidebar .nav-art svg { width: 15px; height: 15px; }
 }
+
+#site-sidebar .sekar-brand-symbol {
+  width: 56px;
+  height: 56px;
+}
+
+@media (min-width: 641px) {
+  .sidebar-compact #site-sidebar .sekar-brand-symbol {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 640px) {
+  #site-sidebar .sekar-brand-symbol {
+    width: 36px;
+    height: 36px;
+  }
+}
