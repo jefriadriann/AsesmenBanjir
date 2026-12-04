@@ -154,7 +154,7 @@
 
 /* The two readiness workspaces use a shared light canvas and navy accents. */
 #readiness-workspace, #simulation-workspace {
-  background: #fff;
+  background: #fff !important;
   color: #142c43;
   color-scheme: light;
   filter: none;
