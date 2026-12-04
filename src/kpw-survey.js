@@ -46,6 +46,24 @@ const inventoryLabel = label => label
   .replace(/^(?:Kesiapan|Ketersediaan)\s+/i, '')
   .replace(/^Apa alasan (.+?) tidak tersedia.*$/i, 'Alasan ketiadaan · $1')
   .replace(/^Berapa jumlah (.+?)\??$/i, 'Jumlah $1');
+const isUnavailable = value => /^tidak tersedia\b/i.test(String(value ?? '').trim());
+const isNo = value => /^tidak[.!]?$/i.test(String(value ?? '').trim());
+
+function appliesToSurveyAnswer(id, answers) {
+  if (id === 16) return !/^belum ditetapkan\b/i.test(answers[14]);
+  if (id >= 18 && id <= 24) {
+    if (/^tidak memiliki LKA\b/i.test(answers[17])) return false;
+    if (id >= 21 && (/^1 LKA\b/i.test(answers[17]) || isNo(answers[20]))) return false;
+    if (id === 24 && isNo(answers[23])) return false;
+  }
+  if (id === 61 || id === 62) return !isNo(answers[60]);
+  if (id >= 74 && id <= 79 && isNo(answers[73])) return false;
+  if (id === 79 && isNo(answers[78])) return false;
+  if (id >= 82 && id <= 87 && simulationStatus(answers) === 'Belum') return false;
+  if (id === 87) return !/^sudah semua\b/i.test(answers[86]);
+  return true;
+}
+
 function equipmentGallery(answers) {
   return `<section class="equipment-gallery"><header><div><h3>Peralatan utama</h3><p>Jumlah siap pakai mengikuti hasil survei.</p></div>
     <a href="/sarpras/kredit-foto.html" target="_blank" rel="noopener noreferrer">Foto referensi ↗</a></header>
@@ -53,7 +71,7 @@ function equipmentGallery(answers) {
       const quantity = (ready && answers[ready] != null)
         ? `${escape(answers[ready])}${total && answers[total] != null ? ` / ${escape(answers[total])}` : ''} siap`
         : total && answers[total] != null ? `${escape(answers[total])} tercatat` : 'Jumlah —';
-      return `<article class="equipment-card">${photo(key)}<div><h4>${label}</h4><strong>${quantity}</strong>
+      return `<article class="equipment-card">${photo(key)}<div><h4>${label}</h4>${isUnavailable(answers[status]) ? '' : `<strong>${quantity}</strong>`}
         <span>${escape(answers[status] ?? 'Belum ada data')}</span></div></article>`;
     }).join('')}</div></section>`;
 }
@@ -179,11 +197,16 @@ function renderInventoryRows(fields, answers, record, office) {
     const availability = /^(?:tidak )?tersedia\b/i.test(statusValue);
     const allReady = total && !/\btidak (?:tersedia|berfungsi)\b/i.test(statusValue)
       && Number(answers[total.id]) > 0 && Number(answers[ready.id]) === Number(answers[total.id]);
+    const missingEquipment = isUnavailable(statusValue);
     const fieldsToShow = group.filter(({id,label}) => {
-      if (/^apa alasan /i.test(label)) return /^tidak tersedia\b/i.test(statusValue) && String(answers[id] ?? '').trim();
+      if (/^apa alasan /i.test(label)) return missingEquipment && String(answers[id] ?? '').trim();
+      if (!appliesToSurveyAnswer(id, answers)) return false;
+      if (id !== status.id && missingEquipment) return false;
+      if (id !== status.id && ![16,18,21,24,59].includes(id) && !String(answers[id] ?? '').trim()) return false;
       if (!allReady) return true;
       return id !== ready.id && !(id === status.id && /^tersedia(?: dan berfungsi dengan baik)?\.?$/i.test(statusValue));
     });
+    if (!fieldsToShow.length) return '';
     return `<article class="inventory-row" data-inventory-row>
       <header>${image && availableRowPhotos.has(image) ? photo(image,'inventory-photo') : ''}<h4>${escape(title)}</h4></header>
       <dl>${fieldsToShow.map(({id,label}) => {
