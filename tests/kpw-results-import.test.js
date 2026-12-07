@@ -38,3 +38,15 @@ test('keeps the latest valid Kepala MI response ahead of newer submissions by ot
   assert.deepEqual(result.selectedRows,[11]);
   assert.equal(result.ignored,6);
 });
+
+test('prioritizes Aset Logistik over PAM and breaks same-role ties by completion time', () => {
+  const row = (name, role, time) => ['Sibolga', 'Sudah', name, new Date(time), null, null, null, role];
+  const result = readSurveyRows([
+    [label(2), label(81), label(1), 'Completion time', null, null, null, label(3)],
+    ...Array.from({length:7},()=>[]),
+    row('Aset terbaru', 'Ya, saya pegawai yang menangani aset dan logistik MI', '2026-12-04T10:00:00.900Z'),
+    row('Aset lama', 'Ya, saya pegawai yang menangani aset dan logistik MI', '2026-12-04T10:00:00.100Z'),
+    row('PAM terbaru', 'Ya, saya PAM organik', '2026-12-06T10:00:00Z'),
+  ], questions, offices);
+  assert.deepEqual(result.selectedRows, [9]);
+});

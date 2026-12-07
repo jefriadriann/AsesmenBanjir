@@ -49,15 +49,17 @@ export function readSurveyRows(rows, questions, offices) {
     }
     const testName = /^(?:test|tes|dummy|uji coba)$/.test(normalize(answers[1]));
     if (testName || !Object.keys(answers).some(key => Number(key) >= 4)) { ignored++; continue; }
+    const completion = row[completedIndex];
     const candidate = {
       answers, row: index + 1,
-      head: Number(/\bkepala(?: unit)? mi\b/.test(role)),
-      completed: Date.parse(row[completedIndex]) || 0,
+      priority: /\bkepala(?: unit)? mi\b/.test(role) ? 3
+        : /\baset (?:dan )?logistik\b/.test(role) ? 2 : /\bpam\b/.test(role) ? 1 : 0,
+      completed: (completion instanceof Date ? completion.getTime() : Date.parse(completion)) || 0,
     };
     const previous = selected.get(id);
     if (previous) ignored++;
-    if (!previous || candidate.head > previous.head
-      || candidate.head === previous.head && candidate.completed >= previous.completed) selected.set(id, candidate);
+    if (!previous || candidate.priority > previous.priority
+      || candidate.priority === previous.priority && candidate.completed >= previous.completed) selected.set(id, candidate);
   }
   const data = Object.fromEntries([...selected].map(([id, record]) => [id, record.answers]));
   if (!Object.keys(data).length) throw Error('Belum ada jawaban KPw di berkas ini.');

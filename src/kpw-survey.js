@@ -168,7 +168,7 @@ export function surveyOverview() {
 
 export function mountResultsImport(host, offices, onApplied) {
   host.innerHTML = `<details class="survey-import"><summary>Impor hasil survei Excel</summary>
-    <p>Pilih ekspor Excel dari Microsoft Forms dengan prioritas respons Kepala Unit MI per KPw. Hasil yang sudah diterbitkan berlaku untuk semua pengguna. Impor di browser dapat menambahkan KPw di luar rekap terbit.</p>
+    <p>Pilih ekspor Excel dari Microsoft Forms dengan prioritas Kepala Unit MI, Aset Logistik, lalu PAM per KPw. Untuk peran yang sama, digunakan respons dengan waktu pengisian terbaru. Hasil yang sudah diterbitkan berlaku untuk semua pengguna. Impor di browser dapat menambahkan KPw di luar rekap terbit.</p>
     <label>Berkas .xlsx <input type="file" accept=".xlsx"></label>
     <div data-import-review role="status"></div>
     <button type="button" data-apply disabled>Terapkan hasil</button></details>`;
