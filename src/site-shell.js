@@ -1,4 +1,5 @@
 import {lkaSource,lkaStatuses} from './lka-data.js';
+import {landscapeBackground,landscapeControls,landscapeCredits} from './site-landscapes.js';
 
 export function siteMasthead(icon) {
   return `<header class="sekar-masthead">
@@ -45,7 +46,7 @@ export function siteLanding({icon, locations, offices, skmu}) {
   ];
   return `<main id="beranda" class="site-landing" hidden>
     <section class="sekar-hero" aria-labelledby="landing-title">
-      <img class="sekar-hero-image" src="/brand/sekar-nusantara.webp" alt="" fetchpriority="high" width="1672" height="941">
+      ${landscapeBackground()}
       <div class="sekar-hero-content">
         <p class="sekar-hero-context">Risiko dan kesiapsiagaan jaringan Bank Indonesia</p>
         <h1 id="landing-title">SEKAR BENCANA</h1>
@@ -55,11 +56,14 @@ export function siteLanding({icon, locations, offices, skmu}) {
           <a href="#ringkasan">Ringkasan pantauan ${icon('arrow-up-right')}</a>
         </div>
       </div>
-      <dl class="sekar-network-stats">
-        <div><dt>Lokasi jaringan</dt><dd>${locations}</dd></div>
-        <div><dt>Kantor perwakilan</dt><dd>${offices}</dd></div>
-        <div><dt>SKMU</dt><dd>${skmu}</dd></div>
-      </dl>
+      <div class="sekar-hero-footer">
+        <dl class="sekar-network-stats">
+          <div><dt>Lokasi jaringan</dt><dd>${locations}</dd></div>
+          <div><dt>Kantor perwakilan</dt><dd>${offices}</dd></div>
+          <div><dt>SKMU</dt><dd>${skmu}</dd></div>
+        </dl>
+        ${landscapeControls(icon)}
+      </div>
     </section>
     <section class="sekar-about" aria-labelledby="sekar-about-title">
       <div>
@@ -98,6 +102,7 @@ export function siteLanding({icon, locations, offices, skmu}) {
         </a>`).join('')}
       </div>
     </section>
+    ${landscapeCredits()}
   </main>`;
 }
 

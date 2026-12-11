@@ -187,14 +187,25 @@
   background: #1e3c36;
 }
 
-.sekar-hero-image,.sekar-hero::after {
+.sekar-hero-landscapes,.sekar-hero-image,.sekar-hero::after {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.sekar-hero-image { object-fit: cover; object-position: 60% center; z-index: -2; }
+.sekar-hero-landscapes { z-index: -2; isolation: isolate; pointer-events: none; }
+.sekar-hero-image {
+  object-fit: cover;
+  object-position: var(--landscape-position) center;
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+.sekar-hero-image.is-outgoing { opacity: 1; }
+.sekar-hero-image.is-active { z-index: 1; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .sekar-hero-image { transition: none; }
+}
 
 .sekar-hero::after {
   content: "";
@@ -239,6 +250,53 @@
 .sekar-hero-actions .sekar-main-link { color: #253429; background: var(--sekar-accent); border-color: var(--sekar-accent); }
 .sekar-hero-actions .sekar-main-link:hover { background: #ffdaab; }
 .sekar-hero-actions svg,.sekar-destination svg { width: 15px; height: 15px; flex: none; }
+
+.sekar-hero-footer {
+  display: grid;
+  grid-template-columns: minmax(0,850px) minmax(0,306px);
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(14px,4vw,54px);
+}
+.sekar-landscape-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  width: min(100%, 306px);
+  min-height: 54px;
+  padding: 4px 7px 4px 10px;
+  margin-bottom: 14px;
+  border: 1px solid #ecf7ef45;
+  border-radius: 11px;
+  background: #102821d6;
+  color: #f7fbf5;
+  backdrop-filter: blur(12px);
+}
+.sekar-landscape-caption { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.sekar-landscape-caption > svg { width: 14px; height: 14px; flex: none; color: #f0bc82; }
+.sekar-landscape-caption strong { display: block; font-size: 12px; line-height: 1.16; }
+.sekar-landscape-caption small { display: block; margin-top: 3px; font-size: 10px; color: #d6e6da; }
+.sekar-landscape-buttons { display: flex; align-items: center; flex: none; }
+.sekar-landscape-buttons button { display: grid; place-items: center; min-width: 24px; height: 36px; padding: 0; border-radius: 6px; color: inherit; }
+.sekar-landscape-buttons button:hover { background: #e5f3e51c; }
+.sekar-landscape-buttons button:focus-visible { outline: 2px solid #eec18c; outline-offset: 1px; }
+.sekar-landscape-buttons [data-landscape-select] span { width: 5px; height: 5px; border-radius: 999px; background: #e7f3e8a8; }
+.sekar-landscape-buttons [aria-pressed=true] span { width: 14px; background: #f0bc82; }
+.sekar-landscape-buttons .sekar-landscape-playback { width: 33px; border-left: 1px solid #edf7ec30; border-radius: 0 6px 6px 0; }
+.sekar-landscape-playback svg { display: block; width: 14px; height: 14px; }
+.sekar-landscape-credits { width: min(100%,1320px); margin: 0 auto; padding: 0 clamp(24px,5vw,64px) 28px; color: #385b50; font-size: 12px; }
+.sekar-landscape-credits summary { width: fit-content; cursor: pointer; font-weight: 650; }
+.sekar-landscape-credits li { margin-bottom: 4px; }
+.sekar-landscape-credits a { text-decoration: underline; }
+@media (max-width: 850px) {
+  .sekar-hero-footer { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .sekar-landscape-controls { margin-bottom: 16px; }
+}
+@media (max-width: 360px) {
+  .sekar-landscape-controls { min-height: 64px; }
+}
 
 .sekar-network-stats {
   display: grid;

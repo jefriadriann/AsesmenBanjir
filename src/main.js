@@ -1,6 +1,7 @@
 import {mountSiteSearch} from './site-search.js';
 import {mountMapBrief} from './map-brief.js';
 import {siteMasthead,siteLanding,bindSiteNavigation} from './site-shell.js';
+import {mountLandscapeCarousel} from './site-landscapes.js';
 import {mountMagmaVolcanoMap} from './magma-volcano-map.js';
 import {mountLkaMap} from './lka-map.js';
 import {lkaByOffice, lkaStatuses} from './lka-data.js';
@@ -22,7 +23,7 @@ import {bankLogo,bankBrand} from './banks.js';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './fonts.css';
-import {createIcons,CloudRain,Map as MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen,LayoutDashboard,Newspaper,Siren} from 'lucide';
+import {createIcons,CloudRain,Map as MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,Pause,Play,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen,LayoutDashboard,Newspaper,Siren} from 'lucide';
 import './style.css';
 import './studio.css';
 import './aurora.css';
@@ -35,7 +36,7 @@ import './site-shell.css';
 import './lka-map.css';
 import {mountDisasterCenter} from './disaster-center.js';
 import {mountInteractionEffects} from './interaction-effects.js';
-const icons={CloudRain,Map:MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen,LayoutDashboard,Newspaper,Siren};
+const icons={CloudRain,Map:MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,Pause,Play,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen,LayoutDashboard,Newspaper,Siren};
 const i=(name,cls='')=>`<i data-lucide="${name}" class="${cls}"></i>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function mktbiSummary(id) {
@@ -470,6 +471,7 @@ const watch = mountNewsWatch({
 const showJuknis=mountJuknis(document.querySelector('.app-main'));
 mountSiteSearch(data,i,applyWorkspace);
 const closeSiteNavigation=bindSiteNavigation();
+mountLandscapeCarousel(document.querySelector('.sekar-hero'));
 function applyWorkspace(){
  closeLkaPanel();
  closeSiteNavigation();
