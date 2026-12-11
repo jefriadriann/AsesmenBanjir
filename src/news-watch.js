@@ -34,7 +34,7 @@ function articleList(articles) {
 }
 
 export function mountNewsWatch({map, locations, readiness, onActive}) {
-  const toolbar = document.querySelector('.news-watch-tools');
+  const toolbar = document.querySelector('.map-console');
   const markerButton = toolbar.querySelector('#news-map-toggle');
   const priorityButton = toolbar.querySelector('#watch-priority');
   const dialog = toolbar.querySelector('#watch-dialog');

@@ -27,6 +27,7 @@ import './accessibility.css';
 import './modern.css';
 import './map-workspace.css';
 import './sidebar-navigation.css';
+import './map-console.css';
 import {mountDisasterCenter} from './disaster-center.js';
 import {mountInteractionEffects} from './interaction-effects.js';
 const icons={CloudRain,Map:MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen,LayoutDashboard,Newspaper,Siren};
@@ -72,37 +73,55 @@ document.querySelector('#app').innerHTML=`
  <div class="workspace-switch"><span class="workspace-symbol">BI</span><span>Jaringan kas Indonesia<small>Seluruh Indonesia</small></span><span class="workspace-status" title="Data lokal tersedia"></span></div>
 
  <a id="summary-nav" class="nav-item" aria-label="Ringkasan pantauan" title="Ringkasan pantauan" href="#ringkasan"><em class="nav-art" aria-hidden="true">${i('layout-dashboard')}</em><span>Ringkasan pantauan</span></a>
- <a id="map-nav" aria-label="Asesmen Risiko Banjir" title="Asesmen Risiko Banjir" class="nav-item active" href="#peta" aria-current="page"><em class="nav-art" aria-hidden="true">${i('map')}</em><span>Asesmen Risiko Banjir</span></a>
+ <a id="map-nav" aria-label="Asesmen Risiko Bencana" title="Asesmen Risiko Bencana" class="nav-item active" href="#peta" aria-current="page"><em class="nav-art" aria-hidden="true">${i('map')}</em><span>Asesmen Risiko Bencana</span></a>
  <a class="nav-item" id="news-nav" aria-label="Berita kebencanaan" title="Berita kebencanaan" href="#berita"><em class="nav-art" aria-hidden="true">${i('newspaper')}</em><span>Berita kebencanaan</span></a><a class="nav-item" id="readiness-nav" aria-label="Kesiapan sarpras" title="Kesiapan sarpras" href="#sarpras"><em class="nav-art" aria-hidden="true">${i('shield-check')}</em><span>Kesiapan sarpras</span></a>
  <a id="simulation-nav" class="nav-item" href="#simulasi" title="Simulasi Bencana" aria-label="Simulasi Bencana"><em class="nav-art" aria-hidden="true">${i('siren')}</em><span>Simulasi Bencana</span></a>
  <a id="juknis-nav" class="nav-item" href="#juknis" aria-label="Referensi Juknis" title="Referensi Juknis"><em class="nav-art" aria-hidden="true">${i('book-open')}</em><span>Referensi Juknis</span></a>
  <div class="sidebar-bottom"><div class="source-mini">${i('file-spreadsheet')}<span>Data bersumber dari Excel<small>Rekap jaringan SKMU</small></span></div><div class="sidebar-signature"><span class="profile-avatar">JA</span><div>Asesmen Banjir<small>Peta jaringan kas</small></div><span class="version">v0.2</span></div></div>
 </aside>
-<div class="app-main"><header class="topbar"><div class="topbar-leading"><button type="button" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="true" aria-label="Ringkas navigasi" title="Ringkas navigasi">${i('menu')}</button><div class="map-title"><h1>Asesmen Risiko Banjir</h1><span class="title-tag">${i('globe')} Indonesia</span></div></div><div class="topbar-actions"><button type="button" id="disaster-trigger" class="header-icon" aria-label="Pusat pantauan bencana" aria-haspopup="dialog" aria-controls="disaster-center">${i('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span></button><a class="news-mobile" href="#berita">Berita</a><button id="readiness-header" class="readiness-header" aria-label="Buka kesiapan sarpras">${i('shield-check')}</button><a class="export-button" id="export" href="/Database-Koordinat-SKMU.xlsx" download title="Unduh Database Koordinat (Excel)" aria-label="Unduh Database Koordinat (Excel)">${i('download')}<span>Database Koordinat</span></a><button id="help" class="header-icon" aria-label="Tentang data">${i('info')}</button></div></header>
+<div class="app-main"><header class="topbar"><div class="topbar-leading"><button type="button" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="true" aria-label="Ringkas navigasi" title="Ringkas navigasi">${i('menu')}</button><div class="map-title"><h1>Peta Risiko Bencana</h1><span class="title-tag">${i('globe')} Indonesia</span></div></div><div class="topbar-actions"><button type="button" id="disaster-trigger" class="header-icon" aria-label="Pusat pantauan bencana" aria-haspopup="dialog" aria-controls="disaster-center">${i('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span></button><a class="news-mobile" href="#berita">Berita</a><button id="readiness-header" class="readiness-header" aria-label="Buka kesiapan sarpras">${i('shield-check')}</button><a class="export-button" id="export" href="/Database-Koordinat-SKMU.xlsx" download title="Unduh Database Koordinat (Excel)" aria-label="Unduh Database Koordinat (Excel)">${i('download')}<span>Database Koordinat</span></a><button id="help" class="header-icon" aria-label="Tentang data">${i('info')}</button></div></header>
 <main id="peta">
 <div class="overview"><div class="overview-title">${i('globe')}<span>Jaringan nasional</span><small>5 wilayah</small></div><button class="metric" data-metric="all"><span class="metric-symbol total">${i('network')}</span><span class="metric-number">${network.length}</span><span class="metric-name">Total lokasi</span></button><button class="metric" data-metric="kpw"><span class="metric-symbol cyan">${i('landmark')}</span><span class="metric-number">46</span><span class="metric-name">KPw Bank Indonesia</span></button><button class="metric" data-metric="kas"><span class="metric-symbol amber">${i('vault')}</span><span class="metric-number">${skmuCount}</span><span class="metric-name">SKMU</span></button><button id="validation" class="validation-chip"><span></span>Lokasi belum diverifikasi ${i('arrow-up-right')}</button></div>
-<section class="explorer panel-hidden" aria-label="Peta dan direktori jaringan"><div class="explorer-top"><div class="view-title">${i('map')}<strong>Jaringan kas</strong><span class="view-title-separator"></span><span id="map-region-label">Seluruh Indonesia</span></div>
-<div class="news-watch-tools" aria-label="Berita dan pantauan peta">
-<button id="news-map-toggle" type="button" aria-pressed="false"><span class="news-toggle-glyph" aria-hidden="true">!</span>Penanda berita</button>
-<button id="volcano-map-toggle" type="button" aria-pressed="false"><span class="magma-cone" aria-hidden="true"></span>Gunung Api</button>
-<button id="lka-map-trigger" type="button" aria-controls="lka-map-panel" aria-expanded="false">LKA <span data-lka-count>0</span></button>
-<button id="watch-priority" type="button" aria-haspopup="dialog" aria-controls="watch-dialog">Prioritas Pantauan</button>
-<dialog id="watch-dialog" aria-labelledby="watch-heading">
+<section class="explorer panel-hidden" aria-label="Peta dan direktori jaringan">
+<div class="explorer-top map-console">
+ <div class="console-menus">
+  <details class="console-menu"><summary>${i('layers')}<span>Asesmen Risiko Bencana</span>${i('chevron-down')}</summary>
+   <div class="console-sheet"><div class="map-layer-buttons" id="risk-layer-buttons"></div>
+   <div class="map-layer-buttons" id="assessment-layer-buttons"></div></div>
+  </details>
+  <details class="console-menu"><summary>${i('triangle-alert')}<span>Pantauan</span>${i('chevron-down')}</summary>
+   <div class="console-sheet">
+    <button id="news-map-toggle" type="button" aria-pressed="false">${i('newspaper')}<span>Penanda berita</span></button>
+    <button id="volcano-map-toggle" type="button" aria-pressed="false">${i('mountain')}<span>Gunung api · MAGMA</span></button>
+    <button id="watch-priority" type="button" aria-haspopup="dialog" aria-controls="watch-dialog">${i('bell')}<span>Prioritas pantauan</span></button>
+   </div>
+  </details>
+  <details class="console-menu"><summary>${i('network')}<span>Jaringan</span>${i('chevron-down')}</summary>
+   <div class="console-sheet">
+    <button data-type="all" class="active" aria-pressed="true">${i('globe')}<span>Semua lokasi</span><small>${network.length}</small></button>
+    <button data-type="kpw" aria-pressed="false">${i('landmark')}<span>KPw BI</span><small>46</small></button>
+    <button data-type="kas" aria-pressed="false">${i('vault')}<span>SKMU</span><small>${skmuCount}</small></button>
+    <button id="lka-map-trigger" type="button" aria-controls="lka-map-panel" aria-expanded="false">${i('map-pin')}<span>Lokasi kerja alternatif</span><small data-lka-count>0</small></button>
+   </div>
+  </details>
+ </div>
+ <div class="console-view">
+  <span id="map-region-label">Seluruh Indonesia</span>
+  <button id="reset" type="button" title="Kembali ke seluruh Indonesia" aria-label="Tampilkan Indonesia">${i('maximize')}</button>
+  <button id="panel-toggle" type="button" aria-label="Tampilkan daftar lokasi" aria-expanded="false">${i('panel-right-open')}<span>Daftar lokasi</span></button>
+ </div>
+ <dialog id="watch-dialog" aria-labelledby="watch-heading">
 <div class="watch-heading"><h2 id="watch-heading">Prioritas Pantauan</h2><button id="watch-close" type="button" aria-label="Tutup Prioritas Pantauan">Tutup</button></div>
 <p>Hingga 20 lokasi bencana dalam 72 jam terakhir. Penanda dipilih dari laporan berdampak, liputan beberapa penerbit, atau gempa signifikan dari BMKG.</p>
 <button id="watch-refresh" type="button">Perbarui berita</button><p id="watch-status" role="status"></p><div id="watch-results"></div>
 </dialog>
 </div>
-<div class="map-actions">
-<div class="map-layer-group" role="group" aria-labelledby="risk-layer-title"><span id="risk-layer-title">Risiko</span><div class="map-layer-buttons" id="risk-layer-buttons"><button id="risk-settings" type="button" title="Pengaturan Risiko" aria-label="Pengaturan Risiko">${i('sliders-horizontal')}</button></div></div>
-<div class="map-layer-group" role="group" aria-labelledby="assessment-layer-title"><span id="assessment-layer-title">Asesmen Risiko</span><div class="map-layer-buttons" id="assessment-layer-buttons"><button id="layer-settings" type="button" title="Pengaturan Asesmen Risiko" aria-label="Pengaturan Asesmen Risiko">${i('sliders-horizontal')}</button></div></div>
-<button id="reset" title="Kembali ke seluruh Indonesia" aria-label="Tampilkan Indonesia">${i('maximize')}<span> Seluruh Indonesia</span></button><span class="control-separator"></span><button id="panel-toggle" aria-label="Tampilkan daftar lokasi" aria-expanded="false">${i('panel-right-open')}<span>Daftar lokasi</span></button></div></div>
 <div class="explorer-body"><div class="map-column"><div class="map-frame"><button id="map-measure" class="map-measure-button" aria-pressed="false">${i('ruler')}<span>Ukur jarak</span></button><div id="map" aria-label="Peta Indonesia interaktif"></div><div class="map-vignette"></div><div id="family-map-context" class="family-map-context hidden"></div><div class="map-office-notices"><aside id="mktbi-highlight" class="mktbi-highlight" aria-label="Status MKTBI">
  ${data.filter(d=>mktbiStatuses[d.id]).map(d=>`<button type="button" class="mktbi-${mktbiStatuses[d.id]}" data-office-id="${d.id}"><span>KPw ${esc(d.name)}</span><strong>${mktbiLevels[mktbiStatuses[d.id]].label}</strong>${mktbiDeclarations[d.id]?`<time datetime="${mktbiDeclarations[d.id].effectiveAt}">${mktbiDeclarations[d.id].dateLabel}</time><small>${esc(mktbiDeclarations[d.id].headline)}</small>`: ''}</button>`).join('')}
 </aside><aside class="gks-notice" aria-labelledby="gks-notice-title">
  <div class="gks-notice-heading">${i('landmark')}<strong id="gks-notice-title">Gedung Kantor Sementara (GKS)</strong></div>
  <p>Bali, Purwokerto, Tegal, Jambi, Maluku</p>
-</aside></div><div class="map-watermark">SEKAR BENCANA<span>INDONESIA NETWORK EXPLORER</span></div><div class="map-filters" aria-label="Filter jenis jaringan"><button data-type="all" class="active" aria-pressed="true">Semua <span>${network.length}</span></button><button data-type="kpw" aria-pressed="false"><b class="dot cyan"></b>KPw BI <span>46</span></button><button data-type="kas" aria-pressed="false"><b class="dot amber"></b>SKMU <span>${skmuCount}</span></button><button id="show-bi-pusat" type="button" title="Jl. M.H. Thamrin No. 2, Jakarta Pusat">BI Pusat</button></div>
+</aside></div><div class="map-watermark">SEKAR BENCANA<span>INDONESIA NETWORK EXPLORER</span></div>
 <div class="map-stamp"><span class="stamp-rule"></span><span>KEPULAUAN INDONESIA<small>05° N — 11° S &nbsp; / &nbsp; 95° E — 141° E</small></span></div><div class="compass" title="Utara"><span>N</span>${i('compass')}</div><div class="zoom-controls"><button id="zoom-in" aria-label="Perbesar">${i('plus')}</button><button id="zoom-out" aria-label="Perkecil">${i('minus')}</button></div>
 <div class="map-bottom"><button id="layers" class="basemap-button" aria-expanded="false">${i('layers')}<span>Jenis peta</span>${i('chevron-down')}</button></div><div id="layer-menu" class="layer-menu hidden"><span class="menu-caption">JENIS PETA</span><button data-basemap="satellite" class="active"><span class="basemap-swatch satellite"></span><span>Peta satelit<small>Esri · citra dan relief laut</small></span>${i('check')}</button><button data-basemap="atlas"><span class="basemap-swatch atlas"></span><span>Peta sederhana<small>Gambaran wilayah · tersedia tanpa internet</small></span>${i('check')}</button><button data-basemap="street"><span class="basemap-swatch street"></span><span>Peta jalan<small>OpenStreetMap · jalan dan nama tempat</small></span>${i('check')}</button><div id="tile-status" role="status"></div></div><div id="lka-map-panel" class="layer-menu hidden" aria-label="Lokasi Kerja Alternatif"></div>
 <div class="map-service-note hidden" id="map-service-note" role="status"><span id="map-service-text"></span><button id="retry-map">Coba peta jalan</button></div><div class="map-zoom-hint" id="map-zoom-hint">Perbesar untuk melihat jalan dan nama tempat</div><div id="map-context" class="map-context hidden"></div><section id="distance-panel" class="distance-panel hidden" aria-label="Gambar garis untuk mengukur jarak"></section>
@@ -151,11 +170,12 @@ regionControl.onAdd = () => {
  const control = L.DomUtil.create('div', 'map-region-controls');
  const toggle = L.DomUtil.create('button', 'map-region-toggle', control);
  toggle.type = 'button';
- toggle.setAttribute('aria-expanded', 'true');
+ toggle.setAttribute('aria-expanded', 'false');
  toggle.setAttribute('aria-controls', 'map-region-options');
  toggle.textContent = 'Korwil';
  const group = L.DomUtil.create('div', 'map-region-options', control);
  group.id = 'map-region-options';
+ group.hidden = true;
  toggle.onclick = () => {
    group.hidden = !group.hidden;
    toggle.setAttribute('aria-expanded', String(!group.hidden));
@@ -168,7 +188,7 @@ regionControl.onAdd = () => {
    button.dataset.mapRegion = area;
    button.textContent = area === 'all' ? 'Semua' : area;
    button.setAttribute('aria-pressed', String(area === region));
-   button.onclick = () => clearFilters(area, false);
+   button.onclick = () => {clearFilters(area, false); group.hidden=true; toggle.setAttribute('aria-expanded','false');};
  }
  L.DomEvent.disableClickPropagation(control);
  L.DomEvent.disableScrollPropagation(control);
@@ -302,17 +322,13 @@ function render(){
  }
  renderLka(rows);directory.render(rows);renderMarkers();refreshIcons();
 }
-document.querySelector('#show-bi-pusat').onclick=()=>{
- if(location.hash==='#peta/BI-PUSAT') {
-  clearFilters('all',false);
-  openLocation(centralOffice.id);
- } else location.hash='peta/BI-PUSAT';
-};
+
 function setType(next){type=next;closeDetail();render();updateViewForRows();}
 function clearFilters(nextRegion='all',animate=true){directoryParentId=null;directory.setParent(null);coordinateFilter='all';document.querySelector('#coordinate-filter').value='all';type='all';region=nextRegion;query='';document.querySelector('#search').value='';document.querySelector('#region').value=region;closeDetail();render();updateViewForRows(animate);}
 function setPanel(open){if(open){document.querySelector('.rainfall-panel')?.classList.add('hidden');document.querySelector('.slope-panel')?.classList.add('hidden');document.querySelector('.inarisk-panel')?.classList.add('hidden');document.querySelector('#inarisk-toggle')?.setAttribute('aria-expanded','false');document.querySelector('#layer-menu').classList.add('hidden');}panelOpen=open;document.querySelector('.explorer').classList.toggle('panel-hidden',!open);const button=document.querySelector('#panel-toggle');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Sembunyikan daftar lokasi':'Tampilkan daftar lokasi');button.innerHTML=i(open?'panel-right-close':'panel-right-open')+'<span>Daftar lokasi</span>';refreshIcons();requestAnimationFrame(()=>{const target=open?document.querySelector(document.querySelector('.explorer').classList.contains('detail-open')?'#detail-back':'#directory-back'):document.querySelector('#panel-toggle');target?.focus({preventScroll:true});});}
 function closeDetail(){selected=null;map.closePopup();document.querySelector('.explorer').classList.remove('detail-open');document.querySelector('#directory-list').classList.remove('hidden');document.querySelector('#location-detail').classList.add('hidden');document.querySelector('#map-context').classList.add('hidden');renderMarkers();}
 function openLocation(id){
+ closeLkaPanel();
  if(distanceOpen){const d=data.find(d=>d.id===id);if(d&&hasOfficeCoords(d))measure.add(locationCoords(d));else if(d&&isApproximate(d))showToast('Titik perkiraan wilayah tidak dipakai sebagai koordinat kantor untuk pengukuran.');return;}
  if(document.querySelector('#rainfall-toggle')?.getAttribute('aria-pressed')==='true'&&!document.querySelector('.rainfall-panel')?.classList.contains('hidden')){const d=data.find(d=>d.id===id);if(d&&hasCoords(d)){const [lat,lng]=mapCoords(d);rainfall.sample({lat,lng});}return;}
  const d=data.find(x=>x.id===id);if(!d)return;if(!hasCoords(d)){openDetail(id);return;}
@@ -320,10 +336,10 @@ function openLocation(id){
  selected=id;if(panelOpen)setPanel(false);map.setView(mapCoords(d),Math.max(map.getZoom(),jakartaOfficeReferences[d.id]?14:10),{animate:false});
  const content=document.createElement('div');content.className=`network-popup-card ${d.type}`;
  const name=d.type==='kpw'?`KPw ${d.name}`:d.type==='kas'?`SKMU ${d.name}`:d.name;
- content.innerHTML=`<div class="popup-eyebrow"><span class="popup-type-symbol bank-brand-symbol">${bankLogo(d)}</span><span>${d.type==='kpw'?'KANTOR PERWAKILAN BI':d.type==='pusat'?'KANTOR PUSAT BI':'SKMU'}</span></div><h3>${esc(name)}</h3>${mktbiStatuses[d.id]?`<p class="mktbi-popup mktbi-${mktbiStatuses[d.id]}">MKTBI · ${mktbiLevels[mktbiStatuses[d.id]].label}${mktbiDeclarations[d.id]?` · ${mktbiDeclarations[d.id].dateLabel}`: ''}</p>`: ''}<p class="popup-bank">${esc(d.type==='kpw'?d.city:d.type==='pusat'?d.address:d.bank||'Bank pengelola belum tersedia')}${d.bankAttribution ? `<small class="bank-attribution">${esc(d.bankAttribution)}</small>` : ''}</p><div class="popup-meta"><span>${i('map-pin')}${esc(d.region)}</span></div>${d.type==='kas'?`<div class="popup-parent"><span>KPw induk</span><button class="popup-parent-network">${esc(d.kpw)} ${i('chevron-right')}</button></div>`:d.type==='kpw'?`<button class="popup-network-button">${i('network')}${childrenOf(data,d.id).length} SKMU${i('chevron-right')}</button>`:''}${d.type==='kpw'?readiness.popupHtml(d.id):''}${coordinateLabel(d)?`<div class="popup-accuracy coordinate-state ${d.status}"><b></b>${coordinateLabel(d)}</div>`:''}<div class="popup-actions"><button class="popup-detail-button">Lihat detail ${i('arrow-right')}</button><button class="popup-area-button" aria-label="Perbesar titik pada peta">${i('zoom-in')}</button></div>`;
+ content.innerHTML=`<div class="office-pop-header"><div class="popup-eyebrow"><span class="popup-type-symbol bank-brand-symbol">${bankLogo(d)}</span><span>${d.type==='kpw'?'KANTOR PERWAKILAN BI':d.type==='pusat'?'KANTOR PUSAT BI':'SKMU'}</span></div><h3>${esc(name)}</h3>${mktbiStatuses[d.id]?`<p class="mktbi-popup mktbi-${mktbiStatuses[d.id]}">MKTBI · ${mktbiLevels[mktbiStatuses[d.id]].label}${mktbiDeclarations[d.id]?` · ${mktbiDeclarations[d.id].dateLabel}`: ''}</p>`: ''}<p class="popup-bank">${esc(d.type==='kpw'?d.city:d.type==='pusat'?d.address:d.bank||'Bank pengelola belum tersedia')}${d.bankAttribution ? `<small class="bank-attribution">${esc(d.bankAttribution)}</small>` : ''}</p><div class="popup-meta"><span>${i('map-pin')}${esc(d.region)}</span></div></div>${d.type==='kas'?`<div class="popup-parent"><span>KPw induk</span><button class="popup-parent-network">${esc(d.kpw)} ${i('chevron-right')}</button></div>`:d.type==='kpw'?`<button class="popup-network-button">${i('network')}${childrenOf(data,d.id).length} SKMU${i('chevron-right')}</button>`:''}${d.type==='kpw'?readiness.popupHtml(d.id):''}${coordinateLabel(d)?`<div class="popup-accuracy coordinate-state ${d.status}"><b></b>${coordinateLabel(d)}</div>`:''}<div class="popup-actions"><button class="popup-detail-button">Lihat detail ${i('arrow-right')}</button><button class="popup-area-button" aria-label="Perbesar titik pada peta">${i('zoom-in')}</button></div>`;
  const hasQgisPreview = d.id === 'KPW-04' && hasSibolgaExport;
  const popupWidth = hasQgisPreview ? Math.min(580,map.getSize().x-36) : 310;
- const popup=L.popup({className:hasQgisPreview?'network-popup qgis-popup':'network-popup',maxHeight:Math.max(220,map.getSize().y-150),maxWidth:popupWidth,minWidth:hasQgisPreview?popupWidth:250,offset:[0,-12],autoPanPaddingTopLeft:[20,75],autoPanPaddingBottomRight:[20,80],closeButton:true,autoClose:true,closeOnClick:true}).setLatLng(mapCoords(d)).setContent(content);
+ const popup=L.popup({className:hasQgisPreview?'network-popup qgis-popup':'network-popup',maxHeight:Math.max(140,map.getSize().y-(hasQgisPreview?100:50)),maxWidth:popupWidth,minWidth:hasQgisPreview?popupWidth:250,offset:[0,-12],autoPanPaddingTopLeft:[16,16],autoPanPaddingBottomRight:[16,32],closeButton:true,autoClose:true,closeOnClick:true}).setLatLng(mapCoords(d)).setContent(content);
  popup.on('remove',()=>{if(selected===id&&!document.querySelector('.explorer').classList.contains('detail-open')){selected=null;renderMarkers();}});
  content.querySelector('.popup-network-button')?.addEventListener('click',()=>showFamily(id));content.querySelector('.popup-parent-network')?.addEventListener('click',()=>{const parent=data.find(p=>p.type==='kpw'&&p.name===d.kpw);if(parent)showFamily(parent.id);});
  content.querySelector('.popup-readiness-button')?.addEventListener('click',()=>{location.hash='sarpras/'+id;});
@@ -399,6 +415,7 @@ const watch = mountNewsWatch({
 });
 const showJuknis=mountJuknis(document.querySelector('.app-main'));
 function applyWorkspace(){
+ closeLkaPanel();
  const [view,id]=location.hash.slice(1).split('/');
  const isReadiness=view==='sarpras', isNews=view==='berita', isSummary=view==='ringkasan', isSimulation=view==='simulasi';
  const isJuknis=view==='juknis';
@@ -415,7 +432,8 @@ function applyWorkspace(){
  document.querySelector('#peta').classList.toggle('hidden',!isMap);
  document.querySelector('#monitoring-summary').hidden=!isSummary;
  document.querySelector('.app-main').classList.toggle('readiness-active',isReadiness);
- document.querySelector('.map-title h1').textContent=isJuknis?'Referensi Juknis':isSummary?'Ringkasan Pantauan':isNews?'Berita kebencanaan':isReadiness?'Kesiapan Sarpras':isSimulation?'Simulasi Bencana':'Asesmen Risiko Banjir';
+ document.querySelector('.app-main').classList.toggle('map-active',isMap);
+ document.querySelector('.map-title h1').textContent=isJuknis?'Referensi Juknis':isSummary?'Ringkasan Pantauan':isNews?'Berita kebencanaan':isReadiness?'Kesiapan Sarpras':isSimulation?'Simulasi Bencana':'Peta Risiko Bencana';
  document.querySelector('.title-tag').innerHTML=i('globe')+(isReadiness?'46 KPw':'Indonesia');
  if(!isMap){
   toggleDistance(false);map.closePopup();
@@ -450,6 +468,8 @@ map.invalidateSize();nationalView();setMapStyle('satellite');render();
 function openLayerSettings(target){
  setPanel(false);
  toggleDistance(false);
+ map.closePopup();
+ closeLkaPanel();
  document.querySelector('#layer-menu').classList.add('hidden');
  showLayerPanel(target);
 }
@@ -464,8 +484,20 @@ function showLayerPanel(target){
  document.querySelector('#inarisk-toggle').setAttribute('aria-expanded',String(target==='inarisk'));
 }
 document.addEventListener('click',event=>{const tab=event.target.closest('[data-layer-panel]');if(tab)showLayerPanel(tab.dataset.layerPanel);});
-document.querySelector('#risk-settings').onclick=()=>openLayerSettings('inarisk');
-document.querySelector('#layer-settings').onclick=()=>openLayerSettings('rainfall');
+const consoleMenus=[...document.querySelectorAll('.console-menu')];
+for(const menu of consoleMenus) menu.querySelector('summary').addEventListener('click',()=>{
+ for(const other of consoleMenus) if(other!==menu) other.open=false;
+});
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.console-menu') || event.target.closest('.console-sheet button')){
+  for(const menu of consoleMenus) menu.open=false;
+ }
+});
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape')return;
+ const open=consoleMenus.find(menu=>menu.open);
+ if(open){open.open=false;open.querySelector('summary').focus();}
+});
 mountDisasterCenter({map,trigger:document.querySelector('#disaster-trigger'),
  offices:data.filter(office=>office.type!=='kas').map(office=>({
   id:office.id,name:office.type==='kpw'?'KPw '+office.name:office.name,coords:locationCoords(office),
