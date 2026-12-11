@@ -193,3 +193,46 @@
 @media (max-width:370px) {
   .map-active .console-menu summary svg:first-child {display:none}
 }
+
+/* Floating control groups leave the terrain visible between tools. */
+.map-active .explorer .explorer-top.map-console {
+  padding:0;
+  gap:8px;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  pointer-events:none;
+}
+.map-active .explorer-top.map-console > :is(.console-menus,.console-view,#watch-dialog) {pointer-events:auto}
+.map-active :is(.console-menus,.console-view) {
+  padding:5px;
+  border:1px solid #b8d3b848;
+  border-radius:12px;
+  color:#f2f9eb;
+  background:linear-gradient(125deg,#1c392ff5,#2a493ce8);
+  box-shadow:0 6px 20px #182b2855;
+  backdrop-filter:blur(10px);
+}
+.map-active .console-view > span {color:#deeadc}
+.map-active .console-menu summary,.map-active .console-view button {color:#f2f9eb}
+.map-active .console-menu:first-child summary {
+  color:#273524;
+  background:#f1c581;
+  border-color:#f5d29b;
+}
+.map-active .console-menu:first-child summary svg:last-child {color:#4c583d}
+.map-active .console-menu:not(:first-child)[open] summary,
+.map-active .console-menu:not(:first-child) summary:hover,
+.map-active .console-view button:hover {background:#456050;border-color:#8ba58a}
+.map-active .console-view #panel-toggle {color:#f0f8e9;background:#3e5d4d;border-color:#799980}
+.map-active .console-menu:has(button[aria-pressed=true]:not([data-type="all"])) summary::after {background:#87d9b0}
+.map-active .is-terrain #map {background:#c7dde0}
+.map-active .is-terrain .map-vignette {display:none}
+.map-active .is-terrain .leaflet-control-attribution {background:#f6faefee;color:#2f5144}
+.map-active .is-terrain .leaflet-control-attribution a {color:#204639}
+.basemap-swatch.terrain {background:linear-gradient(145deg,#adcbb2 0 45%,#e8e3bc 48% 58%,#a7cbd9 61%)}
+
+@media(max-width:720px){
+ .map-active :is(.console-menus,.console-view) {padding:3px;border-radius:9px}
+ .map-active .explorer .explorer-top.map-console {gap:4px}
+}

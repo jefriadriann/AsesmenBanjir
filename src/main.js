@@ -61,7 +61,7 @@ const sumatera=['Aceh','Sumatera Utara','Pematangsiantar','Sibolga','Sumatera Ba
 const jawa=['DKI Jakarta','Banten','Jawa Barat','Cirebon','Tasikmalaya','Tegal','Purwokerto','Jawa Tengah','Solo','DI Yogyakarta','Jawa Timur','Malang','Kediri','Jember'];
 data.forEach(d=>{if(d.type==='kpw')d.region=sumatera.includes(d.name)?'Sumatera':jawa.includes(d.name)?'Jawa':['Bali','Nusa Tenggara Barat','Nusa Tenggara Timur'].includes(d.name)?'Balinusra':['Kalimantan Barat','Kalimantan Selatan','Kalimantan Tengah','Kalimantan Timur','Balikpapan','Kalimantan Utara'].includes(d.name)?'Kalimantan':'Sulampua';});
 let coordinateFilter='all',directoryParentId=null;
-let type='all',region='all',query='',selected=null,panelOpen=false,mapStyle='light';
+let type='all',region='all',query='',selected=null,panelOpen=false,mapStyle='terrain';
 let lastFocus=null,toastTimer,resizeTimer,distanceOpen=false;
 const network=data.filter(d=>d.type!=='pusat');
 const skmuCount=network.filter(d=>d.type==='kas').length;
@@ -130,7 +130,7 @@ ${siteLanding({icon:i,locations:network.length,offices:counts.kpw,skmu:skmuCount
  <p>Bali, Purwokerto, Tegal, Jambi, Maluku</p>
 </aside></div><div class="map-watermark">SEKAR BENCANA<span>INDONESIA NETWORK EXPLORER</span></div>
 <div class="map-stamp"><span class="stamp-rule"></span><span>KEPULAUAN INDONESIA<small>05° N — 11° S &nbsp; / &nbsp; 95° E — 141° E</small></span></div><div class="compass" title="Utara"><span>N</span>${i('compass')}</div><div class="zoom-controls"><button id="zoom-in" aria-label="Perbesar">${i('plus')}</button><button id="zoom-out" aria-label="Perkecil">${i('minus')}</button></div>
-<div id="layer-menu" class="layer-menu hidden"><span class="menu-caption">PETA DASAR</span><button data-basemap="light" class="active"><span class="basemap-swatch light"></span><span>Atlas terang<small>Esri · peta referensi</small></span>${i('check')}</button><button data-basemap="satellite"><span class="basemap-swatch satellite"></span><span>Peta satelit<small>Esri · citra dan relief laut</small></span>${i('check')}</button><button data-basemap="atlas"><span class="basemap-swatch atlas"></span><span>Peta sederhana<small>Gambaran wilayah · tersedia tanpa internet</small></span>${i('check')}</button><button data-basemap="street"><span class="basemap-swatch street"></span><span>Peta jalan<small>OpenStreetMap · jalan dan nama tempat</small></span>${i('check')}</button><div id="tile-status" role="status"></div></div><div id="lka-map-panel" class="layer-menu hidden" aria-label="Lokasi Kerja Alternatif"></div>
+<div id="layer-menu" class="layer-menu hidden"><span class="menu-caption">PETA DASAR</span><button data-basemap="terrain" class="active"><span class="basemap-swatch terrain"></span><span>Topografi<small>Esri · relief, jalan, dan nama tempat</small></span>${i('check')}</button><button data-basemap="light"><span class="basemap-swatch light"></span><span>Atlas terang<small>Esri · peta referensi</small></span>${i('check')}</button><button data-basemap="satellite"><span class="basemap-swatch satellite"></span><span>Peta satelit<small>Esri · citra dan relief laut</small></span>${i('check')}</button><button data-basemap="atlas"><span class="basemap-swatch atlas"></span><span>Peta sederhana<small>Gambaran wilayah · tersedia tanpa internet</small></span>${i('check')}</button><button data-basemap="street"><span class="basemap-swatch street"></span><span>Peta jalan<small>OpenStreetMap · jalan dan nama tempat</small></span>${i('check')}</button><div id="tile-status" role="status"></div></div><div id="lka-map-panel" class="layer-menu hidden" aria-label="Lokasi Kerja Alternatif"></div>
 <div class="map-service-note hidden" id="map-service-note" role="status"><span id="map-service-text"></span><button id="retry-map">Coba peta jalan</button></div><div class="map-zoom-hint" id="map-zoom-hint">Perbesar untuk melihat jalan dan nama tempat</div><div id="map-context" class="map-context hidden"></div><section id="distance-panel" class="distance-panel hidden" aria-label="Gambar garis untuk mengukur jarak"></section>
 </div><div class="map-status"><span><b class="dot cyan"></b><strong id="visible-count">${network.length}</strong> lokasi ditampilkan<span class="status-divider">/</span><span id="scope-label">Cakupan nasional</span><span id="headquarters-count"></span><span id="approximate-count"></span></span><button id="data-note">${i('info')}Status koordinat kantor ${i('arrow-up-right')}</button></div></div>
 <aside class="directory" id="directory" aria-label="Daftar lokasi"><div class="directory-shell-nav"><button id="directory-back">${i('arrow-left')}Kembali ke peta</button><button id="directory-close" aria-label="Tutup daftar lokasi">${i('x')}</button></div><div id="directory-list"><div class="directory-heading"><div><h2><span id="directory-title">Kantor perwakilan</span><span id="directory-total">46</span></h2></div><button class="directory-filter-toggle" id="directory-filter-toggle" aria-label="Buka filter" aria-expanded="false">${i('sliders-horizontal')}</button></div><label class="search-box">${i('search')}<input type="search" id="search" placeholder="Cari kota, KPw, atau bank…" autocomplete="off" aria-label="Cari lokasi"><kbd>/</kbd></label><div id="directory-advanced" class="directory-advanced hidden"><div class="directory-filter"><label for="region">Wilayah</label><div>${i('globe')}<select id="region"><option value="all">Seluruh Indonesia</option>${regions.map(r=>`<option value="${r}">${r==='Balinusra'?'Bali & Nusa Tenggara':r==='Sulampua'?'Sulawesi, Maluku & Papua':r}</option>`).join('')}</select>${i('chevron-down')}</div></div><label class="coordinate-filter-label">Status koordinat<select id="coordinate-filter" aria-label="Filter status koordinat"><option value="all">Semua status koordinat</option><option value="ready_for_review">Siap ditinjau · 44</option><option value="needs_confirmation">Perlu konfirmasi · 8</option><option value="not_found">Perkiraan / belum ditemukan</option></select></label></div><div class="results-heading"><span id="result-count">${network.length} lokasi</span><button id="clear-filters" class="hidden">Hapus filter ${i('x')}</button><span id="list-order">A—Z</span></div><div id="list" aria-live="polite"></div></div><div id="location-detail" class="hidden"></div></aside></div></section>
@@ -145,7 +145,7 @@ map.attributionControl.addAttribution('Natural Earth');
 const land=L.geoJSON(geo,{style:landStyle,interactive:false}).addTo(map);
 function landStyle(feature){
  const indonesia=feature.properties.name==='Indonesia';
- const light=mapStyle==='light'||mapStyle==='atlas';
+ const light=['terrain','light','atlas'].includes(mapStyle);
  return {color:light?'#aebfae':'#335568',weight:indonesia?1.15:.65,
   fillColor:light?(indonesia?'#d4ddd0':'#e0e5d9'):(indonesia?'#153b4b':'#102a39'),fillOpacity:1};
 }
@@ -168,6 +168,8 @@ map.createPane('streetMap');map.getPane('streetMap').style.zIndex=450;
 const basemapOptions={pane:'streetMap',maxZoom:19,bounds:panBounds,noWrap:true,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'};
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 const onlineBasemaps = {
+ terrain: L.tileLayer(esri+'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {...basemapOptions,maxNativeZoom:19,
+  attribution:'Topografi &copy; Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, OpenStreetMap contributors, and the GIS User Community'}),
  light: L.tileLayer(esri+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {...basemapOptions,maxNativeZoom:16,className:'light-atlas-tiles',
   attribution:'Atlas terang &copy; Esri, HERE, Garmin, OpenStreetMap contributors'}),
  satellite: L.tileLayer(esri+'World_Imagery/MapServer/tile/{z}/{y}/{x}', {...basemapOptions,bounds:undefined,
@@ -188,7 +190,7 @@ document.querySelectorAll('[data-map-region]').forEach(button=>{
   document.querySelector('.network-region-options').open=false;
  };
 });
-let tileTimer, failedBasemap='light';
+let tileTimer, failedBasemap='terrain';
 function mapNotice(message){
  document.querySelector('#tile-status').textContent=message;
  document.querySelector('#map-service-text').textContent=message;
@@ -222,6 +224,7 @@ function setMapStyle(next,notify=false){
  frame.classList.toggle('is-street',next==='street');
  frame.classList.toggle('is-satellite',next==='satellite');
  frame.classList.toggle('is-light-atlas',next==='light'||next==='atlas');
+ frame.classList.toggle('is-terrain',next==='terrain');
  if(online){
   map.removeLayer(labels);
   map.removeLayer(grids);
@@ -240,13 +243,13 @@ function setMapStyle(next,notify=false){
  if(notify){
   document.querySelector('#layer-menu').classList.add('hidden');
   document.querySelector('#layers').setAttribute('aria-expanded','false');
-  showToast({light:'Atlas terang ditampilkan.',satellite:'Peta satelit ditampilkan.',street:'Peta jalan OpenStreetMap ditampilkan.',atlas:'Peta sederhana ditampilkan.'}[next]);
+  showToast({terrain:'Peta topografi ditampilkan.',light:'Atlas terang ditampilkan.',satellite:'Peta satelit ditampilkan.',street:'Peta jalan OpenStreetMap ditampilkan.',atlas:'Peta sederhana ditampilkan.'}[next]);
  }
 }
 function fallbackMap(style){
  failedBasemap=style;
  setMapStyle('atlas');
- document.querySelector('#retry-map').textContent=({light:'Coba atlas terang',satellite:'Coba peta satelit',street:'Coba peta jalan'})[style];
+ document.querySelector('#retry-map').textContent=({terrain:'Coba peta topografi',light:'Coba atlas terang',satellite:'Coba peta satelit',street:'Coba peta jalan'})[style];
  mapNotice('Peta sederhana aktif.');
 }
 document.querySelector('#retry-map').onclick=()=>setMapStyle(failedBasemap);
@@ -466,7 +469,7 @@ new ResizeObserver(()=>{
   renderMarkers();
  },120);
 }).observe(document.querySelector('#map'));
-map.invalidateSize();nationalView();setMapStyle('light');render();
+map.invalidateSize();nationalView();setMapStyle('terrain');render();
 function openLayerSettings(target){
  setPanel(false);
  toggleDistance(false);
