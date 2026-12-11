@@ -34,7 +34,7 @@ const i=(name,cls='')=>`<i data-lucide="${name}" class="${cls}"></i>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function mktbiSummary(id) {
  const record=mktbiDeclarations[id];
- if(!record)return '';
+ if(!record||!mktbiStatuses[id])return '';
  return `<section class="mktbi-declaration"><h4>MKTBI · ${mktbiLevels[mktbiStatuses[id]].label}</h4>
   <time datetime="${record.effectiveAt}">Ditetapkan ${record.dateLabel}</time>
   <dl><div><dt>Kejadian</dt><dd>${esc(record.incident)}</dd></div>
@@ -85,6 +85,7 @@ document.querySelector('#app').innerHTML=`
 <div class="news-watch-tools" aria-label="Berita dan pantauan peta">
 <button id="news-map-toggle" type="button" aria-pressed="false"><span class="news-toggle-glyph" aria-hidden="true">!</span>Penanda berita</button>
 <button id="volcano-map-toggle" type="button" aria-pressed="false"><span class="magma-cone" aria-hidden="true"></span>Gunung Api</button>
+<button id="lka-map-trigger" type="button" aria-controls="layer-menu" aria-expanded="false">LKA <span data-lka-count>0</span></button>
 <button id="watch-priority" type="button" aria-haspopup="dialog" aria-controls="watch-dialog">Prioritas Pantauan</button>
 <dialog id="watch-dialog" aria-labelledby="watch-heading">
 <div class="watch-heading"><h2 id="watch-heading">Prioritas Pantauan</h2><button id="watch-close" type="button" aria-label="Tutup Prioritas Pantauan">Tutup</button></div>
@@ -128,7 +129,7 @@ networkPane.style.zIndex = '510';
 networkPane.style.pointerEvents = 'none';
 const connections = L.layerGroup().addTo(map);
 const renderLka = mountLkaMap({
-  map, host:document.querySelector('#layer-menu'), offices:data, bounds,
+  map, host:document.querySelector('#layer-menu'), count:document.querySelector('[data-lka-count]'), offices:data, bounds,
   coordinates:office=>hasOfficeCoords(office)?mapCoords(office):null,
 });
 const markers=L.layerGroup().addTo(map);
@@ -356,11 +357,21 @@ function closeAudit(){document.querySelector('#audit-modal').classList.add('hidd
 document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>setType(b.dataset.type));document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>setType(b.dataset.metric));
 document.querySelector('#search').oninput=e=>{query=e.target.value;render();};document.querySelector('#region').onchange=e=>{region=e.target.value;closeDetail();render();updateViewForRows();};document.querySelector('#clear-filters').onclick=()=>clearFilters();document.querySelector('#coordinate-filter').onchange=e=>{coordinateFilter=e.target.value;closeDetail();render();updateViewForRows();};
 document.querySelector('#zoom-in').onclick=()=>map.zoomIn();document.querySelector('#zoom-out').onclick=()=>map.zoomOut();document.querySelector('#reset').onclick=()=>{closeDetail();render();nationalView(true);};document.querySelector('#panel-toggle').onclick=()=>setPanel(!panelOpen);
-const layersButton=document.querySelector('#layers');layersButton.onclick=()=>{const open=document.querySelector('#layer-menu').classList.toggle('hidden')===false;layersButton.setAttribute('aria-expanded',String(open));};
-document.addEventListener('click',e=>{if(!e.target.closest('#layer-menu')&&!e.target.closest('#layers')){document.querySelector('#layer-menu').classList.add('hidden');layersButton.setAttribute('aria-expanded','false');}});
+const layersButton=document.querySelector('#layers');
+const lkaButton=document.querySelector('#lka-map-trigger');
+layersButton.onclick=()=>{
+ const open=!document.querySelector('#layer-menu').classList.toggle('hidden');
+ layersButton.setAttribute('aria-expanded',String(open));
+ lkaButton.setAttribute('aria-expanded',String(open));
+};
+lkaButton.onclick=()=>{
+ if(document.querySelector('#layer-menu').classList.contains('hidden')) layersButton.click();
+ document.querySelector('.lka-layer-settings input[type=file]').focus({preventScroll:true});
+};
+document.addEventListener('click',e=>{if(!e.target.closest('#layer-menu')&&!e.target.closest('#layers, #lka-map-trigger')){document.querySelector('#layer-menu').classList.add('hidden');layersButton.setAttribute('aria-expanded','false');document.querySelector('#lka-map-trigger').setAttribute('aria-expanded','false');}});
 document.querySelectorAll('[data-basemap]').forEach(b=>b.onclick=()=>setMapStyle(b.dataset.basemap,true));
 ['help','validation','data-note','missing-data'].forEach(id=>document.getElementById(id).onclick=openAudit);document.querySelector('#audit-close').onclick=closeAudit;document.querySelector('#audit-done').onclick=closeAudit;document.querySelector('#audit-modal').onclick=e=>{if(e.target.id==='audit-modal')closeAudit();};
-document.addEventListener('keydown',e=>{const modalOpen=!document.querySelector('#audit-modal').classList.contains('hidden');if(modalOpen&&e.key==='Tab'){const elements=[...document.querySelectorAll('#audit-modal button')];if(e.shiftKey&&document.activeElement===elements[0]){e.preventDefault();elements.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===elements.at(-1)){e.preventDefault();elements[0].focus();}}if(e.key==='Escape'){if(modalOpen)closeAudit();else if(distanceOpen)toggleDistance(false);else if(selected){closeDetail();render();}else if(panelOpen){if(directoryParentId)showFamily(null);else setPanel(false);}document.querySelector('#layer-menu').classList.add('hidden');layersButton.setAttribute('aria-expanded','false');}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&!modalOpen){e.preventDefault();if(selected)closeDetail();if(!panelOpen)setPanel(true);document.querySelector('#search').focus();}});
+document.addEventListener('keydown',e=>{const modalOpen=!document.querySelector('#audit-modal').classList.contains('hidden');if(modalOpen&&e.key==='Tab'){const elements=[...document.querySelectorAll('#audit-modal button')];if(e.shiftKey&&document.activeElement===elements[0]){e.preventDefault();elements.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===elements.at(-1)){e.preventDefault();elements[0].focus();}}if(e.key==='Escape'){if(modalOpen)closeAudit();else if(distanceOpen)toggleDistance(false);else if(selected){closeDetail();render();}else if(panelOpen){if(directoryParentId)showFamily(null);else setPanel(false);}document.querySelector('#layer-menu').classList.add('hidden');layersButton.setAttribute('aria-expanded','false');document.querySelector('#lka-map-trigger').setAttribute('aria-expanded','false');}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&!modalOpen){e.preventDefault();if(selected)closeDetail();if(!panelOpen)setPanel(true);document.querySelector('#search').focus();}});
 const measure=createMapMeasure({map,icon:i,refreshIcons,onToggle:open=>{distanceOpen=open;if(open){document.querySelector('.rainfall-panel')?.classList.add('hidden');document.querySelector('.slope-panel')?.classList.add('hidden');document.querySelector('.inarisk-panel')?.classList.add('hidden');document.querySelector('#inarisk-toggle')?.setAttribute('aria-expanded','false');document.querySelector('#layer-menu').classList.add('hidden');if(panelOpen)setPanel(false);}}});
 function toggleDistance(open){measure.setOpen(open);}
 function showFamily(id){directoryParentId=id;directory.setParent(id);query='';document.querySelector('#search').value='';closeDetail();setPanel(true);render();document.querySelector('#directory-back').focus({preventScroll:true});updateViewForRows();}

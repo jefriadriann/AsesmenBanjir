@@ -3,7 +3,7 @@ import survey from './kpw-published-results.json';
 
 const color = '#e9abfa';
 
-export function mountLkaMap({map, host, offices, coordinates, bounds}) {
+export function mountLkaMap({map, host, count, offices, coordinates, bounds}) {
   const officesById = new Map(offices.filter(office => office.type === 'kpw').map(office => [office.id, office]));
   const template = ['kpw,lka,latitude,longitude'];
   for (const [id, office] of officesById) {
@@ -22,7 +22,7 @@ export function mountLkaMap({map, host, offices, coordinates, bounds}) {
   panel.className = 'lka-layer-settings';
   panel.innerHTML = `<label><input type="checkbox" checked> Tampilkan LKA <span aria-hidden="true"></span></label>
     <label>Impor koordinat LKA (CSV)<input type="file" accept=".csv,text/csv"></label>
-    <p role="status">Belum ada titik. Impor berlaku untuk sesi ini.</p>`;
+    <p role="status">Belum ada koordinat LKA. Impor CSV untuk menampilkan titik pada sesi ini.</p>`;
   panel.append(link);
   host.append(panel);
   const toggle = panel.querySelector('[type="checkbox"]');
@@ -43,8 +43,13 @@ export function mountLkaMap({map, host, offices, coordinates, bounds}) {
       }).addTo(layer);
       const label = document.createElement('strong');
       label.textContent = `LKA ${number} · KPw ${office.name}`;
-      L.circleMarker(point, {radius: 5, color, fillColor: '#713e87', fillOpacity: 1, weight: 2})
-        .bindTooltip(label).addTo(layer);
+      const icon = L.divIcon({
+        className:'lka-map-marker',
+        html:'<span aria-hidden="true">LKA</span>',
+        iconSize:[28,23],iconAnchor:[14,11],
+      });
+      L.marker(point, {icon,title:label.textContent,alt:label.textContent})
+        .bindTooltip(label,{direction:'top',offset:[0,-12]}).addTo(layer);
     }
   }
   toggle.onchange = draw;
@@ -75,6 +80,7 @@ export function mountLkaMap({map, host, offices, coordinates, bounds}) {
       }
       if (!next.length) throw Error('Belum ada koordinat dalam berkas.');
       points = next;
+      count.textContent = String(points.length);
       status.textContent = `${points.length} titik LKA dimuat untuk sesi ini.`;
       toggle.checked = true;
       draw();

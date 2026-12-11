@@ -162,3 +162,10 @@
 .lka-layer-settings label span {display:inline-block;width:18px;margin-left:3px;border-top:2px dashed #e9abfa;vertical-align:middle}
 .lka-layer-settings p {margin:4px 0}
 .lka-layer-settings a {color:#efbdfc;text-decoration:underline}
+
+.lka-map-marker {
+  display:grid; place-items:center; border:1px solid #e9abfa; border-radius:6px;
+  background:#59316c; color:#fff4ff; font-size:9px; font-weight:800;
+  box-shadow:0 1px 5px #0b102a9c;
+}
+#lka-map-trigger [data-lka-count] {color:#efbdfc; font-weight:700}

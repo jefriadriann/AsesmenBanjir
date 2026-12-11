@@ -1,5 +1,5 @@
-// Snapshot supplied by the user on 4 December 2026.
-export const mktbiStatuses = {'KPW-45': 'watch'};
+// Papua Barat has returned to Normal Stabil. Only elevated statuses are listed here.
+export const mktbiStatuses = {};
 
 export const mktbiLevels = {
   watch: {label:'Normal Waspada', rank:1},
