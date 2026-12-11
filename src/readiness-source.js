@@ -1,5 +1,5 @@
 import {mountSurveyResults, mountResultsImport, surveyOverview, surveyOfficeSummary} from './kpw-survey.js';
-import {landmarkLogo} from './landmarks.js';
+import {landmarkLogo,landmarkCredits} from './landmarks.js';
 import './readiness.css';
 import './readiness-source.css';
 
@@ -47,7 +47,8 @@ export function createReadiness({data, refreshIcons, onMap}) {
         <label>Ketersediaan hasil<select data-office-filter>
         ${[['all','Semua KPw'],['reported','Hasil tersedia'],['missing','Belum ada data']].map(([key,label])=>`<option value="${key}" ${key===filter?'selected':''}>${label}</option>`).join('')}
         </select></label></div></div>
-        <div class="survey-office-grid">${cards()}</div>`;
+        <div class="survey-office-grid">${cards()}</div>
+        ${landmarkCredits()}`;
       const updateCards=() => {host.querySelector('.survey-office-grid').innerHTML=cards();};
       host.querySelector('[data-office-query]').oninput = event => {query=event.target.value;updateCards();};
       host.querySelector('[data-office-filter]').onchange = event => {filter=event.target.value;updateCards();};

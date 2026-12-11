@@ -9,9 +9,9 @@
 :root[data-theme] .topbar h1{color:#fff!important;font-weight:750;letter-spacing:-.5px}
 :root[data-theme] .topbar .title-tag{background:#ffffff12!important;border-color:#4f6881!important;color:#e8f2ff!important}
 :root[data-theme=light] .app-main{background:linear-gradient(140deg,#edf3ff,#f7faff 65%,#e9f1ff)}
-:root[data-theme=light] .readiness-workspace,:root[data-theme=light] .news-workspace{background:radial-gradient(ellipse at 100% 0,#dce9ff 0,transparent 50%),#f4f7fd!important}
-:root[data-theme=dark] .app-main,:root[data-theme=dark] .readiness-workspace,:root[data-theme=dark] .news-workspace{background:radial-gradient(ellipse at 100% 0,#1b2e46 0,transparent 60%),#0d1727!important}
-:root[data-theme] .readiness-summary,:root[data-theme] .directory,:root[data-theme] .news-tools{background:linear-gradient(145deg,#203650,#122237 80%)!important;border-color:#3b536e!important}
+:root[data-theme=light] .readiness-workspace{background:radial-gradient(ellipse at 100% 0,#dce9ff 0,transparent 50%),#f4f7fd!important}
+:root[data-theme=dark] .app-main,:root[data-theme=dark] .readiness-workspace{background:radial-gradient(ellipse at 100% 0,#1b2e46 0,transparent 60%),#0d1727!important}
+:root[data-theme] .readiness-summary,:root[data-theme] .directory{background:linear-gradient(145deg,#203650,#122237 80%)!important;border-color:#3b536e!important}
 :root[data-theme] .readiness-summary{box-shadow:0 12px 30px #061e5114!important}
 :root[data-theme] .sidebar-insight .insight-total{color:#fff!important}
 :root[data-theme] .sidebar-insight .insight-bar{background:#ffffff12}
@@ -20,7 +20,7 @@
 :root[data-theme=light] .readiness-office-card{background:#fff!important;border-color:#d3e1f6!important;box-shadow:0 4px 16px #173c7007;border-radius:14px!important}
 :root[data-theme=light] .readiness-office-card:hover{border-color:#5089ed!important;box-shadow:0 8px 24px #174fbd14}
 :root[data-theme=light] .checklist-category>summary{background:linear-gradient(105deg,#e6efff,#f5f8ff)!important}
-:root[data-theme=dark] .readiness-office-card,:root[data-theme=dark] .checklist-category,:root[data-theme=dark] .source-items-table,:root[data-theme=dark] .news-card,:root[data-theme=dark] #news-grid{background:#16273c!important;border-color:#324960!important}
+:root[data-theme=dark] .readiness-office-card,:root[data-theme=dark] .checklist-category,:root[data-theme=dark] .source-items-table{background:#16273c!important;border-color:#324960!important}
 :root[data-theme=dark] .checklist-category>summary{background:linear-gradient(100deg,#243c56,#1a2e46)!important}
 :root[data-theme=dark] .source-item-row{border-color:#30455c!important}
 :root[data-theme] .news-heading button,:root[data-theme] .readiness-export{background:linear-gradient(110deg,#2a435f,#375974)!important;color:#fff!important;border:1px solid #5a7894!important;border-radius:10px;box-shadow:0 5px 14px #10243c1c}

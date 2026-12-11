@@ -1,60 +1,71 @@
-// Regional symbols for the 46 KPw in the location directory.
+import photos from './landmark-photos.json' with {type:'json'};
+
+const escape = value => String(value).replace(/[&<>"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
 const landmarks = {
-  'Banda Aceh': ['Masjid Raya Baiturrahman', '🕌', 'BNA'],
-  Medan: ['Istana Maimun', '🏰', 'MDN'],
-  Pematangsiantar: ['Patung Dewi Kwan Im', '🏯', 'PMS'],
-  Sibolga: ['Pulau Poncan', '🏝️', 'SBG'],
-  Padang: ['Jembatan Siti Nurbaya', '🌉', 'PDG'],
-  Pekanbaru: ['Balai Adat Melayu Riau', '🏛️', 'PBR'],
-  Batam: ['Jembatan Barelang', '🌉', 'BTM'],
-  Jambi: ['Candi Muaro Jambi', '🛕', 'JB'],
-  Palembang: ['Jembatan Ampera', '🌉', 'PG'],
-  Bengkulu: ['Benteng Marlborough', '🏰', 'BN'],
-  'Bandar Lampung': ['Menara Siger', '🏛️', 'BDL'],
-  Pangkalpinang: ['Museum Timah Indonesia', '🏛️', 'PKP'],
-  Jakarta: ['Monumen Nasional', '🗼', 'DKI'],
-  Serang: ['Masjid Agung Banten', '🕌', 'SR'],
-  Bandung: ['Gedung Sate', '🏛️', 'BD'],
-  Cirebon: ['Keraton Kasepuhan', '🏯', 'CN'],
-  Tasikmalaya: ['Gunung Galunggung', '🌋', 'TSM'],
-  Tegal: ['Menara Air Tegal', '🗼', 'TGL'],
-  Purwokerto: ['Gunung Slamet', '🌋', 'PWT'],
-  Semarang: ['Lawang Sewu', '🏛️', 'SM'],
-  Surakarta: ['Keraton Surakarta', '🏯', 'SLO'],
-  Yogyakarta: ['Tugu Yogyakarta', '🗼', 'YK'],
-  Surabaya: ['Monumen Suro dan Boyo', '🦈', 'SB'],
-  Malang: ['Alun-Alun Tugu Malang', '⛲', 'ML'],
-  Kediri: ['Monumen Simpang Lima Gumul', '🏛️', 'KD'],
-  Jember: ['Tanjung Papuma', '🏖️', 'JR'],
-  Denpasar: ['Monumen Bajra Sandhi', '🛕', 'DPR'],
-  Mataram: ['Taman Mayura', '🛕', 'MTR'],
-  Kupang: ['Pantai Lasiana', '🏖️', 'KPA'],
-  Pontianak: ['Tugu Khatulistiwa', '🌐', 'PTK'],
-  Banjarmasin: ['Pasar Terapung Lok Baintan', '🛶', 'BJM'],
-  Palangkaraya: ['Jembatan Kahayan', '🌉', 'PLK'],
-  Samarinda: ['Islamic Center Samarinda', '🕌', 'SMR'],
-  Balikpapan: ['Pantai Kemala', '🏖️', 'BPP'],
-  Tarakan: ['Kawasan Konservasi Mangrove dan Bekantan', '🐒', 'TRK'],
-  Makassar: ['Benteng Rotterdam', '🏰', 'MKS'],
-  Manado: ['Bunaken', '🐠', 'MO'],
-  Palu: ['Teluk Palu', '🌊', 'PAL'],
-  Kendari: ['Jembatan Teluk Kendari', '🌉', 'KDI'],
-  Gorontalo: ['Benteng Otanaha', '🏰', 'GTO'],
-  Mamuju: ['Pulau Karampuang', '🏝️', 'MJU'],
-  Ambon: ['Gong Perdamaian Dunia', '🔔', 'AB'],
-  Ternate: ['Gunung Gamalama', '🌋', 'TT'],
-  Jayapura: ['Jembatan Youtefa', '🌉', 'JAP'],
-  Manokwari: ['Pulau Mansinam', '🏝️', 'MW'],
-  Lhokseumawe: ['Waduk Pusong', '🌊', 'LSM'],
+  'Banda Aceh': 'BNA',
+  Medan: 'MDN',
+  Pematangsiantar: 'PMS',
+  Sibolga: 'SBG',
+  Padang: 'PDG',
+  Pekanbaru: 'PBR',
+  Batam: 'BTM',
+  Jambi: 'JB',
+  Palembang: 'PG',
+  Bengkulu: 'BN',
+  'Bandar Lampung': 'BDL',
+  Pangkalpinang: 'PKP',
+  Jakarta: 'DKI',
+  Serang: 'SR',
+  Bandung: 'BD',
+  Cirebon: 'CN',
+  Tasikmalaya: 'TSM',
+  Tegal: 'TGL',
+  Purwokerto: 'PWT',
+  Semarang: 'SM',
+  Surakarta: 'SLO',
+  Yogyakarta: 'YK',
+  Surabaya: 'SB',
+  Malang: 'ML',
+  Kediri: 'KD',
+  Jember: 'JR',
+  Denpasar: 'DPR',
+  Mataram: 'MTR',
+  Kupang: 'KPA',
+  Pontianak: 'PTK',
+  Banjarmasin: 'BJM',
+  Palangkaraya: 'PLK',
+  Samarinda: 'SMR',
+  Balikpapan: 'BPP',
+  Tarakan: 'TRK',
+  Makassar: 'MKS',
+  Manado: 'MO',
+  Palu: 'PAL',
+  Kendari: 'KDI',
+  Gorontalo: 'GTO',
+  Mamuju: 'MJU',
+  Ambon: 'AB',
+  Ternate: 'TT',
+  Jayapura: 'JAP',
+  Manokwari: 'MW',
+  Lhokseumawe: 'LSM',
 };
 
+
 export function officeCode(location) {
-  return location.type === 'kpw' ? landmarks[location.city]?.[2] : undefined;
+  return location.type === 'kpw' ? landmarks[location.city] : undefined;
 }
 
 export function landmarkLogo(location) {
-  const landmark = location.type === 'kpw' ? landmarks[location.city] : null;
-  if (!landmark) return '';
-  const [name, symbol, city] = landmark;
-  return `<span class="landmark-logo" role="img" aria-label="${name}" title="${name}"><span aria-hidden="true">${symbol}</span><small aria-hidden="true">${city}</small></span>`;
+  const code=officeCode(location);
+  if (!code) return '';
+  const photo=photos[code];
+  if (!photo) return `<span class="landmark-logo" aria-hidden="true"><small>${code}</small></span>`;
+  return `<span class="landmark-logo landmark-photo" title="${escape(photo.title)}"><img src="/brand/landmarks/${code.toLowerCase()}.webp" alt="${escape(photo.title)}" width="176" height="176" loading="lazy" decoding="async"></span>`;
+}
+
+export function landmarkCredits() {
+  const items=Object.values(photos).sort((a,b)=>a.title.localeCompare(b.title,'id'));
+  return `<details class="sekar-landscape-credits survey-landmark-credits"><summary>Kredit foto landmark</summary>
+    <p>Foto dari Wikimedia Commons dipotong menjadi persegi dan disimpan sebagai WebP.</p>
+    <ul>${items.map(({title,source,author,license,licenseUrl})=>`<li><a href="${escape(source)}">${escape(title)}</a> · ${escape(author)} · ${licenseUrl?`<a href="${escape(licenseUrl)}">${escape(license)}</a>`:escape(license)}</li>`).join('')}</ul></details>`;
 }

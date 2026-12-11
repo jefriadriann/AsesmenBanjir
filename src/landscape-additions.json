@@ -1,0 +1,52 @@
+[
+  {
+    "id": "kelimutu",
+    "title": "Danau Kelimutu",
+    "region": "Flores",
+    "position": "57%",
+    "author": "Josep M. Gracia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:KEL_-_Kelimutu_crater_lakes_in_early_morning,_Flores,_Indonesia,_2019.jpg"
+  },
+  {
+    "id": "rinjani",
+    "title": "Danau Segara Anak",
+    "region": "Lombok",
+    "position": "59%",
+    "author": "Ridgelight / Mount Rinjani Adventures (https://mount-rinjani.com)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Segara_Anak_from_the_Sembalun_crater_rim_of_Mount_Rinjani_at_dawn.jpg"
+  },
+  {
+    "id": "harau",
+    "title": "Lembah Harau",
+    "region": "Sumatera Barat",
+    "position": "57%",
+    "author": "Dina Mawaddiati",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lembah_Harau_Lima_Puluh_Kota,_Sumatra_Barat.jpg"
+  },
+  {
+    "id": "kelingking",
+    "title": "Pantai Kelingking",
+    "region": "Nusa Penida",
+    "position": "59%",
+    "author": "FBilula",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kelingking_Beach_aerial_2026_01.jpg"
+  },
+  {
+    "id": "toba",
+    "title": "Danau Toba",
+    "region": "Sumatera Utara",
+    "position": "57%",
+    "author": "ButetSinaga",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PEMANDANGAN_DANAU_TOBA_DARI_AJIBATA.jpg"
+  }
+]

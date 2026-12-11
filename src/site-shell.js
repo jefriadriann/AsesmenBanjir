@@ -92,6 +92,17 @@ export function siteLanding({icon}) {
         </details>
       </div>
     </section>
+    <section class="sekar-skmu" aria-labelledby="sekar-skmu-title">
+      <div>
+        <h2 id="sekar-skmu-title">Jaringan SKMU</h2>
+        <p>Peta mengaitkan setiap SKMU dengan kantor perwakilan Bank Indonesia yang membawahinya. Buka direktori SKMU untuk menelusuri titik layanan, bank pengelola, dan alamat yang tercantum dalam data.</p>
+        <a href="#peta/skmu">Jelajahi jaringan SKMU ${icon('arrow-right')}</a>
+      </div>
+      <dl>
+        <div><dt>${icon('network')} Hubungan dengan kantor induk</dt><dd>Garis putus-putus berwarna hijau kebiruan menunjukkan hubungan SKMU dengan KPw. Pilih penanda untuk membuka rincian lokasi dan kantor induknya.</dd></div>
+        <div><dt>${icon('download')} Daftar koordinat</dt><dd>Gunakan daftar koordinat untuk meninjau lokasi di luar peta. <a href="/Database-Koordinat-SKMU.xlsx" download>Unduh koordinat SKMU</a></dd></div>
+      </dl>
+    </section>
     <section class="sekar-lka" aria-labelledby="sekar-lka-title">
       <div class="sekar-lka-description">
         ${icon('network')}

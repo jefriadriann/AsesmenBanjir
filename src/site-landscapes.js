@@ -1,11 +1,15 @@
+import additions from './landscape-additions.json';
+
 const landscapes = [
   {id:'bromo', title:'Gunung Bromo', region:'Jawa Timur', position:'63%', author:'Jakub Hałun', source:'Bromo,_Semeru,_Batok_-_view_of_Tengger_caldera,_East_Java,_Indonesia,_20220820_0711_9515.jpg'},
   {id:'wayag', title:'Kepulauan Wayag', region:'Raja Ampat', position:'57%', author:'Rolandandika', source:'Wayag_Island.jpg'},
   {id:'jatiluwih', title:'Terasering Jatiluwih', region:'Bali', position:'66%', author:'Anggabuana', source:'Jatiluwih_Rice_Terrace_-_Subak_Jatiluwih_07.jpg'},
   {id:'padar', title:'Pulau Padar', region:'Nusa Tenggara Timur', position:'72%', author:'Aavisena', source:'Green_green_grass_of_Padar_Island_,_Indonesia.jpg'},
   {id:'tumpak-sewu', title:'Air Terjun Tumpak Sewu', region:'Jawa Timur', position:'54%', author:'Muhyiddin', source:'Tumpak_sewu_waterfall.jpg'},
+  ...additions,
 ];
-const interval = 5000;
+const interval = 3500;
+const escape = value => String(value).replace(/[&<>"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
 const asset = (id,width) => `/brand/landscapes/${id}-${width}.webp`;
 
 export function landscapeBackground() {
@@ -31,8 +35,11 @@ export function landscapeControls(icon) {
 export function landscapeCredits() {
   return `<details class="sekar-landscape-credits">
     <summary>Kredit foto beranda</summary>
-    <ul>${landscapes.map(({title,author,source})=>`<li><a href="https://commons.wikimedia.org/wiki/File:${source}">${title}</a> · ${author}</li>`).join('')}</ul>
-    <p>Foto dari Wikimedia Commons dipotong ke rasio 16:9 dan disimpan sebagai WebP. Foto asli dan versi terpotong berlisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <ul>${landscapes.map(({title,author,source,license='CC BY-SA 4.0',licenseUrl='https://creativecommons.org/licenses/by-sa/4.0/'})=>{
+      const href=source.startsWith('https://')?source:'https://commons.wikimedia.org/wiki/File:'+source;
+      return `<li><a href="${escape(href)}">${escape(title)}</a> · ${escape(author)} · <a href="${escape(licenseUrl)}">${escape(license)}</a></li>`;
+    }).join('')}</ul>
+    <p>Foto dari Wikimedia Commons dipotong ke rasio 16:9 dan disimpan sebagai WebP.</p>
   </details>`;
 }
 

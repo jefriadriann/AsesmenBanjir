@@ -356,3 +356,11 @@
 
 .equipment-card .lka-overview {grid-template-columns: 1fr auto; column-gap: 9px; padding: 0}
 .equipment-card .lka-overview b {font-size: 11px; text-align: right}
+
+.landmark-logo.landmark-photo {display:block;padding:0;overflow:hidden;background:#e8eff4}
+.landmark-photo img {display:block;width:100%;height:100%;object-fit:cover}
+.survey-office-card-top .landmark-photo {width:52px;height:52px;border-radius:10px}
+.survey-landmark-credits {padding:18px 0 6px;color:inherit}
+.survey-landmark-credits ul {columns:3;padding-inline-start:18px}
+.survey-landmark-credits li {break-inside:avoid}
+@media(max-width:700px){.survey-landmark-credits ul{columns:1}}

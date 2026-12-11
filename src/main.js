@@ -57,7 +57,7 @@ const areaCoords=d=>jakartaOfficeReferences[d.id]?.coords??d.legacyCityCoords;
 const isApproximate=d=>!hasOfficeCoords(d)&&validPoint(areaCoords(d));
 const mapCoords=d=>hasOfficeCoords(d)?locationCoords(d):isApproximate(d)?areaCoords(d):null;
 const hasCoords=d=>Boolean(mapCoords(d));
-const coordinateLabel=d=>d.type==='kas'?'':isApproximate(d)?`Perkiraan ${jakartaOfficeReferences[d.id]?.name??'wilayah'} · titik gedung belum tersedia`:({ready_for_review:'Siap ditinjau',needs_confirmation:'Perlu konfirmasi',not_found:'Koordinat belum ditemukan',verified:'Terverifikasi'})[d.status]||'Belum diverifikasi';
+const coordinateLabel=d=>d.type!=='kpw'?'':isApproximate(d)?`Perkiraan ${jakartaOfficeReferences[d.id]?.name??'wilayah'} · titik gedung belum tersedia`:({ready_for_review:'Siap ditinjau',needs_confirmation:'Perlu konfirmasi',not_found:'Koordinat belum ditemukan',verified:'Terverifikasi'})[d.status]||'Belum diverifikasi';
 const refreshIcons=()=>createIcons({icons});
 async function init(){
 const [data,geo]=await Promise.all([fetch('/locations.json').then(r=>{if(!r.ok)throw Error('Data lokasi tidak tersedia');return r.json();}),fetch('/basemap.geojson').then(r=>{if(!r.ok)throw Error('Peta tidak tersedia');return r.json();})]);
@@ -306,24 +306,33 @@ function nationalView(animate=false){
 function currentRows(){return data.filter(d=>(!directoryParentId||d.id===directoryParentId||d.kpw===data.find(p=>p.id===directoryParentId)?.name)&&(coordinateFilter==='all'||d.status===coordinateFilter)&&(type==='all'||d.type===type)&&(region==='all'||d.region===region)&&`${d.name} ${d.bank} ${d.kpw} ${d.city||''}`.toLocaleLowerCase('id').includes(query.toLocaleLowerCase('id')));}
 function updateViewForRows(animate=true){const rows=currentRows().filter(hasCoords);if(region==='all'&&!query&&!directoryParentId){nationalView(animate);}else if(rows.length){map.stop();map.fitBounds(L.latLngBounds(rows.map(d=>mapCoords(d))),{padding:[60,80],maxZoom:8,animate});}}
 let lastMarkerView;
+const officeMarkers=new Map();
 function renderMarkers(){
  const rows=currentRows().filter(hasCoords), z=map.getZoom();
  const key=JSON.stringify([z,selected,rows.map(row=>row.id)]);
  if(key===lastMarkerView)return;
  lastMarkerView=key;
- markers.clearLayers();const groups=[];const biSize=z<6?27:z<9?34:42,bankSize=z<6?19:z<9?25:30,clusterSize=z<6?32:z<9?40:46;document.querySelector('#map').style.setProperty('--bi-marker',biSize+'px');document.querySelector('#map').style.setProperty('--bank-marker',bankSize+'px');document.querySelector('#map').style.setProperty('--cluster-marker',clusterSize+'px');const cellSize=z<6?38:z<8?39:34;
+ const remaining=new Set(officeMarkers.keys());const groups=[];const biSize=z<6?27:z<9?34:42,bankSize=z<6?19:z<9?25:30,clusterSize=z<6?32:z<9?40:46;document.querySelector('#map').style.setProperty('--bi-marker',biSize+'px');document.querySelector('#map').style.setProperty('--bank-marker',bankSize+'px');document.querySelector('#map').style.setProperty('--cluster-marker',clusterSize+'px');const cellSize=z<6?38:z<8?39:34;
  for(const d of rows){const point=map.project(mapCoords(d),z);let group=groups.find(g=>Math.hypot(g.point.x-point.x,g.point.y-point.y)<cellSize);if(d.id===selected)group=null;if(group&&!group.items.some(x=>x.id===selected)){group.items.push(d);const n=group.items.length;group.point=L.point((group.point.x*(n-1)+point.x)/n,(group.point.y*(n-1)+point.y)/n);}else groups.push({point,items:[d]});}
  for(const group of groups){const many=group.items.length>1;const d=group.items[0];const latLng=many?map.unproject(group.point,z):mapCoords(d);const hasBi=group.items.some(x=>x.type!=='kas');const status=highestMktbiStatus(group.items);const ring=status?' mktbi-'+status:'';
   const extraSize=(mktbiLevels[status]?.rank??0)*6;
   const size=(many?clusterSize:d.type==='kas'?bankSize:biSize)+extraSize;
+  const markerKey=JSON.stringify([size,ring,selected===d.id,group.items.map(item=>item.id)]);
+  remaining.delete(markerKey);
+  if(officeMarkers.has(markerKey)){
+   const previous=officeMarkers.get(markerKey);
+   if(!previous.getLatLng().equals(latLng))previous.setLatLng(latLng);
+   continue;
+  }
   const markerSize=extraSize?` style="--mktbi-marker-size:${size}px"`:'';
   let html;
   if(many){const lead=group.items.find(x=>x.type==='kpw'||x.type==='pusat')||d;const other=group.items.find(x=>x.type==='kas');html=`<button class="logo-cluster ${hasBi?'has-bi':'banks-only'}${ring}"${markerSize} aria-label="Perbesar kelompok lokasi"><span class="cluster-brand${ring}">${bankLogo(lead)}</span>${hasBi&&other?`<span class="cluster-secondary">${bankLogo(other)}</span>`:''}<span class="cluster-count" aria-hidden="true">+</span></button>`;}
   else{html=`<button class="map-pin logo-pin ${d.type}${d.type==='pusat'?' kpw':''}${ring} ${selected===d.id?'selected':''}"${markerSize} aria-label="${esc(d.type==='kpw'?'KPw '+d.name:d.name)}">${bankLogo(d)}${d.type==='kas'?'':isApproximate(d)?'<span class="unverified-marker-badge approximate-marker-badge">≈</span>':d.status==='needs_confirmation'?'<span class="unverified-marker-badge">!</span>':d.status==='ready_for_review'?'<span class="submitted-marker-badge"></span>':isVerified(d)?'':'<span class="unverified-marker-badge">?</span>'}</button>`;}
   const marker=L.marker(latLng,{keyboard:false,zIndexOffset:selected===d.id?1000:extraSize?250+extraSize:many?100:0,icon:L.divIcon({className:'marker-container',html,iconSize:[size,size],iconAnchor:[size/2,size/2]})});
-  marker.on('click',()=>{if(many){map.fitBounds(L.latLngBounds(group.items.map(d=>mapCoords(d))),{padding:[85,85],maxZoom:Math.max(8,map.getZoom()+1.5),animate:true});}else openLocation(d.id);});
-  marker.bindTooltip(many?'Kelompok lokasi · perbesar untuk memilih titik':`${d.type==='kpw'?'KPw ':''}${esc(d.name)}${status?' · MKTBI '+mktbiLevels[status].label:coordinateLabel(d)?' · '+coordinateLabel(d):''}`,{direction:'top',offset:[0,-12-extraSize/2],className:'location-tooltip'});markers.addLayer(marker);
+  marker.on('click',()=>{if(many){map.fitBounds(L.latLngBounds(group.items.map(d=>mapCoords(d))),{padding:[85,85],maxZoom:Math.max(8,map.getZoom()+1.5),animate:true});}else openLocation(d.id,{animate:true});});
+  marker.bindTooltip(many?'Kelompok lokasi · perbesar untuk memilih titik':`${d.type==='kpw'?'KPw ':''}${esc(d.name)}${status?' · MKTBI '+mktbiLevels[status].label:coordinateLabel(d)?' · '+coordinateLabel(d):''}`,{direction:'top',offset:[0,-12-extraSize/2],className:'location-tooltip'});markers.addLayer(marker);officeMarkers.set(markerKey,marker);
  }
+ for(const key of remaining){markers.removeLayer(officeMarkers.get(key));officeMarkers.delete(key);}
 }
 function render(){
  const rows=currentRows();
@@ -364,14 +373,22 @@ function closeDetail(){selected=null;map.closePopup();document.querySelector('.e
 function mapPopupPadding(){
  return [16,Math.max(16,document.querySelector('.map-console').getBoundingClientRect().bottom-map.getContainer().getBoundingClientRect().top+16)];
 }
-function openLocation(id){
+function zoomToOffice(office,zoom=Math.max(map.getZoom(),12)){
+ const point=mapCoords(office);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)map.setView(point,zoom,{animate:false});
+ else if(zoom===map.getZoom())map.panTo(point,{duration:.3});
+ else map.flyTo(point,zoom,{duration:.55});
+}
+function openLocation(id,{animate=false}={}){
  closeLkaPanel();
  if(distanceOpen){const d=data.find(d=>d.id===id);if(d&&hasOfficeCoords(d))measure.add(locationCoords(d));else if(d&&isApproximate(d))showToast('Titik perkiraan wilayah tidak dipakai sebagai koordinat kantor untuk pengukuran.');return;}
  if(document.querySelector('#rainfall-toggle')?.getAttribute('aria-pressed')==='true'&&!document.querySelector('.rainfall-panel')?.classList.contains('hidden')){const d=data.find(d=>d.id===id);if(d&&hasCoords(d)){const [lat,lng]=mapCoords(d);rainfall.sample({lat,lng});}return;}
  const d=data.find(x=>x.id===id);if(!d)return;if(!hasCoords(d)){openDetail(id);return;}
  selected=null;map.closePopup();document.querySelector('.explorer').classList.remove('detail-open');document.querySelector('#directory-list').classList.remove('hidden');document.querySelector('#location-detail').classList.add('hidden');document.querySelector('#map-context').classList.add('hidden');
  mapBrief.close();
- selected=id;if(panelOpen)setPanel(false);map.setView(mapCoords(d),Math.max(map.getZoom(),jakartaOfficeReferences[d.id]?14:10),{animate:false});
+ if(animate)map.stop();
+ selected=id;if(panelOpen)setPanel(false);
+ const zoom=Math.max(map.getZoom(),d.type==='pusat'||jakartaOfficeReferences[d.id]?14:10);
  const content=document.createElement('div');content.className=`network-popup-card ${d.type}`;
  const lkaStatus=lkaStatuses.find(status=>status.id===lkaByOffice[id]?.status);
  const lkaRow=lkaStatus?`<div class="popup-lka-summary" data-status="${lkaStatus.id}">
@@ -387,7 +404,7 @@ function openLocation(id){
  content.querySelector('.popup-readiness-button')?.addEventListener('click',()=>{location.hash='sarpras/'+id;});
  content.querySelector('.popup-detail-button').onclick=()=>openDetail(id);
  content.querySelector('.popup-area-button').setAttribute('aria-label','Perbesar titik pada peta');
- content.querySelector('.popup-area-button').onclick=()=>{setMapStyle('street');map.flyTo(mapCoords(d),12,{duration:.8});};
+ content.querySelector('.popup-area-button').onclick=()=>{zoomToOffice(d);};
  if(hasQgisPreview){
   popup.on('add',()=>{
    popup.getElement().style.setProperty('--qgis-popup-width',popupWidth+'px');
@@ -395,7 +412,19 @@ function openLocation(id){
   });
   mountSibolgaPreview(content,popup);
  }
- popup.openOn(map);document.querySelector('#map-zoom-hint').classList.add('hidden');renderMarkers();refreshIcons();
+ const showPopup=()=>{
+  if(selected!==id||distanceOpen||!mapHasSize())return;
+  popup.openOn(map);
+  document.querySelector('#map-zoom-hint').classList.add('hidden');
+  renderMarkers();refreshIcons();
+ };
+ if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!map.getCenter().equals(mapCoords(d))){
+  map.once('moveend',showPopup);
+  zoomToOffice(d,zoom);
+ }else{
+  map.setView(mapCoords(d),zoom,{animate:false});
+  showPopup();
+ }
 }
 function openDetail(id){const d=data.find(x=>x.id===id);if(!d)return;selected=id;document.querySelector('.explorer').classList.add('detail-open');map.closePopup();if(!panelOpen)setPanel(true);document.querySelector('#directory-list').classList.add('hidden');const detail=document.querySelector('#location-detail');detail.classList.remove('hidden');
  const mapsQuery=d.address?`${d.bank||d.name}, ${d.address}`:`${d.type==='kpw'?'Bank Indonesia '+d.name:(d.bank||'Bank')+' '+d.name} Indonesia`;
@@ -404,7 +433,7 @@ function openDetail(id){const d=data.find(x=>x.id===id);if(!d)return;selected=id
  <div><dt>Bank pengelola</dt><dd>${esc(d.bank||'Belum tersedia')}</dd></div>
  <div class="plafond"><dt>Plafon dalam file sumber</dt><dd>${money(d.plafond)}</dd></div></dl>`:''}<div class="location-certainty coordinate-state ${d.status}">${i('locate-fixed')}<div><strong>${coordinateLabel(d)||'Alamat dan sumber'}</strong><p>${esc(d.address||'Alamat belum tersedia')}</p><details class="location-source-more"><summary>Catatan sumber</summary><p>${esc(d.submissionNotes||'Belum ada catatan tambahan.')}</p></details>${/^https?:\/\//.test(d.sourceUrl)?`<a target="_blank" rel="noopener noreferrer" href="${esc(d.sourceUrl)}">Lihat sumber lokasi ${i('arrow-up-right')}</a>`:''}</div></div><button id="view-area" class="area-button" ${hasCoords(d)?'':'disabled'}>${i('zoom-in')}${hasCoords(d)?'Perbesar lokasi':'Koordinat belum tersedia'}</button><a class="primary-button maps-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}">Cari kantor di Google Maps ${i('arrow-up-right')}</a><div class="detail-source">${i('file-spreadsheet')}<div><span>SUMBER DATA</span><p>${esc(d.source)}</p></div></div></div>`;
  detail.querySelector('.popup-readiness-button')?.addEventListener('click',()=>{location.hash='sarpras/'+id;});
- document.querySelector('#view-area').onclick=()=>{if(!hasCoords(d))return;setMapStyle('street');map.flyTo(mapCoords(d),12,{duration:.8});if(matchMedia('(max-width:640px)').matches){document.querySelector('.explorer').classList.remove('detail-open');setPanel(false);document.querySelector('.map-frame').scrollIntoView({behavior:'smooth',block:'center'});}};
+ document.querySelector('#view-area').onclick=()=>{if(!hasCoords(d))return;zoomToOffice(d);if(matchMedia('(max-width:640px)').matches){document.querySelector('.explorer').classList.remove('detail-open');setPanel(false);document.querySelector('.map-frame').scrollIntoView({behavior:'smooth',block:'center'});}};
  document.querySelector('#detail-back').innerHTML=i('arrow-left')+(directoryParentId?'Kembali ke KPw':'Daftar KPw');document.querySelector('#detail-back').onclick=()=>{closeDetail();render();};document.querySelector('#detail-close').onclick=()=>{closeDetail();render();setPanel(false);};
  const context=document.querySelector('#map-context');context.innerHTML=`<b class="dot ${d.type==='kpw'?'cyan':'amber'}"></b><span>${esc(d.type==='kpw'?'KPw '+d.name:d.name)}<small>${coordinateLabel(d)}</small></span><button id="context-close" aria-label="Hapus pilihan">${i('x')}</button>`;context.classList.remove('hidden');document.querySelector('#context-close').onclick=()=>{closeDetail();render();nationalView(true);};
  if(hasCoords(d))map.flyTo(mapCoords(d),12,{duration:.8});renderMarkers();refreshIcons();
@@ -484,7 +513,7 @@ function applyWorkspace(){
  const home=document.querySelector('#beranda');
  home.hidden=!isHome;
  if(isHome)home.scrollTop=0;
- document.querySelector('.workspace-heading').hidden=isHome||isMap;
+ document.querySelector('.workspace-heading').hidden=isHome||isMap||isNews;
  showJuknis(isJuknis);
  for(const [nav,active] of [['home',isHome],['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['simulation',isSimulation],['juknis',isJuknis]]){
   const link=document.querySelector('#'+nav+'-nav');
@@ -509,7 +538,9 @@ function applyWorkspace(){
   requestAnimationFrame(()=>{
    if(location.hash!==route)return;
    clearFilters('all',false);
-   if(id==='lka'){
+   if(id==='skmu'){
+    setPanel(true);
+   }else if(id==='lka'){
     if(lkaByOffice[subsection]?.status==='mapped')lka.locateOffice(subsection);
     else {lka.setFilter(subsection);openLkaPanel();}
    }else if(id&&data.some(d=>d.id===id))openLocation(id);
