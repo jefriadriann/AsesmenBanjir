@@ -403,7 +403,7 @@ export function createSimulationWorkspace(data) {
         <div data-import></div>
         <label class="survey-filter">Status simulasi <select data-sim-filter>
         ${[['','Semua KPw'],['Sudah','Sudah simulasi'],['Belum','Belum simulasi'],['unknown','Belum ada data']].map(([v,s]) => `<option value="${v}" ${v === filter ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
-        <div class="simulation-list">${visible.map(o => `<a href="#simulasi/${o.id}">${bankLogo(o)}<span><strong>${escape(o.name)}</strong><small>${escape(o.city)}</small></span><b data-state="${status(o)}">${statusLabel(status(o))}${status(o) === 'Sudah' ? `<small>DMR · ${escape(answers(o)[86] || 'Belum ada data')}</small>` : ''}</b></a>`).join('') || '<p>Tidak ada KPw dengan status ini.</p>'}</div>`;
+        <div class="simulation-list">${visible.map(o => `<a href="#simulasi/${o.id}"><div class="simulation-office-heading">${bankLogo(o)}<span><strong>${escape(o.name)}</strong><small>${escape(o.city)}</small></span></div><b class="simulation-office-status" data-state="${status(o)}">${statusLabel(status(o))}<small>DMR · ${escape(answers(o)[86] || 'Belum ada data')}</small></b></a>`).join('') || '<p>Tidak ada KPw dengan status ini.</p>'}</div>`;
       mountResultsImport(host.querySelector('[data-import]'), offices, () => show());
       host.querySelector('[data-sim-filter]').onchange = event => {
         filter = event.target.value;

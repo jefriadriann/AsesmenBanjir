@@ -125,7 +125,28 @@
 .simulation-reporting li {display: flex; justify-content: space-between; gap: 8px}
 .simulation-reporting b {color: #f4f8ff}
 .simulation-reporting-unknown {display: block; margin-top: 5px; color: #c5d7e8}
-.simulation-list a > span:nth-child(2) {flex: 1}
+.simulation-list a {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+}
+.simulation-office-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-height: 3.5em;
+}
+.simulation-office-heading strong {display: block; line-height: 1.25; overflow-wrap: anywhere}
+.simulation-office-status {
+  display: block;
+  padding-top: 8px;
+  border-top: 1px solid #69839b66;
+  line-height: 1.35;
+}
+.simulation-office-status small {margin-top: 2px; font-weight: 500}
 .simulation-list small {display: block}
 .simulation-list b {font-size: 11px; color: #b6c9de}
 .simulation-list b[data-state=Sudah] {color: #94ebcb}
