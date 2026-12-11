@@ -1,0 +1,324 @@
+{
+  "KPW-01": {
+    "code": "BNA",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Lainnya",
+    "dmr": "Ada"
+  },
+  "KPW-02": {
+    "code": "MDN",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Huru Hara",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-03": {
+    "code": "PMS",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Latihan Belakar",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-04": {
+    "code": "SBG",
+    "pkt": null,
+    "simulasi": "Ya",
+    "jenis": "Table Top",
+    "dmr": "Ada"
+  },
+  "KPW-05": {
+    "code": "PDG",
+    "pkt": null,
+    "simulasi": null,
+    "jenis": null,
+    "dmr": null
+  },
+  "KPW-06": {
+    "code": "PBR",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Ada"
+  },
+  "KPW-07": {
+    "code": "BTM",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Lainnya",
+    "dmr": "Ada"
+  },
+  "KPW-08": {
+    "code": "JB",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Ada"
+  },
+  "KPW-09": {
+    "code": "PG",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Lainnya",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-10": {
+    "code": "BN",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-11": {
+    "code": "BDL",
+    "pkt": "Ada",
+    "simulasi": null,
+    "jenis": null,
+    "dmr": null
+  },
+  "KPW-12": {
+    "code": "PKP",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Kebakaran dan Banjir",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-13": {
+    "code": "JKT",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi, Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-14": {
+    "code": "SR",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Ada"
+  },
+  "KPW-15": {
+    "code": "BD",
+    "pkt": null,
+    "simulasi": "Ya",
+    "jenis": "Banjir",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-16": {
+    "code": "CN",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-17": {
+    "code": "TSM",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Lainnya",
+    "dmr": "Ada"
+  },
+  "KPW-18": {
+    "code": "TGL",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Lainnya",
+    "dmr": "Ada"
+  },
+  "KPW-19": {
+    "code": "PWT",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Unjuk Rasa/Huru Hara",
+    "dmr": "Ada"
+  },
+  "KPW-20": {
+    "code": "SM",
+    "pkt": null,
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Ada"
+  },
+  "KPW-21": {
+    "code": "SLO",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Ada"
+  },
+  "KPW-22": {
+    "code": "YK",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi, Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-23": {
+    "code": "SB",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Table Top",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-24": {
+    "code": "ML",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi, Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-25": {
+    "code": "KD",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-26": {
+    "code": "JR",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Table Top",
+    "dmr": "Ada"
+  },
+  "KPW-27": {
+    "code": "DPR",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Banjir, Gempa Bumi, dan Kebakaran",
+    "dmr": "Ada"
+  },
+  "KPW-28": {
+    "code": "MTR",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi",
+    "dmr": "Ada"
+  },
+  "KPW-29": {
+    "code": "KPA",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi, Kebakaran, Huru Hara",
+    "dmr": "Ada"
+  },
+  "KPW-30": {
+    "code": "PTK",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-31": {
+    "code": "BJM",
+    "pkt": "Ada",
+    "simulasi": null,
+    "jenis": null,
+    "dmr": null
+  },
+  "KPW-32": {
+    "code": "PLK",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Kebakaran dan LKA",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-33": {
+    "code": "SMR",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Unjuk Rasa/Huru Hara",
+    "dmr": "Ada"
+  },
+  "KPW-34": {
+    "code": "BPP",
+    "pkt": null,
+    "simulasi": "Ya",
+    "jenis": "Penggunaan LKA dan Banjir",
+    "dmr": "Ada"
+  },
+  "KPW-35": {
+    "code": "TRK",
+    "pkt": null,
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-36": {
+    "code": "MKS",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Banjir",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-37": {
+    "code": "MO",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi dan Tsunami serta Kebakaran",
+    "dmr": "Ada"
+  },
+  "KPW-38": {
+    "code": "PAL",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Lainnya",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-39": {
+    "code": "KDI",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi dan Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-40": {
+    "code": "GTO",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi dan Tsunami",
+    "dmr": "Ada"
+  },
+  "KPW-41": {
+    "code": "MJU",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Lainnya",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-42": {
+    "code": "AB",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "LKA, Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-43": {
+    "code": "TT",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi dan Tsunami",
+    "dmr": "Ada"
+  },
+  "KPW-44": {
+    "code": "JAP",
+    "pkt": null,
+    "simulasi": "Ya",
+    "jenis": "Kebakaran",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-45": {
+    "code": "MW",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Gempa Bumi dan Tsunami",
+    "dmr": "Tidak Ada"
+  },
+  "KPW-46": {
+    "code": "LSM",
+    "pkt": "Ada",
+    "simulasi": "Ya",
+    "jenis": "Unjuk Rasa/Huru Hara",
+    "dmr": "Ada"
+  }
+}
