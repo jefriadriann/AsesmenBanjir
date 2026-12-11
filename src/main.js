@@ -1,3 +1,4 @@
+import {siteMasthead,siteLanding,bindSiteNavigation} from './site-shell.js';
 import {mountMagmaVolcanoMap} from './magma-volcano-map.js';
 import {mountLkaMap} from './lka-map.js';
 import {mountJuknis} from './juknis-workspace.js';
@@ -26,8 +27,8 @@ import './clean.css';
 import './accessibility.css';
 import './modern.css';
 import './map-workspace.css';
-import './sidebar-navigation.css';
 import './map-console.css';
+import './site-shell.css';
 import {mountDisasterCenter} from './disaster-center.js';
 import {mountInteractionEffects} from './interaction-effects.js';
 const icons={CloudRain,Map:MapIcon,ShieldCheck,ChevronRight,Download,Mountain,Ruler,Route,MoveRight,Sparkles,ZoomIn,Network,Landmark,Vault,Globe,Plus,Minus,Maximize,Layers,Info,Search,ChevronDown,FileSpreadsheet,SearchX,X,MapPin,ArrowUpRight,ArrowLeft,ArrowRight,PanelRightClose,PanelRightOpen,Check,SlidersHorizontal,LocateFixed,Menu,Compass,ExternalLink,Database,TriangleAlert,Keyboard,Bell,BookOpen,LayoutDashboard,Newspaper,Siren};
@@ -68,18 +69,10 @@ const counts={kpw:data.filter(d=>d.type==='kpw').length,kas:data.filter(d=>d.typ
 const regions=['Sumatera','Jawa','Kalimantan','Balinusra','Sulampua'];
 document.documentElement.dataset.theme='dark';
 document.querySelector('#app').innerHTML=`
-<aside class="sidebar" id="site-sidebar" aria-label="Navigasi utama">
- <a class="wordmark" href="/" aria-label="SEKAR BENCANA beranda"><span class="brand-symbol sekar-brand-symbol"><img src="/brand/sekar-badge.png" alt="" width="44" height="44" decoding="async" fetchpriority="high"></span><span>SEKAR <small>BENCANA</small></span></a>
- <div class="workspace-switch"><span class="workspace-symbol">BI</span><span>Jaringan kas Indonesia<small>Seluruh Indonesia</small></span><span class="workspace-status" title="Data lokal tersedia"></span></div>
-
- <a id="summary-nav" class="nav-item" aria-label="Ringkasan pantauan" title="Ringkasan pantauan" href="#ringkasan"><em class="nav-art" aria-hidden="true">${i('layout-dashboard')}</em><span>Ringkasan pantauan</span></a>
- <a id="map-nav" aria-label="Asesmen Risiko Bencana" title="Asesmen Risiko Bencana" class="nav-item active" href="#peta" aria-current="page"><em class="nav-art" aria-hidden="true">${i('map')}</em><span>Asesmen Risiko Bencana</span></a>
- <a class="nav-item" id="news-nav" aria-label="Berita kebencanaan" title="Berita kebencanaan" href="#berita"><em class="nav-art" aria-hidden="true">${i('newspaper')}</em><span>Berita kebencanaan</span></a><a class="nav-item" id="readiness-nav" aria-label="Kesiapan sarpras" title="Kesiapan sarpras" href="#sarpras"><em class="nav-art" aria-hidden="true">${i('shield-check')}</em><span>Kesiapan sarpras</span></a>
- <a id="simulation-nav" class="nav-item" href="#simulasi" title="Simulasi Bencana" aria-label="Simulasi Bencana"><em class="nav-art" aria-hidden="true">${i('siren')}</em><span>Simulasi Bencana</span></a>
- <a id="juknis-nav" class="nav-item" href="#juknis" aria-label="Referensi Juknis" title="Referensi Juknis"><em class="nav-art" aria-hidden="true">${i('book-open')}</em><span>Referensi Juknis</span></a>
- <div class="sidebar-bottom"><div class="source-mini">${i('file-spreadsheet')}<span>Data bersumber dari Excel<small>Rekap jaringan SKMU</small></span></div><div class="sidebar-signature"><span class="profile-avatar">JA</span><div>Asesmen Banjir<small>Peta jaringan kas</small></div><span class="version">v0.2</span></div></div>
-</aside>
-<div class="app-main"><header class="topbar"><div class="topbar-leading"><button type="button" id="sidebar-toggle" aria-controls="site-sidebar" aria-expanded="true" aria-label="Ringkas navigasi" title="Ringkas navigasi">${i('menu')}</button><div class="map-title"><h1>Peta Risiko Bencana</h1><span class="title-tag">${i('globe')} Indonesia</span></div></div><div class="topbar-actions"><button type="button" id="disaster-trigger" class="header-icon" aria-label="Pusat pantauan bencana" aria-haspopup="dialog" aria-controls="disaster-center">${i('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span></button><a class="news-mobile" href="#berita">Berita</a><button id="readiness-header" class="readiness-header" aria-label="Buka kesiapan sarpras">${i('shield-check')}</button><a class="export-button" id="export" href="/Database-Koordinat-SKMU.xlsx" download title="Unduh Database Koordinat (Excel)" aria-label="Unduh Database Koordinat (Excel)">${i('download')}<span>Database Koordinat</span></a><button id="help" class="header-icon" aria-label="Tentang data">${i('info')}</button></div></header>
+${siteMasthead(i)}
+<div class="app-main">
+<header class="topbar workspace-heading"><div class="map-title"><h1>Peta Risiko Bencana</h1><span class="title-tag">${i('globe')} Indonesia</span></div><div class="topbar-actions"><a class="export-button" id="export" href="/Database-Koordinat-SKMU.xlsx" download title="Unduh Database Koordinat (Excel)" aria-label="Unduh Database Koordinat (Excel)">${i('download')}<span>Database Koordinat</span></a><button id="help" class="header-icon" aria-label="Tentang data">${i('info')}</button></div></header>
+${siteLanding({icon:i,locations:network.length,offices:counts.kpw,skmu:skmuCount})}
 <main id="peta">
 <div class="overview"><div class="overview-title">${i('globe')}<span>Jaringan nasional</span><small>5 wilayah</small></div><button class="metric" data-metric="all"><span class="metric-symbol total">${i('network')}</span><span class="metric-number">${network.length}</span><span class="metric-name">Total lokasi</span></button><button class="metric" data-metric="kpw"><span class="metric-symbol cyan">${i('landmark')}</span><span class="metric-number">46</span><span class="metric-name">KPw Bank Indonesia</span></button><button class="metric" data-metric="kas"><span class="metric-symbol amber">${i('vault')}</span><span class="metric-number">${skmuCount}</span><span class="metric-name">SKMU</span></button><button id="validation" class="validation-chip"><span></span>Lokasi belum diverifikasi ${i('arrow-up-right')}</button></div>
 <section class="explorer panel-hidden" aria-label="Peta dan direktori jaringan">
@@ -414,14 +407,19 @@ const watch = mountNewsWatch({
   onActive: (active, refresh) => news.setMapActive(active, refresh),
 });
 const showJuknis=mountJuknis(document.querySelector('.app-main'));
+const closeSiteNavigation=bindSiteNavigation();
 function applyWorkspace(){
  closeLkaPanel();
+ closeSiteNavigation();
  const [view,id]=location.hash.slice(1).split('/');
  const isReadiness=view==='sarpras', isNews=view==='berita', isSummary=view==='ringkasan', isSimulation=view==='simulasi';
- const isJuknis=view==='juknis';
- const isMap=!(isReadiness||isNews||isSummary||isSimulation||isJuknis);
+ const isJuknis=view==='juknis', isHome=!view||view==='beranda';
+ const isMap=!(isReadiness||isNews||isSummary||isSimulation||isJuknis||isHome);
+ document.querySelector('#app').classList.toggle('home-view',isHome);
+ document.querySelector('#beranda').hidden=!isHome;
+ document.querySelector('.workspace-heading').hidden=isHome;
  showJuknis(isJuknis);
- for(const [nav,active] of [['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['simulation',isSimulation],['juknis',isJuknis]]){
+ for(const [nav,active] of [['home',isHome],['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['simulation',isSimulation],['juknis',isJuknis]]){
   const link=document.querySelector('#'+nav+'-nav');
   link.classList.toggle('active',active);
   link.setAttribute('aria-current',active?'page':'false');
@@ -449,7 +447,7 @@ function applyWorkspace(){
  }
  refreshIcons();
 }
-window.addEventListener('hashchange',applyWorkspace);document.querySelector('#readiness-header').onclick=()=>{location.hash=location.hash.startsWith('#sarpras')?'peta':'sarpras';};
+window.addEventListener('hashchange',applyWorkspace);
 // A restrained pointer glow on application chrome; map controls keep normal interactions.
 if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){let frame;document.addEventListener('pointermove',e=>{if(e.target.closest('.map-frame'))return;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--pointer-x',e.clientX+'px');document.documentElement.style.setProperty('--pointer-y',e.clientY+'px');});},{passive:true});}
 map.on('moveend',()=>{const node=document.querySelector('#map');node.dataset.viewZoom=String(map.getZoom());node.dataset.viewCenter=map.getCenter().lat.toFixed(6)+','+map.getCenter().lng.toFixed(6);renderMarkers();document.querySelector('#map-zoom-hint').classList.toggle('hidden',mapStyle!=='street'||map.getZoom()>=13||!!selected);});
@@ -515,14 +513,6 @@ if(initialView==='peta'&&Object.hasOwn(mktbiStatuses,initialOffice)){
  history.replaceState(history.state,'','#peta');
 }
 applyWorkspace();
-const sidebarToggle = document.querySelector('#sidebar-toggle');
-sidebarToggle.onclick = () => {
- const compact = document.querySelector('#app').classList.toggle('sidebar-compact');
- const label = compact ? 'Perluas navigasi' : 'Ringkas navigasi';
- sidebarToggle.setAttribute('aria-expanded', String(!compact));
- sidebarToggle.setAttribute('aria-label', label);
- sidebarToggle.title = label;
-};
 mountInteractionEffects(document.querySelector("#app"));
 
 }
