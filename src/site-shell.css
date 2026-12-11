@@ -359,3 +359,55 @@
 .site-search-results a:is(:hover,:focus-visible) {background:#e4efe4;outline:0}
 .site-search-results a :is(strong,small) {display:block}
 .site-search-results a small {margin-top:2px;color:#4d6b60;font-size:11px}
+
+.sekar-lka {
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(20px,5vw,72px);
+  align-items:center;
+  margin:0 clamp(16px,6vw,100px) 28px;
+  padding:clamp(18px,3.5vw,52px);
+  border-radius:21px;
+  border:1px solid #c9d7c8;
+  background:radial-gradient(ellipse at 100% 10%,#e8dfed,transparent 52%),linear-gradient(125deg,#e5ede2,#f8faf4 65%);
+  color:#21392e;
+}
+.sekar-lka-description > svg {
+  width:36px;
+  height:36px;
+  padding:7px;
+  border-radius:10px;
+  background:#254d42;
+  color:#fbfcf4;
+}
+.sekar-lka-description h2 {margin:8px 0 4px;font-size:clamp(22px,3.2vw,38px);line-height:1.12}
+.sekar-lka-description p {max-width:43ch;margin:0 0 13px;font-size:14px;line-height:1.6;color:#506258}
+.sekar-lka-description a {display:inline-flex;align-items:center;gap:8px;padding:6px 0;font-weight:750;color:#254d42}
+.sekar-lka-description a:hover {text-decoration:underline}
+.sekar-lka-description a svg {width:17px;height:17px}
+.sekar-lka-coverage > p {margin:0 0 8px;color:#525e54;font-size:13px}
+.sekar-lka-bar {display:flex;gap:4px;height:9px;border-radius:8px;overflow:hidden}
+.sekar-lka-bar span {background:var(--lka-status)}
+.sekar-lka-coverage ul {list-style:none;margin:11px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.sekar-lka-coverage a {
+  position:relative;
+  display:grid;
+  align-content:start;
+  gap:4px;
+  height:100%;
+  padding:12px;
+  border:1px solid #d3dacf;
+  border-top:3px solid var(--lka-status);
+  border-radius:10px;
+  background:#fffdf8;
+  color:#26382f;
+}
+.sekar-lka-coverage a:hover {border-color:var(--lka-status);background:#fff}
+.sekar-lka-coverage a strong {font-size:clamp(23px,3.2vw,36px);line-height:1}
+.sekar-lka-coverage a span {font-size:12px;line-height:1.25}
+.sekar-lka-coverage a svg {position:absolute;top:11px;right:9px;width:14px;height:14px}
+@media (max-width:700px) {
+  .sekar-lka {grid-template-columns:1fr}
+  .sekar-lka-coverage a {padding:9px 7px}
+  .sekar-lka-coverage a span {font-size:11px}
+}

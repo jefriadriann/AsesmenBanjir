@@ -1,3 +1,5 @@
+import {lkaSource,lkaStatuses} from './lka-data.js';
+
 export function siteMasthead(icon) {
   return `<header class="sekar-masthead">
     <div class="masthead-inner">
@@ -69,6 +71,23 @@ export function siteLanding({icon, locations, offices, skmu}) {
         <li><a href="#ringkasan">${icon('layout-dashboard')}<span><strong>Pantauan bencana</strong><small>Ringkasan kondisi dan sumber peringatan.</small></span>${icon('arrow-up-right')}</a></li>
         <li><a href="#sarpras">${icon('shield-check')}<span><strong>Kesiapsiagaan kantor</strong><small>Inventaris sarpras, status simulasi, dan juknis.</small></span>${icon('arrow-up-right')}</a></li>
       </ul>
+    </section>
+    <section class="sekar-lka" aria-labelledby="sekar-lka-title">
+      <div class="sekar-lka-description">
+        ${icon('network')}
+        <h2 id="sekar-lka-title">Lokasi Kerja Alternatif</h2>
+        <p>Lihat sebaran LKA 1 dan hubungannya dengan kantor induk. Buka status untuk menelusuri daftar KPw di peta.</p>
+        <a href="#peta/lka">Buka direktori LKA ${icon('arrow-right')}</a>
+      </div>
+      <div class="sekar-lka-coverage">
+        <p>${offices} KPw · ${lkaSource}</p>
+        <div class="sekar-lka-bar" aria-hidden="true">
+          ${lkaStatuses.map(({id,count})=>`<span data-status="${id}" style="flex-grow:${count}"></span>`).join('')}
+        </div>
+        <ul>
+          ${lkaStatuses.map(({id,label,count})=>`<li><a href="#peta/lka/${id}" data-status="${id}"><strong>${count}</strong><span>${label}</span>${icon('arrow-up-right')}</a></li>`).join('')}
+        </ul>
+      </div>
     </section>
     <section class="sekar-destinations" aria-labelledby="destinations-title">
       <h2 id="destinations-title">Kesiapsiagaan kantor</h2>

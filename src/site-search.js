@@ -1,7 +1,9 @@
 import {officeCode} from './landmarks.js';
+import {lkaByOffice} from './lka-data.js';
 
 const pages = [
   ['Peta Risiko Bencana','peta','Peta jaringan, layer risiko, dan wilayah koordinasi'],
+  ['Lokasi Kerja Alternatif','peta/lka','Direktori LKA dan status koordinat'],
   ['Ringkasan Pantauan','ringkasan','Peringatan dan kondisi bencana'],
   ['Berita Bencana','berita','Kejadian dan berita kebencanaan'],
   ['Kesiapan Sarpras','sarpras','Peralatan dan kesiapan gedung per KPw'],
@@ -23,7 +25,7 @@ export function mountSiteSearch(locations, icon, onCurrentRoute) {
       <button type="button" data-site-search-close aria-label="Tutup pencarian">${icon('x')}</button>
     </header>
     <label class="site-search-input">${icon('search')}
-      <input type="search" placeholder="Cari halaman, KPw, atau SKMU…" aria-label="Cari halaman atau lokasi" autocomplete="off" autofocus>
+      <input type="search" placeholder="Cari halaman, KPw, SKMU, atau LKA…" aria-label="Cari halaman atau lokasi" autocomplete="off" autofocus>
       <kbd>Esc</kbd>
     </label>
     <div class="site-search-results"></div>
@@ -39,13 +41,19 @@ export function mountSiteSearch(locations, icon, onCurrentRoute) {
       title, description, location.id,location.type==='kpw'?officeCode(location):location.bank,
     ].filter(Boolean).join(' '))};
   });
-  const groups=[['Halaman',pageItems],['Lokasi di peta',mapItems]];
+  const lkaItems=locations.filter(location=>lkaByOffice[location.id]?.status==='mapped').map(location=>{
+    const title='LKA 1 · KPw '+location.name;
+    return {title,href:'#peta/lka/'+location.id,description:location.region,
+      search:normalized(title+' '+location.city+' '+officeCode(location))};
+  });
+  const groups=[['Halaman',pageItems],['Lokasi di peta',mapItems],['Titik LKA',lkaItems]];
 
   function draw() {
     const query=normalized(input.value);
     const words=query.split(' ').filter(Boolean);
     results.replaceChildren();
-    for (const [label,items] of query ? groups : groups.slice(0,1)) {
+    const visibleGroups=!query ? groups.slice(0,1) : words.includes('lka') ? groups : groups.slice(0,2);
+    for (const [label,items] of visibleGroups) {
       const hits=items.filter(item=>words.every(word=>item.search.includes(word))).slice(0,8);
       if (!hits.length) continue;
       const heading=document.createElement('h3');
