@@ -12,7 +12,7 @@ const pages = [
 const normalized = text => text.toLocaleLowerCase('id').normalize('NFKD')
   .replace(/\p{Diacritic}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
-export function mountSiteSearch(locations, icon) {
+export function mountSiteSearch(locations, icon, onCurrentRoute) {
   const button=document.querySelector('#site-search-trigger');
   const dialog=document.createElement('dialog');
   dialog.id='site-search-dialog';
@@ -82,7 +82,13 @@ export function mountSiteSearch(locations, icon) {
   button.addEventListener('click',open);
   dialog.querySelector('[data-site-search-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{
-    if(event.target===dialog || event.target.closest('.site-search-results a')) dialog.close();
+    const link=event.target.closest('.site-search-results a');
+    if(event.target===dialog || link) dialog.close();
+    // Reopen a dismissed office popup when its route is already selected.
+    if(link?.hash===location.hash&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+      event.preventDefault();
+      onCurrentRoute();
+    }
   });
   input.addEventListener('input',draw);
   input.addEventListener('keydown',event=>{

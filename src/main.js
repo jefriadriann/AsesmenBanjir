@@ -439,7 +439,7 @@ const watch = mountNewsWatch({
   onActive: (active, refresh) => news.setMapActive(active, refresh),
 });
 const showJuknis=mountJuknis(document.querySelector('.app-main'));
-mountSiteSearch(data,i);
+mountSiteSearch(data,i,applyWorkspace);
 const closeSiteNavigation=bindSiteNavigation();
 function applyWorkspace(){
  closeLkaPanel();
