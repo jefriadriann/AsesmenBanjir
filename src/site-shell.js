@@ -25,6 +25,7 @@ export function siteMasthead(icon) {
         <a id="news-nav" href="#berita">Berita Bencana</a>
       </nav>
       <div class="masthead-actions">
+        <button type="button" id="site-search-trigger" aria-label="Cari di SEKAR" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di SEKAR (Ctrl/⌘ + K)">${icon('search')}</button>
         <button type="button" id="disaster-trigger" aria-label="Pusat pantauan bencana" aria-haspopup="dialog" aria-controls="disaster-center">
           ${icon('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span>
         </button>

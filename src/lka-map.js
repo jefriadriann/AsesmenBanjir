@@ -7,7 +7,7 @@ const publicPoints = [
   {id:'KPW-30',number:'1',point:[-0.02169,109.33786],source:'Esri · Bank Indonesia Lama, Jl. Rahadi Usman 1'},
 ];
 
-export function mountLkaMap({map, host, count, offices, coordinates, bounds}) {
+export function mountLkaMap({map, host, count, offices, coordinates, bounds, onPoints}) {
   const officesById = new Map(offices.filter(office => office.type === 'kpw').map(office => [office.id, office]));
   const template = ['kpw,lka,latitude,longitude'];
   for (const [id, office] of officesById) {
@@ -41,9 +41,9 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds}) {
 
   function draw() {
     layer.clearLayers();
-    if (!toggle.checked) return;
-    for (const {office, number, point, source} of points) {
-      if (!visible.has(office.id)) continue;
+    const mappedPoints = toggle.checked ? points.filter(({office})=>visible.has(office.id)) : [];
+    onPoints?.(mappedPoints.map(({point})=>point));
+    for (const {office, number, point, source} of mappedPoints) {
       const parent = coordinates(office);
       if (parent) L.polyline([parent, point], {
         pane: 'officeConnections', color, weight: 1.7, dashArray: '5 5', interactive: false,
