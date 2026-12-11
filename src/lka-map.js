@@ -2,6 +2,10 @@ import L from 'leaflet';
 import survey from './kpw-published-results.json';
 
 const color = '#e9abfa';
+// Public building POI confirmed against the facility name and street in the survey.
+const publicPoints = [
+  {id:'KPW-30',number:'1',point:[-0.02169,109.33786],source:'Esri · Bank Indonesia Lama, Jl. Rahadi Usman 1'},
+];
 
 export function mountLkaMap({map, host, count, offices, coordinates, bounds}) {
   const officesById = new Map(offices.filter(office => office.type === 'kpw').map(office => [office.id, office]));
@@ -29,13 +33,16 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds}) {
   const input = panel.querySelector('[type="file"]');
   const status = panel.querySelector('[role="status"]');
   const layer = L.layerGroup().addTo(map);
-  let points = [];
+  const mapped = publicPoints.map(({id,...entry}) => ({...entry,office:officesById.get(id)})).filter(entry => entry.office);
+  let points = mapped;
+  count.textContent = String(points.length);
+  status.textContent = `${points.length} titik dari peta publik. Impor CSV untuk menambah koordinat pada sesi ini.`;
   let visible = new Set();
 
   function draw() {
     layer.clearLayers();
     if (!toggle.checked) return;
-    for (const {office, number, point} of points) {
+    for (const {office, number, point, source} of points) {
       if (!visible.has(office.id)) continue;
       const parent = coordinates(office);
       if (parent) L.polyline([parent, point], {
@@ -48,8 +55,13 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds}) {
         html:'<span aria-hidden="true">LKA</span>',
         iconSize:[28,23],iconAnchor:[14,11],
       });
-      L.marker(point, {icon,title:label.textContent,alt:label.textContent})
-        .bindTooltip(label,{direction:'top',offset:[0,-12]}).addTo(layer);
+      const marker = L.marker(point, {icon,title:label.textContent,alt:label.textContent});
+      if (source) {
+        const detail = document.createElement('p');
+        detail.textContent = `${label.textContent} · ${source}`;
+        marker.bindPopup(detail);
+      }
+      marker.bindTooltip(label,{direction:'top',offset:[0,-12]}).addTo(layer);
     }
   }
   toggle.onchange = draw;
@@ -79,9 +91,9 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds}) {
         next.push({office,number,point});
       }
       if (!next.length) throw Error('Belum ada koordinat dalam berkas.');
-      points = next;
+      points = [...mapped.filter(({office,number})=>!keys.has(`${office.id}/${number}`)),...next];
       count.textContent = String(points.length);
-      status.textContent = `${points.length} titik LKA dimuat untuk sesi ini.`;
+      status.textContent = `${points.length} titik LKA tampil. Koordinat tambahan berlaku untuk sesi ini.`;
       toggle.checked = true;
       draw();
     } catch (error) {

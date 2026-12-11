@@ -169,3 +169,4 @@
   box-shadow:0 1px 5px #0b102a9c;
 }
 #lka-map-trigger [data-lka-count] {color:#efbdfc; font-weight:700}
+#lka-map-panel .lka-layer-settings {margin-top:0;border-top:0}
