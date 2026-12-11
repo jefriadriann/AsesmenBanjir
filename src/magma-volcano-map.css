@@ -1,0 +1,14 @@
+.magma-cone {
+  display:inline-block;
+  width:1em;
+  height:.84em;
+  background:linear-gradient(140deg,#fff5,var(--volcano-color) 45%,#303047 125%);
+  clip-path:polygon(0 100%,32% 44%,38% 18%,62% 18%,68% 44%,100% 100%);
+}
+.magma-marker {font-size:22px;line-height:20px;filter:drop-shadow(0 1px 2px #08111d)}
+.magma-settings {margin-top:8px;padding:8px;border-top:1px solid #57738c;color:#deebfb;font-size:11px}
+.magma-settings label {display:flex;align-items:center;gap:4px;margin-top:3px}
+.magma-settings p {margin:5px 0}
+.magma-settings a {color:#b9dbff;text-decoration:underline}
+#volcano-map-toggle[aria-pressed=true] {background:#394458;border-color:#e9b868;color:#ffe0a3}
+#volcano-map-toggle .magma-cone {--volcano-color:#e9b868;margin-right:5px}
