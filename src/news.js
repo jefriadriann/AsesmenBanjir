@@ -42,7 +42,7 @@ export function createNews({onUpdate = () => {}} = {}) {
     host.querySelector('#news-newest-article').textContent = items.length
       ? `Artikel terbaru terbit ${date(items[0].publishedAt)}` : '';
     host.querySelector('#news-result-count').textContent = `${items.length} berita sesuai filter`;
-    host.querySelector('#news-headline-caption').textContent = `${headlines.length} headline · dipilih menurut dampak, kebaruan, dan keragaman kejadian`;
+    host.querySelector('#news-headline-caption').textContent = `Dipilih berdasarkan dampak, kebaruan, dan keragaman kejadian`;
     host.querySelector('#news-headlines').innerHTML = headlines.map(article => articleCard(article, true)).join('');
     host.querySelector('#news-grid').innerHTML = rest.slice(0, limit).map(article => articleCard(article)).join('');
     const more = host.querySelector('#news-more');
@@ -73,7 +73,7 @@ export function createNews({onUpdate = () => {}} = {}) {
       <button id="news-reset">Reset filter</button></div>
       <div id="news-status" role="status">${error ? `<p class="news-error">${esc(error)} ${data ? 'Berita terakhir tetap ditampilkan; belum diperbarui.' : ''}</p>` : data ? `<p>${data.stale ? 'Sumber belum tersedia, menampilkan salinan terakhir. ' : ''}Jadwal berikutnya ${esc(date(nextCheck()))}</p>` : '<p>Memuat berita terbaru…</p>'}
       ${failedSources.length ? `<p class="news-source-warning">Belum terhubung: ${esc(failedSources.map(item => item.name).join(', '))}. Sumber lain tetap ditampilkan.</p>` : ''}</div>
-      <div class="news-section-heading"><div><span class="news-eyebrow">SOROTAN UTAMA</span><h2>Headline pilihan</h2><p id="news-headline-caption">Menunggu sumber berita</p><a class="news-photo-credits" href="/news/kredit-foto.html" target="_blank" rel="noopener noreferrer">Kredit foto arsip ↗</a></div><div class="news-freshness"><span id="news-result-count"></span><span id="news-newest-article"></span>${data ? `<span>Feed terakhir berhasil dicek ${esc(date(data.fetchedAt))}</span>` : ''}</div></div>
+      <div class="news-section-heading"><div><span class="news-eyebrow">SOROTAN UTAMA</span><h2>Berita pilihan</h2><p id="news-headline-caption">Menunggu sumber berita</p><a class="news-photo-credits" href="/news/kredit-foto.html" target="_blank" rel="noopener noreferrer">Kredit foto arsip ↗</a></div><div class="news-freshness"><span id="news-result-count"></span><span id="news-newest-article"></span>${data ? `<span>Feed terakhir berhasil dicek ${esc(date(data.fetchedAt))}</span>` : ''}</div></div>
       <div id="news-headlines" class="news-headlines"></div>
       <p id="news-empty" class="news-empty hidden">Belum ada berita yang cocok. Coba topik atau sumber lain, reset filter, atau perbarui berita.</p>
       <h2 id="news-latest-heading" class="news-latest-heading hidden">Berita terbaru lainnya</h2><div id="news-grid" class="news-grid"></div><button id="news-more" class="hidden" type="button">Tampilkan lebih banyak</button>

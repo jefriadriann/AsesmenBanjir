@@ -17,7 +17,7 @@ const sections = [
 const inventoryRows = [
   [1,3,'Administrasi KPw'], [4,4,'Sistem paging','paging'], [5,6,'Kendaraan evakuasi','vehicles'], [7,8,'Ambulans','ambulance'],
   [9,9,'Perlengkapan P3K','medical'], [10,11,'Kacamata pelindung','goggles'], [12,13,'Oksigen portabel','oxygen'],
-  [14,16,'Shelter','shelter'], [17,24,'Kesiapan LKA','lka'], [25,26,'Masker','mask'], [27,27,'Alarm kebakaran','fire-alarm'], [28,28,'Sistem pemadam','sprinkler'], [29,29,'Hidran','hydrant'], [30,30,'Otomasi gedung','automation'],
+  [14,16,'Shelter','shelter'], [17,24,'Kesiapan LKA','lka'], [25,26,'Masker','mask'], [27,27,'Alarm kebakaran','fire-alarm'], [28,28,'Sistem pemadam','sprinkler'], [29,29,'Hidran','hydrant'], [30,30,'Building Automation System (BAS)','automation'],
   [31,32,'Jalur keluar & titik kumpul','evacplan'], [33,34,'SCBA','scba'],
   [35,36,'Baju tahan panas','fire-suit'], [37,38,'Helm keselamatan','helmet'], [39,40,'Body harness','harness'],
   [41,42,'Sepatu keselamatan','safety-shoes'], [43,44,'Lampu darurat','lights'], [45,46,'Kursi roda','wheelchair'],
@@ -122,7 +122,7 @@ function reportedFuel(value) {
 function lkaCategory(answers) {
   const count = String(answers[17] ?? '').trim();
   const yes = value => /^ya\b/i.test(String(value ?? '').trim());
-  if (/^tidak memiliki LKA\b/i.test(count) && !yes(answers[20]) && !yes(answers[23])) return 'Belum punya LKA';
+  if (/^tidak memiliki LKA\b/i.test(count) && !yes(answers[20]) && !yes(answers[23])) return 'Belum memiliki LKA';
   if (/^1 LKA\b/i.test(count) && !yes(answers[20]) && !yes(answers[23])) return '1 LKA';
   if (/^2 LKA\b/i.test(count) && !isNo(answers[20])) {
     if (yes(answers[23])) return '3 LKA atau lebih';
@@ -135,7 +135,7 @@ function lkaCategory(answers) {
 function networkEquipment(records) {
   const format = new Intl.NumberFormat('id-ID', {maximumFractionDigits:1});
   const answers = records.map(record => record.answers);
-  const lkaCounts = new Map(['Belum punya LKA','1 LKA','2 LKA','3 LKA atau lebih','2 LKA atau lebih','Perlu konfirmasi','Belum mengisi'].map(label => [label, 0]));
+  const lkaCounts = new Map(['Belum memiliki LKA','1 LKA','2 LKA','3 LKA atau lebih','2 LKA atau lebih','Perlu konfirmasi','Belum mengisi'].map(label => [label, 0]));
   for (const entry of answers) {
     const label = lkaCategory(entry);
     lkaCounts.set(label, lkaCounts.get(label) + 1);
@@ -167,7 +167,7 @@ function networkEquipment(records) {
 export function surveyOverview() {
   const records = Object.values(readResults());
   const simulated = Object.values(simulationRecap).filter(record => record.simulasi === 'Ya').length;
-  return `<div class="survey-kpi-grid"><div><span>Hasil survei aktual</span><strong>${records.length}<small> / 46 KPw</small></strong></div>
+  return `<div class="survey-kpi-grid"><div><span>Survei yang diterima</span><strong>${records.length}</strong></div>
     <div><span>Sudah simulasi</span><strong>${simulated}</strong></div>
     <div><span>Belum ada hasil</span><strong>${46-records.length}</strong></div></div>
     ${networkEquipment(records)}`;

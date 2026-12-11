@@ -1,13 +1,8 @@
 import './map-brief.css';
 
-const networkTypes = [
-  {id:'kpw', label:'KPw BI'},
-  {id:'kas', label:'SKMU'},
-  {id:'lka', label:'LKA'},
-  {id:'pusat', label:'BI Pusat'},
-];
 const monitoredLayers = [
   ['inarisk-toggle','Banjir · InaRISK','risk'],
+  ['jrc-flood-toggle','Banjir sungai · Copernicus','risk'],
   ['slope-toggle','Kemiringan lahan','risk'],
   ['rainfall-toggle','Prakiraan hujan','risk'],
   ['news-map-toggle','Berita bencana','incident'],
@@ -30,15 +25,11 @@ export function mountMapBrief({map, icon, temporaryOffices, onOffice, onOpen}) {
     </header>
     <div class="brief-switch" role="group" aria-label="Isi analisis area">
       <button type="button" aria-pressed="true" data-brief-section="network">${icon('network')}Jaringan</button>
-      <button type="button" aria-pressed="false" data-brief-section="layers">${icon('layers')}Layer &amp; legenda</button>
+      <button type="button" aria-pressed="false" data-brief-section="layers">${icon('layers')}Lapisan &amp; legenda</button>
     </div>
     <div class="brief-body">
       <section data-brief-panel="network">
-        <div class="brief-count"><strong data-brief-total>0</strong><div>Titik dalam cakupan<small data-brief-scope></small></div></div>
-        <div class="brief-composition" aria-hidden="true">${networkTypes.map(({id})=>`<span data-brief-bar="${id}"></span>`).join('')}</div>
-        <dl class="brief-network-legend">${networkTypes.map(({id,label})=>`<div>
-          <dt><span data-brief-kind="${id}" aria-hidden="true"></span>${label}</dt><dd data-brief-count="${id}">0</dd>
-        </div>`).join('')}</dl>
+        <p class="brief-scope" data-brief-scope></p>
         <div class="brief-nearby">
           <h3>KPw terdekat</h3><p>Jarak lurus dari tengah peta</p>
           <ul data-brief-nearby></ul>
@@ -50,16 +41,16 @@ export function mountMapBrief({map, icon, temporaryOffices, onOffice, onOpen}) {
       </section>
       <section data-brief-panel="layers" hidden>
         <div class="brief-basemap">${icon('map')}<div><small>Peta dasar</small><strong data-brief-basemap></strong></div></div>
-        <h3>Layer yang dipilih</h3>
+        <h3>Lapisan aktif</h3>
         <ul class="brief-layers" data-brief-layers></ul>
-        <p data-brief-no-layers hidden>Aktifkan layer melalui menu Layer risiko atau Kejadian bencana.</p>
+        <p data-brief-no-layers hidden>Aktifkan lapisan melalui menu Lapisan risiko atau Kejadian bencana.</p>
         <h3>Garis jaringan</h3>
         <ul class="brief-line-legend">
           <li><span class="brief-line skmu"></span>KPw ke SKMU</li>
           <li><span class="brief-line estimate"></span>Jalur SKMU dengan titik perkiraan</li>
           <li><span class="brief-line lka"></span>KPw ke LKA</li>
         </ul>
-        <p>Status layer mengikuti pengaturan peta. Legenda risiko tersedia di panel sumbernya.</p>
+        <p>Legenda tiap lapisan tersedia di panel pengaturannya.</p>
       </section>
     </div>`;
 
@@ -71,13 +62,9 @@ export function mountMapBrief({map, icon, temporaryOffices, onOffice, onOpen}) {
   const views = [...panel.querySelectorAll('[data-brief-panel]')];
   const layerStates = [
     ...monitoredLayers.map(([id,label,kind])=>({id,label,kind})),
-    {id:'monev-count',label:'Overlay InaRISK',kind:'risk'},
+    {id:'monev-count',label:'Lapisan Monev InaRISK',kind:'risk'},
   ];
-  const metricNodes = networkTypes.map(({id})=>({
-    id, bar:panel.querySelector(`[data-brief-bar="${id}"]`), count:panel.querySelector(`[data-brief-count="${id}"]`),
-  }));
   let rows = [];
-  let lka = [];
   let scope = 'Seluruh Indonesia';
   let base = 'Peta satelit';
   let frame = 0;
@@ -103,22 +90,12 @@ export function mountMapBrief({map, icon, temporaryOffices, onOffice, onOpen}) {
     const center=map.getCenter();
     const extent=map.getBounds();
     position.textContent=`${coordinate(center.lat,'LU','LS')} · ${coordinate(center.lng,'BT','BB')}`;
-    const counts={kpw:0,kas:0,pusat:0,lka:0};
     const nearest=[];
     for (const {office, point, approximate} of rows) {
       if (!extent.contains(point)) continue;
-      counts[office.type]++;
       if (office.type==='kpw' && !approximate) nearest.push({office,meters:map.distance(center,point)});
     }
-    counts.lka=lka.filter(point=>extent.contains(point)).length;
-    const total=Object.values(counts).reduce((sum,count)=>sum+count,0);
-    panel.querySelector('[data-brief-total]').textContent=number.format(total);
     panel.querySelector('[data-brief-scope]').textContent=scope;
-    for (const {id,bar,count} of metricNodes) {
-      count.textContent=number.format(counts[id]);
-      bar.style.flexGrow=String(counts[id]);
-      bar.hidden=counts[id]===0;
-    }
     const closest=nearest.sort((a,b)=>a.meters-b.meters).slice(0,3);
     const key=closest.map(({office,meters})=>`${office.id}/${distanceLabel(meters)}`).join('|');
     if (key!==nearbyKey) {
@@ -197,7 +174,6 @@ export function mountMapBrief({map, icon, temporaryOffices, onOffice, onOpen}) {
   return {
     close:()=>setOpen(false),
     setRows(next,nextScope) { rows=next;scope=nextScope;schedule(); },
-    setLka(next) { lka=next;schedule(); },
     setBase(next) { base=next;schedule(); },
   };
 }

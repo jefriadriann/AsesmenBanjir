@@ -5,7 +5,7 @@ import {lkaByOffice, lkaSource, lkaStatuses} from './lka-data.js';
 const color = '#e9abfa';
 const pointKey = ({office,number}) => office.id+'/'+number;
 
-export function mountLkaMap({map, host, count, offices, coordinates, bounds, icon, onPoints, onLocate, onClose, popupPadding}) {
+export function mountLkaMap({map, host, count, offices, coordinates, bounds, icon, onLocate, onClose, popupPadding}) {
   const directory = offices.filter(office=>office.type==='kpw' && lkaByOffice[office.id])
     .sort((a,b)=>a.name.localeCompare(b.name,'id'));
   const officesById = new Map(directory.map(office=>[office.id,office]));
@@ -104,7 +104,6 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds, ico
     layer.clearLayers();
     markers.clear();
     const mappedPoints = toggle.checked ? points.filter(({office})=>visible.has(office.id)) : [];
-    onPoints?.(mappedPoints.map(({point})=>point));
     for (const entry of mappedPoints) {
       const {office,number,point,source} = entry;
       const parent = coordinates(office);

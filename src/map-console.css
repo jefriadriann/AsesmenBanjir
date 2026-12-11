@@ -238,3 +238,29 @@
 }
 
 .map-active .is-satellite .satellite-imagery-tiles {filter:saturate(1.12) contrast(1.04)}
+
+.map-active .console-menus:has(.console-menu[open]) {position:relative;z-index:2}
+.console-menu[open] {z-index:2}
+.map-console .risk-sheet p {margin:3px 8px;color:#53685e;font-size:10px;font-weight:750}
+.map-console .risk-sheet [role=group] + [role=group] {border-top:1px solid #d8e1d7;margin-top:4px;padding-top:4px}
+.map-console .risk-sheet button span {font-size:12px}
+
+.risk-layer-check {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-block:8px;
+  font-size:12px;
+  font-weight:650;
+  cursor:pointer;
+}
+.inarisk-panel [data-inarisk-flood][hidden],#monev-overlays[hidden] {display:none}
+.inarisk-panel [data-inarisk-flood] > .inarisk-check {margin:0 0 8px}
+
+.map-active .inarisk-head h2 {margin:0 0 9px;letter-spacing:-.025em}
+.map-active .inarisk-head button {padding:6px;color:#dae9f0}
+.map-active .inarisk-panel :is(.inarisk-check,.inarisk-service-label,.inarisk-opacity-label,.inarisk-legend-layer>span,#inarisk-legend h3,#inarisk-metadata) {font-size:11px;color:#d5e6ed}
+.map-active .inarisk-service-label select {font-size:12px;color:#24394c}
+.map-active #inarisk-status {font-size:12px;color:#dae9f0}
+.map-active #inarisk-status.error {color:#ffe0a9}
+.map-active #inarisk-summary:empty {display:none}

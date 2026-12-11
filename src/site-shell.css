@@ -251,13 +251,7 @@
 .sekar-hero-actions .sekar-main-link:hover { background: #ffdaab; }
 .sekar-hero-actions svg,.sekar-destination svg { width: 15px; height: 15px; flex: none; }
 
-.sekar-hero-footer {
-  display: grid;
-  grid-template-columns: minmax(0,850px) minmax(0,306px);
-  justify-content: space-between;
-  align-items: center;
-  gap: clamp(14px,4vw,54px);
-}
+.sekar-hero-footer { display: flex; justify-content: flex-end; padding-bottom: 4px; }
 .sekar-landscape-controls {
   display: flex;
   gap: 8px;
@@ -291,25 +285,12 @@
 .sekar-landscape-credits li { margin-bottom: 4px; }
 .sekar-landscape-credits a { text-decoration: underline; }
 @media (max-width: 850px) {
-  .sekar-hero-footer { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .sekar-hero-footer { justify-content: flex-start; }
   .sekar-landscape-controls { margin-bottom: 16px; }
 }
 @media (max-width: 360px) {
   .sekar-landscape-controls { min-height: 64px; }
 }
-
-.sekar-network-stats {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  max-width: 850px;
-  margin: 0;
-  padding: 16px 0 20px;
-  border-top: 1px solid #d0e1d970;
-}
-.sekar-network-stats > div { display: flex; flex-direction: column-reverse; gap: 3px; }
-.sekar-network-stats > div + div { padding-left: 14px; border-left: 1px solid #d0e1d947; }
-.sekar-network-stats dt { color: #e0eee4; font-size: 11px; }
-.sekar-network-stats dd { margin: 0; font: 750 clamp(22px, 3vw, 36px)/1 'Manrope Variable', sans-serif; }
 
 .sekar-destinations { width: min(1320px,100%); margin: auto; padding: clamp(24px, 5vw, 64px); }
 .sekar-destinations h2 { margin: 0 0 20px; font: 750 clamp(22px, 3vw, 36px)/1.15 'Manrope Variable',sans-serif; letter-spacing: -.035em; }
@@ -468,4 +449,34 @@
   .sekar-lka {grid-template-columns:1fr}
   .sekar-lka-coverage a {padding:9px 7px}
   .sekar-lka-coverage a span {font-size:11px}
+}
+
+
+.sekar-map-guide {
+  display:grid;
+  grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
+  align-items:center;
+  gap:clamp(20px,5vw,68px);
+  margin:0 clamp(16px,6vw,100px) 28px;
+  padding:clamp(20px,4vw,56px);
+  background:radial-gradient(ellipse at 4% 0%,#3c6754,#173d34 62%);
+  border:1px solid #466f60;
+  border-radius:21px;
+  color:#f4f8f0;
+}
+.sekar-map-guide h2 {margin:0 0 8px;font:760 clamp(23px,3.2vw,38px)/1.13 'Manrope Variable',sans-serif}
+.sekar-map-guide p {color:#e1eee4;font-size:14px;line-height:1.65;margin:0 0 12px}
+.sekar-map-guide a {display:inline-flex;align-items:center;gap:8px;color:#ffda9c;font-size:14px;font-weight:750}
+.sekar-map-guide a:hover {text-decoration:underline}
+.sekar-map-guide svg {width:16px;height:16px;flex:none}
+.sekar-guide-topics details {border-block-start:1px solid #b5d4c152}
+.sekar-guide-topics details:last-child {border-block-end:1px solid #b5d4c152}
+.sekar-guide-topics summary {display:flex;gap:9px;align-items:center;padding:12px 4px;color:#f3f6ed;cursor:pointer;font-weight:700}
+.sekar-guide-topics summary svg:first-child {color:#f2c991}
+.sekar-guide-topics summary svg:last-child {margin-left:auto}
+.sekar-guide-topics details[open] summary svg:last-child {transform:rotate(180deg)}
+.sekar-guide-topics details p {padding-inline:29px 8px}
+.sekar-destinations-intro {margin:-8px 0 18px;max-width:72ch;color:#385b50;font-size:14px;line-height:1.6}
+@media (max-width:700px) {
+  .sekar-map-guide {grid-template-columns:1fr}
 }

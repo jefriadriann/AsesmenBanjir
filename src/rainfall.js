@@ -12,26 +12,28 @@ export function mountRainfall({map, refreshIcons, onOpen}) {
   const panel = document.createElement('section'); panel.className = 'rainfall-panel hidden'; panel.setAttribute('aria-label', 'Prakiraan curah hujan Indonesia');
   panel.innerHTML = `<div class="rainfall-head"><div><span class="rainfall-kicker">PRAKIRAAN / INDONESIA</span><h2>Curah hujan</h2></div><button id="rainfall-close" aria-label="Tutup panel curah hujan"><i data-lucide="x"></i></button></div>
     <label class="rainfall-period">Periode prakiraan<select id="rainfall-week" aria-label="Pekan prakiraan">${periods.map(period => `<option value="${period.id}">${period.label} · ${labelDate(period.start)} – ${labelDate(period.end)}</option>`).join('')}</select></label>
-    <div id="rainfall-status" role="status">Menyiapkan prakiraan…</div>
-    <p id="rainfall-expired" class="hidden">Periode prakiraan ini sudah berakhir. Data ditampilkan sebagai arsip run sumber.</p>
+    <label class="risk-layer-check"><input type="checkbox" id="rainfall-visible">Tampilkan curah hujan</label>
+    <div id="rainfall-status" role="status">Aktifkan lapisan untuk menampilkan curah hujan.</div>
+    <p id="rainfall-expired" class="hidden">Periode prakiraan telah berakhir. Peta menampilkan arsip prakiraan.</p>
     <h3>Rata-rata curah hujan <span>(mm/hari)</span></h3><div class="rainfall-gradient"></div><div class="rainfall-scale">${RAINFALL_SOURCE.thresholds.map((value, index) => `<span style="background:#${RAINFALL_SOURCE.palette[index]};color:${index >= 6 ? '#fff' : '#17242b'}">${index === 9 ? '80+' : value}</span>`).join('')}</div>
     <div id="rainfall-point" role="status">Klik lokasi di peta untuk membaca nilai dari sel sumber.</div>
-    <label class="rainfall-opacity">Opasitas layer <span id="rainfall-opacity-value">70%</span><input id="rainfall-opacity" aria-label="Opasitas curah hujan" type="range" min="0" max="100" value="70"></label>
-    <div class="rainfall-actions"><button id="rainfall-retry">Muat ulang layer</button><button id="rainfall-off">Matikan layer</button></div>
+    <label class="rainfall-opacity">Opasitas lapisan <span id="rainfall-opacity-value">70%</span><input id="rainfall-opacity" aria-label="Opasitas curah hujan" type="range" min="0" max="100" value="70"></label>
+    <div class="rainfall-actions"><button id="rainfall-retry">Muat ulang lapisan</button></div>
     <p class="rainfall-source">${RAINFALL_SOURCE.name} · ${RAINFALL_SOURCE.resolution}<br>Run ${labelDate(RAINFALL_SOURCE.runDate)} · tanggal sumber UTC</p>
-    <details><summary>Sumber & cara baca</summary><p>CHIRPS3: inframerah satelit geostasioner dan data stasiun hujan. Prakiraan: model ensemble GEFS dari NOAA.</p><p>CHIRPS3-GEFS, run 17 November 2026, dari GeoTIFF pengguna. Rerata 7 hari; nilai negatif dan sel tanpa 7 hari lengkap di-mask. Angka titik dibaca pada grid sumber, bukan ditebak dari warna gambar.</p><p>Tile dirender ulang pada setiap tingkat zoom dari grid sumber, dengan interpolasi bilinear dalam proyeksi Web Mercator. Resolusi prakiraan tetap ±5,6 km; zoom tidak menambah ketelitian data. Batas Indonesia menggunakan Natural Earth skala 1:10 juta, berbeda dari LSIB 2017 pada script Earth Engine. Prakiraan curah hujan bukan kelas risiko banjir.</p></details>`;
+    <details><summary>Sumber & cara baca</summary><p>CHIRPS3: inframerah satelit geostasioner dan data stasiun hujan. Prakiraan: model ensemble GEFS dari NOAA.</p><p>CHIRPS3-GEFS, run 17 November 2026, dari GeoTIFF pengguna. Rerata 7 hari; nilai negatif dan sel tanpa 7 hari lengkap di-mask. Angka titik dibaca pada grid sumber, bukan ditebak dari warna gambar.</p><p>Petak peta dirender ulang pada setiap tingkat zoom dari grid sumber, dengan interpolasi bilinear dalam proyeksi Web Mercator. Resolusi prakiraan tetap ±5,6 km; zoom tidak menambah ketelitian data. Batas Indonesia menggunakan Natural Earth skala 1:10 juta, berbeda dari LSIB 2017 pada script Earth Engine. Prakiraan curah hujan bukan kelas risiko banjir.</p></details>`;
   panel.querySelector('.rainfall-gradient').style.background = `linear-gradient(90deg,${RAINFALL_SOURCE.palette.map(color => '#' + color).join(',')})`;
   document.querySelector('.map-frame').append(panel);
   map.createPane('rainfallOverlay'); map.getPane('rainfallOverlay').style.zIndex = 485; map.getPane('rainfallOverlay').style.pointerEvents = 'none';
   let layer = null, manifest = null, activeWeek = null, requested = false, generation = 0, pending = null, sampleRequest = 0, lastPoint = null, boundary = null;
   const grids = new Map();
+  const visible = panel.querySelector('#rainfall-visible');
   const select = panel.querySelector('#rainfall-week'), status = panel.querySelector('#rainfall-status'), point = panel.querySelector('#rainfall-point');
   const write = (message, error = false) => { status.textContent = message; status.classList.toggle('error', error); };
   const active = value => { button.classList.toggle('active', value); button.setAttribute('aria-pressed', String(value)); };
   const updatePeriod = () => { const period = periods.find(item => item.id === select.value); panel.querySelector('#rainfall-expired').classList.toggle('hidden', Date.now() < Date.parse(period.end + 'T00:00:00Z') + 86400000); };
   function cancelPending() { if (pending) { clearTimeout(pending.timer); pending.image.remove(); pending.image.off(); pending = null; } }
-  function disable() {
-    requested = false; generation++; sampleRequest++; cancelPending(); layer?.remove(); layer?.off(); layer = null; activeWeek = null; active(false); panel.classList.add('hidden');
+  function disable(closePanel=true) {
+    requested = false; visible.checked=false; generation++; sampleRequest++; cancelPending(); layer?.remove(); layer?.off(); layer = null; activeWeek = null; active(false); write('Lapisan curah hujan dinonaktifkan.'); if(closePanel)panel.classList.add('hidden');
   }
   async function sample(latlng) {
     if (!activeWeek || !manifest) return;
@@ -53,7 +55,7 @@ export function mountRainfall({map, refreshIcons, onOpen}) {
   }
   async function enable(force = false, openPanel = true) {
     const token = ++generation, week = select.value;
-    sampleRequest++; cancelPending(); requested = true;
+    sampleRequest++; cancelPending(); requested = true; visible.checked=true;
     if (openPanel) { panel.classList.remove('hidden'); onOpen?.(); }
     updatePeriod(); write('Memuat prakiraan…');
     try {
@@ -77,7 +79,7 @@ export function mountRainfall({map, refreshIcons, onOpen}) {
       const image = createRainfallTiles({buffer: raster, grid: manifest.grid, boundary, week, bounds: [[-12, 93], [8.1, 143.1]]});
       const fail = () => {
         if (token !== generation) return;
-        cancelPending(); if (!openPanel && !layer) requested = false; write('Gambar prakiraan gagal dimuat.' + (layer ? ' Layer sebelumnya tetap ditampilkan.' : ' Coba muat ulang layer.'), true);
+        cancelPending(); if (!openPanel && !layer) requested = false; write('Gambar prakiraan gagal dimuat.' + (layer ? ' Lapisan sebelumnya tetap ditampilkan.' : ' Coba muat ulang layer.'), true);
         if (activeWeek) select.value = activeWeek;
         updatePeriod();
       };
@@ -95,7 +97,7 @@ export function mountRainfall({map, refreshIcons, onOpen}) {
     } catch {
       if (token !== generation) return;
       if (!openPanel && !layer) requested = false;
-      write('Prakiraan belum dapat dimuat.' + (layer ? ' Layer sebelumnya tetap ditampilkan.' : ' Coba muat ulang layer.'), true);
+      write('Prakiraan belum dapat dimuat.' + (layer ? ' Lapisan sebelumnya tetap ditampilkan.' : ' Coba muat ulang layer.'), true);
       if (activeWeek) select.value = activeWeek;
       updatePeriod();
     }
@@ -105,9 +107,10 @@ export function mountRainfall({map, refreshIcons, onOpen}) {
     else if (layer) { panel.classList.remove('hidden'); onOpen?.(); }
     else enable();
   };
-  select.onchange = () => enable();
+  select.onchange = () => {if(requested)enable(false,false);else updatePeriod();};
+  updatePeriod();
   panel.querySelector('#rainfall-retry').onclick = () => enable(true);
-  panel.querySelector('#rainfall-off').onclick = disable;
+  visible.onchange = () => {if(visible.checked)enable(false,false);else disable(false);};
   panel.querySelector('#rainfall-close').onclick = () => panel.classList.add('hidden');
   panel.querySelector('#rainfall-opacity').oninput = event => { panel.querySelector('#rainfall-opacity-value').textContent = event.target.value + '%'; layer?.setOpacity(Number(event.target.value) / 100); };
   map.on('click', event => { if (layer && !panel.classList.contains('hidden') && !document.querySelector('.map-frame').classList.contains('measuring')) sample(event.latlng); });
