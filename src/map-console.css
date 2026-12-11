@@ -112,3 +112,84 @@
   .console-menu:last-child .console-sheet {left:auto;right:0}
   .console-view > span {display:none}
 }
+
+/* Keep the map canvas behind a compact, floating control strip. */
+#app .map-active #peta:not(.hidden) {padding:0}
+.map-active .explorer {
+  --map-controls-bottom: 64px;
+  position:relative;
+  border:0;
+  border-radius:0;
+  background:#e8eee6;
+}
+.map-active .explorer .explorer-top.map-console {
+  position:absolute;
+  inset:10px 12px auto;
+  padding:5px 7px;
+  border:1px solid #c2cfc4;
+  border-radius:11px;
+  background:#f9fbf6f4;
+  color:#213e34;
+  box-shadow:0 6px 21px #233b3022;
+}
+.map-active .console-view > span {color:#52675d}
+.map-active .console-menu:first-child summary {background:#254b40;color:#f9fff9}
+.map-active .console-menu:first-child summary svg:last-child {color:#bce2cb}
+.map-active .console-menu summary,.map-active .console-view button {color:#2a4b40}
+.map-active .console-menu:first-child summary {color:#f9fff9}
+.map-active .console-menu[open] summary,.map-active .console-menu summary:hover,.map-active .console-view button:hover {border-color:#afc7b5}
+.map-active .console-menu:not(:first-child)[open] summary,.map-active .console-menu:not(:first-child) summary:hover,
+.map-active .console-view button:hover {background:#e9f1e7}
+.map-active .console-view #panel-toggle {background:#eaf1e6;border-color:#bdd1bc}
+.map-active .console-sheet {
+  background:#fbfcf8;border-color:#cad9cb;
+  box-shadow:0 14px 28px #21372933;
+}
+.map-active .console-sheet :is(button,a) {color:#25463b}
+.map-active .console-sheet :is(button,a):hover,
+.map-active .console-sheet button[aria-pressed=true] {background:#e8f2e8;border-color:#c7daca}
+.map-active .console-sheet a {
+  display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid transparent;
+  border-radius:6px;font-size:12px;min-height:34px;
+}
+.map-active .console-sheet a svg {width:15px;height:15px;flex:none}
+.map-active .network-region-options {
+  border-top:1px solid #d9e3d7;margin-top:4px;
+}
+.map-active .network-region-options summary {justify-content:space-between;font-weight:500}
+#map-region-options button {padding-inline:14px}
+.map-active :is(#layer-menu,#lka-map-panel) {top:var(--map-controls-bottom);bottom:auto;left:12px}
+.map-active .map-office-notices {top:var(--map-controls-bottom)}
+.map-active .gks-notice {background:#f8fbf4;color:#35554a;border-color:#bdcfc0}
+.map-active .gks-notice-heading {color:#274c3f}
+.map-active .map-service-note {top:var(--map-controls-bottom);right:auto;max-width:calc(100% - 24px)}
+.map-active .is-light-atlas #map {background:#e7e8e1}
+.map-active .is-light-atlas .map-vignette {display:none}
+.map-active .light-atlas-tiles {filter:sepia(.12) saturate(1.15)}
+.basemap-swatch.light {background:linear-gradient(145deg,#e6e9dc 48%,#f6f7f0 49%)}
+.map-active .zoom-controls {border-color:#b9c9bc;background:#f9fbf5}
+.map-active .zoom-controls button {color:#26443a;background:#f9fbf5}
+.map-active .zoom-controls button:hover {background:#e0ece2}
+.map-active .leaflet-control-scale-line {background:#f5f8edeb;color:#284237;border-color:#6c8876}
+.map-active .is-light-atlas .leaflet-control-attribution {background:#f7f8f0ec;color:#35564a}
+.map-active .is-light-atlas .leaflet-control-attribution a {color:#264735}
+
+@media (min-width:641px) {
+  .map-active .directory {top:var(--map-controls-bottom)}
+}
+
+@media (max-width:720px) {
+  .map-active .explorer {--map-controls-bottom: 93px}
+  .map-active .explorer .explorer-top.map-console {inset-inline:6px;inset-block-start:6px}
+  .map-active .console-menus {display:grid;grid-template-columns:repeat(2,max-content);gap:1px}
+  .map-active .console-view {margin-left:0}
+  .map-active .console-view #panel-toggle span {display:none}
+  .map-active .console-view > span {display:none}
+  .map-active .console-menu:last-child .console-sheet {left:0;right:auto}
+  .map-active .console-menu summary,.map-active .console-view button {min-height:31px}
+  .map-active .gks-notice {width:122px}
+}
+
+@media (max-width:370px) {
+  .map-active .console-menu summary svg:first-child {display:none}
+}

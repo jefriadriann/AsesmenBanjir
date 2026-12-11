@@ -45,6 +45,7 @@ function mktbiSummary(id) {
 }
 const money=n=>n==null?'Belum tersedia':new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
 const bounds=L.latLngBounds([[-11.7,94.4],[6.3,141.5]]);
+const panBounds=L.latLngBounds([[-28,74],[26,163]]);
 const validPoint=coords=>Array.isArray(coords)&&coords.length===2&&coords.every(Number.isFinite)&&bounds.contains(coords);
 const hasOfficeCoords=d=>validPoint(locationCoords(d));
 const areaCoords=d=>jakartaOfficeReferences[d.id]?.coords??d.legacyCityCoords;
@@ -60,7 +61,7 @@ const sumatera=['Aceh','Sumatera Utara','Pematangsiantar','Sibolga','Sumatera Ba
 const jawa=['DKI Jakarta','Banten','Jawa Barat','Cirebon','Tasikmalaya','Tegal','Purwokerto','Jawa Tengah','Solo','DI Yogyakarta','Jawa Timur','Malang','Kediri','Jember'];
 data.forEach(d=>{if(d.type==='kpw')d.region=sumatera.includes(d.name)?'Sumatera':jawa.includes(d.name)?'Jawa':['Bali','Nusa Tenggara Barat','Nusa Tenggara Timur'].includes(d.name)?'Balinusra':['Kalimantan Barat','Kalimantan Selatan','Kalimantan Tengah','Kalimantan Timur','Balikpapan','Kalimantan Utara'].includes(d.name)?'Kalimantan':'Sulampua';});
 let coordinateFilter='all',directoryParentId=null;
-let type='all',region='all',query='',selected=null,panelOpen=false,mapStyle='satellite';
+let type='all',region='all',query='',selected=null,panelOpen=false,mapStyle='light';
 let lastFocus=null,toastTimer,resizeTimer,distanceOpen=false;
 const network=data.filter(d=>d.type!=='pusat');
 const skmuCount=network.filter(d=>d.type==='kas').length;
@@ -78,23 +79,36 @@ ${siteLanding({icon:i,locations:network.length,offices:counts.kpw,skmu:skmuCount
 <section class="explorer panel-hidden" aria-label="Peta dan direktori jaringan">
 <div class="explorer-top map-console">
  <div class="console-menus">
-  <details class="console-menu"><summary>${i('layers')}<span>Asesmen Risiko Bencana</span>${i('chevron-down')}</summary>
+  <details class="console-menu"><summary>${i('layers')}<span>Layer risiko</span>${i('chevron-down')}</summary>
    <div class="console-sheet"><div class="map-layer-buttons" id="risk-layer-buttons"></div>
    <div class="map-layer-buttons" id="assessment-layer-buttons"></div></div>
   </details>
-  <details class="console-menu"><summary>${i('triangle-alert')}<span>Pantauan</span>${i('chevron-down')}</summary>
+  <details class="console-menu"><summary>${i('triangle-alert')}<span>Kejadian bencana</span>${i('chevron-down')}</summary>
    <div class="console-sheet">
     <button id="news-map-toggle" type="button" aria-pressed="false">${i('newspaper')}<span>Penanda berita</span></button>
     <button id="volcano-map-toggle" type="button" aria-pressed="false">${i('mountain')}<span>Gunung api · MAGMA</span></button>
     <button id="watch-priority" type="button" aria-haspopup="dialog" aria-controls="watch-dialog">${i('bell')}<span>Prioritas pantauan</span></button>
    </div>
   </details>
-  <details class="console-menu"><summary>${i('network')}<span>Jaringan</span>${i('chevron-down')}</summary>
+  <details class="console-menu"><summary>${i('network')}<span>Lokasi &amp; wilayah</span>${i('chevron-down')}</summary>
    <div class="console-sheet">
     <button data-type="all" class="active" aria-pressed="true">${i('globe')}<span>Semua lokasi</span><small>${network.length}</small></button>
     <button data-type="kpw" aria-pressed="false">${i('landmark')}<span>KPw BI</span><small>46</small></button>
     <button data-type="kas" aria-pressed="false">${i('vault')}<span>SKMU</span><small>${skmuCount}</small></button>
     <button id="lka-map-trigger" type="button" aria-controls="lka-map-panel" aria-expanded="false">${i('map-pin')}<span>Lokasi kerja alternatif</span><small data-lka-count>0</small></button>
+    <details class="network-region-options"><summary>Wilayah koordinasi ${i('chevron-down')}</summary>
+      <div id="map-region-options" role="group" aria-label="Wilayah koordinasi">
+        ${['all',...regions].map(area=>`<button type="button" data-map-region="${area}" aria-pressed="${area==='all'}">${area==='all'?'Seluruh Indonesia':area}</button>`).join('')}
+      </div>
+    </details>
+   </div>
+  </details>
+  <details class="console-menu console-tools"><summary>${i('sliders-horizontal')}<span>Alat peta</span>${i('chevron-down')}</summary>
+   <div class="console-sheet">
+    <button id="layers" type="button" aria-controls="layer-menu" aria-expanded="false">${i('layers')}<span>Pilih peta dasar</span></button>
+    <button id="map-measure" type="button" aria-pressed="false">${i('ruler')}<span>Ukur jarak</span></button>
+    <a href="/Database-Koordinat-SKMU.xlsx" download>${i('download')}<span>Unduh koordinat SKMU</span></a>
+    <button id="map-data-info" type="button">${i('info')}<span>Tentang data peta</span></button>
    </div>
   </details>
  </div>
@@ -109,27 +123,32 @@ ${siteLanding({icon:i,locations:network.length,offices:counts.kpw,skmu:skmuCount
 <button id="watch-refresh" type="button">Perbarui berita</button><p id="watch-status" role="status"></p><div id="watch-results"></div>
 </dialog>
 </div>
-<div class="explorer-body"><div class="map-column"><div class="map-frame"><button id="map-measure" class="map-measure-button" aria-pressed="false">${i('ruler')}<span>Ukur jarak</span></button><div id="map" aria-label="Peta Indonesia interaktif"></div><div class="map-vignette"></div><div id="family-map-context" class="family-map-context hidden"></div><div class="map-office-notices"><aside id="mktbi-highlight" class="mktbi-highlight" aria-label="Status MKTBI">
+<div class="explorer-body"><div class="map-column"><div class="map-frame"><div id="map" aria-label="Peta Indonesia interaktif"></div><div class="map-vignette"></div><div id="family-map-context" class="family-map-context hidden"></div><div class="map-office-notices"><aside id="mktbi-highlight" class="mktbi-highlight" aria-label="Status MKTBI">
  ${data.filter(d=>mktbiStatuses[d.id]).map(d=>`<button type="button" class="mktbi-${mktbiStatuses[d.id]}" data-office-id="${d.id}"><span>KPw ${esc(d.name)}</span><strong>${mktbiLevels[mktbiStatuses[d.id]].label}</strong>${mktbiDeclarations[d.id]?`<time datetime="${mktbiDeclarations[d.id].effectiveAt}">${mktbiDeclarations[d.id].dateLabel}</time><small>${esc(mktbiDeclarations[d.id].headline)}</small>`: ''}</button>`).join('')}
 </aside><aside class="gks-notice" aria-labelledby="gks-notice-title">
  <div class="gks-notice-heading">${i('landmark')}<strong id="gks-notice-title">Gedung Kantor Sementara (GKS)</strong></div>
  <p>Bali, Purwokerto, Tegal, Jambi, Maluku</p>
 </aside></div><div class="map-watermark">SEKAR BENCANA<span>INDONESIA NETWORK EXPLORER</span></div>
 <div class="map-stamp"><span class="stamp-rule"></span><span>KEPULAUAN INDONESIA<small>05° N — 11° S &nbsp; / &nbsp; 95° E — 141° E</small></span></div><div class="compass" title="Utara"><span>N</span>${i('compass')}</div><div class="zoom-controls"><button id="zoom-in" aria-label="Perbesar">${i('plus')}</button><button id="zoom-out" aria-label="Perkecil">${i('minus')}</button></div>
-<div class="map-bottom"><button id="layers" class="basemap-button" aria-expanded="false">${i('layers')}<span>Jenis peta</span>${i('chevron-down')}</button></div><div id="layer-menu" class="layer-menu hidden"><span class="menu-caption">JENIS PETA</span><button data-basemap="satellite" class="active"><span class="basemap-swatch satellite"></span><span>Peta satelit<small>Esri · citra dan relief laut</small></span>${i('check')}</button><button data-basemap="atlas"><span class="basemap-swatch atlas"></span><span>Peta sederhana<small>Gambaran wilayah · tersedia tanpa internet</small></span>${i('check')}</button><button data-basemap="street"><span class="basemap-swatch street"></span><span>Peta jalan<small>OpenStreetMap · jalan dan nama tempat</small></span>${i('check')}</button><div id="tile-status" role="status"></div></div><div id="lka-map-panel" class="layer-menu hidden" aria-label="Lokasi Kerja Alternatif"></div>
+<div id="layer-menu" class="layer-menu hidden"><span class="menu-caption">PETA DASAR</span><button data-basemap="light" class="active"><span class="basemap-swatch light"></span><span>Atlas terang<small>Esri · peta referensi</small></span>${i('check')}</button><button data-basemap="satellite"><span class="basemap-swatch satellite"></span><span>Peta satelit<small>Esri · citra dan relief laut</small></span>${i('check')}</button><button data-basemap="atlas"><span class="basemap-swatch atlas"></span><span>Peta sederhana<small>Gambaran wilayah · tersedia tanpa internet</small></span>${i('check')}</button><button data-basemap="street"><span class="basemap-swatch street"></span><span>Peta jalan<small>OpenStreetMap · jalan dan nama tempat</small></span>${i('check')}</button><div id="tile-status" role="status"></div></div><div id="lka-map-panel" class="layer-menu hidden" aria-label="Lokasi Kerja Alternatif"></div>
 <div class="map-service-note hidden" id="map-service-note" role="status"><span id="map-service-text"></span><button id="retry-map">Coba peta jalan</button></div><div class="map-zoom-hint" id="map-zoom-hint">Perbesar untuk melihat jalan dan nama tempat</div><div id="map-context" class="map-context hidden"></div><section id="distance-panel" class="distance-panel hidden" aria-label="Gambar garis untuk mengukur jarak"></section>
 </div><div class="map-status"><span><b class="dot cyan"></b><strong id="visible-count">${network.length}</strong> lokasi ditampilkan<span class="status-divider">/</span><span id="scope-label">Cakupan nasional</span><span id="headquarters-count"></span><span id="approximate-count"></span></span><button id="data-note">${i('info')}Status koordinat kantor ${i('arrow-up-right')}</button></div></div>
 <aside class="directory" id="directory" aria-label="Daftar lokasi"><div class="directory-shell-nav"><button id="directory-back">${i('arrow-left')}Kembali ke peta</button><button id="directory-close" aria-label="Tutup daftar lokasi">${i('x')}</button></div><div id="directory-list"><div class="directory-heading"><div><h2><span id="directory-title">Kantor perwakilan</span><span id="directory-total">46</span></h2></div><button class="directory-filter-toggle" id="directory-filter-toggle" aria-label="Buka filter" aria-expanded="false">${i('sliders-horizontal')}</button></div><label class="search-box">${i('search')}<input type="search" id="search" placeholder="Cari kota, KPw, atau bank…" autocomplete="off" aria-label="Cari lokasi"><kbd>/</kbd></label><div id="directory-advanced" class="directory-advanced hidden"><div class="directory-filter"><label for="region">Wilayah</label><div>${i('globe')}<select id="region"><option value="all">Seluruh Indonesia</option>${regions.map(r=>`<option value="${r}">${r==='Balinusra'?'Bali & Nusa Tenggara':r==='Sulampua'?'Sulawesi, Maluku & Papua':r}</option>`).join('')}</select>${i('chevron-down')}</div></div><label class="coordinate-filter-label">Status koordinat<select id="coordinate-filter" aria-label="Filter status koordinat"><option value="all">Semua status koordinat</option><option value="ready_for_review">Siap ditinjau · 44</option><option value="needs_confirmation">Perlu konfirmasi · 8</option><option value="not_found">Perkiraan / belum ditemukan</option></select></label></div><div class="results-heading"><span id="result-count">${network.length} lokasi</span><button id="clear-filters" class="hidden">Hapus filter ${i('x')}</button><span id="list-order">A—Z</span></div><div id="list" aria-live="polite"></div></div><div id="location-detail" class="hidden"></div></aside></div></section>
 <div class="page-foot"><span>${i('shield-check')}Perbesar peta untuk melihat jalan dan nama tempat.</span><button id="missing-data">Sumber lokasi SKMU ${i('arrow-up-right')}</button></div></main></div>
 <div class="modal-backdrop hidden" id="audit-modal"><section class="audit-dialog" role="dialog" aria-modal="true" aria-labelledby="audit-title" tabindex="-1"><div class="dialog-head"><span class="dialog-icon">${i('database')}</span><button id="audit-close" aria-label="Tutup informasi data">${i('x')}</button></div><div class="overline">TENTANG DATA</div><h2 id="audit-title">Sumber dan kelengkapan data</h2><p>Koordinat dan keterangan berasal dari Excel pengguna dan penelusuran direktori kantor. Status Siap ditinjau menandai kandidat yang masih perlu ditinjau.</p><div class="audit-metrics"><div><strong>46</strong><span>Kantor perwakilan</span></div><div><strong>${skmuCount}</strong><span>SKMU dalam peta</span></div><div><strong>${network.filter(isVerified).length}</strong><span>Koordinat terverifikasi</span></div></div><div class="audit-items"><div>${i('layers')}<span><strong>Layer BNPB InaRISK</strong>Legenda dan periode mengikuti layanan sumber. Layer kajian bukan laporan banjir yang sedang terjadi. Aplikasi belum memberikan kelas risiko otomatis ke koordinat kantor.</span></div><div>${i('shield-check')}<span><strong>Kesiapan Sarpras</strong>Hasil per KPw bersumber dari survei akhir 2026. Butir tanpa jawaban ditampilkan dengan tanda pisah.</span></div><div>${i('map-pin')}<span><strong>${locatedCount-skmuCount} KPw memiliki koordinat kandidat</strong>${reviewCount} siap ditinjau dan ${confirmationCount} perlu konfirmasi. Sebanyak ${missingCount} lokasi memakai titik acuan wilayah bertanda ≈ selama koordinat gedung belum tersedia. Garis jaringan biru memakai perkiraan wilayah. Garis hijau kebiruan memakai titik dari data di kedua ujung.</span></div><div>${i('file-spreadsheet')}<span><strong>Sumber jaringan SKMU</strong>68 titik SKMU mengacu pada rekap koordinat terbaru dari pengguna.</span></div><div>${i('layers')}<span><strong>Peta jalan dari OpenStreetMap</strong>Anda dapat memperbesar peta untuk melihat jalan, bangunan, dan nama tempat yang tercatat di OpenStreetMap. Peta sederhana tersedia jika koneksi peta jalan terputus. Logo institusi ditampilkan untuk membantu mengenali lokasi, bukan sebagai tanda afiliasi.</span></div></div><p class="logo-credit">Logo: <a href="https://github.com/hafidznoor/idn-finlogos" target="_blank" rel="noopener">idn-finlogos 2.5.0</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Merek milik masing-masing institusi.</p><button id="audit-done" class="primary-button">Kembali ke peta ${i('arrow-right')}</button></section></div><div id="toast" role="status" class="toast hidden"></div>`;
-const map=L.map('map',{zoomControl:false,attributionControl:true,minZoom:3,maxZoom:19,maxBounds:bounds.pad(.025),maxBoundsViscosity:1,worldCopyJump:false,zoomSnap:.25,zoomDelta:.75,preferCanvas:false}).setView([-2.5,118],5);
+const map=L.map('map',{zoomControl:false,attributionControl:true,minZoom:3,maxZoom:19,maxBounds:panBounds,maxBoundsViscosity:.6,worldCopyJump:false,zoomSnap:.25,zoomDelta:.75,preferCanvas:false}).setView([-2.5,118],5);
 mountMagmaVolcanoMap({
   map, button:document.querySelector('#volcano-map-toggle'), settings:document.querySelector('#layer-menu'),
 });
 map.attributionControl.setPrefix(false);
 map.attributionControl.addAttribution('Natural Earth');
 const land=L.geoJSON(geo,{style:landStyle,interactive:false}).addTo(map);
-function landStyle(f){return {color:'#335568',weight:f.properties.name==='Indonesia'?1.15:.65,fillColor:f.properties.name==='Indonesia'?'#153b4b':'#102a39',fillOpacity:1};}
+function landStyle(feature){
+ const indonesia=feature.properties.name==='Indonesia';
+ const light=mapStyle==='light'||mapStyle==='atlas';
+ return {color:light?'#aebfae':'#335568',weight:indonesia?1.15:.65,
+  fillColor:light?(indonesia?'#d4ddd0':'#e0e5d9'):(indonesia?'#153b4b':'#102a39'),fillOpacity:1};
+}
 const grids=L.layerGroup().addTo(map);
 for(let lat=-15;lat<=10;lat+=5)L.polyline([[lat,88],[lat,150]],{color:'#426376',weight:.5,opacity:.15,interactive:false}).addTo(grids);
 for(let lng=90;lng<=145;lng+=5)L.polyline([[-20,lng],[15,lng]],{color:'#426376',weight:.5,opacity:.15,interactive:false}).addTo(grids);
@@ -146,9 +165,11 @@ const renderLka = mountLkaMap({
 });
 const markers=L.layerGroup().addTo(map);
 map.createPane('streetMap');map.getPane('streetMap').style.zIndex=450;
-const basemapOptions={pane:'streetMap',maxZoom:19,bounds:bounds,noWrap:true,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'};
+const basemapOptions={pane:'streetMap',maxZoom:19,bounds:panBounds,noWrap:true,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'};
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 const onlineBasemaps = {
+ light: L.tileLayer(esri+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {...basemapOptions,maxNativeZoom:16,className:'light-atlas-tiles',
+  attribution:'Atlas terang &copy; Esri, HERE, Garmin, OpenStreetMap contributors'}),
  satellite: L.tileLayer(esri+'World_Imagery/MapServer/tile/{z}/{y}/{x}', {...basemapOptions,bounds:undefined,
   attribution:'Imagery &copy; <a href="https://www.esri.com/en-us/arcgis/products/arcgis-living-atlas/overview" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics, and GIS User Community'}),
  street: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {...basemapOptions,
@@ -157,38 +178,17 @@ const onlineBasemaps = {
 const satelliteLabels=L.tileLayer(esri+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
  {...basemapOptions,bounds:undefined,maxNativeZoom:16,zIndex:2,attribution:'Label &copy; Esri'});
 
+const lightLabels=L.tileLayer(esri+'Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+ {...basemapOptions,maxNativeZoom:16,zIndex:2,attribution:'Label &copy; Esri'});
+
 L.control.scale({position:'bottomleft',imperial:false,maxWidth:90}).addTo(map);
-const regionControl = L.control({position:'bottomleft'});
-regionControl.onAdd = () => {
- const control = L.DomUtil.create('div', 'map-region-controls');
- const toggle = L.DomUtil.create('button', 'map-region-toggle', control);
- toggle.type = 'button';
- toggle.setAttribute('aria-expanded', 'false');
- toggle.setAttribute('aria-controls', 'map-region-options');
- toggle.textContent = 'Korwil';
- const group = L.DomUtil.create('div', 'map-region-options', control);
- group.id = 'map-region-options';
- group.hidden = true;
- toggle.onclick = () => {
-   group.hidden = !group.hidden;
-   toggle.setAttribute('aria-expanded', String(!group.hidden));
+document.querySelectorAll('[data-map-region]').forEach(button=>{
+ button.onclick=()=>{
+  clearFilters(button.dataset.mapRegion,false);
+  document.querySelector('.network-region-options').open=false;
  };
- group.setAttribute('role', 'group');
- group.setAttribute('aria-label', 'Korwil jaringan pada peta');
- for (const area of ['all', ...regions]) {
-   const button = L.DomUtil.create('button', '', group);
-   button.type = 'button';
-   button.dataset.mapRegion = area;
-   button.textContent = area === 'all' ? 'Semua' : area;
-   button.setAttribute('aria-pressed', String(area === region));
-   button.onclick = () => {clearFilters(area, false); group.hidden=true; toggle.setAttribute('aria-expanded','false');};
- }
- L.DomEvent.disableClickPropagation(control);
- L.DomEvent.disableScrollPropagation(control);
- return control;
-};
-regionControl.addTo(map);
-let tileTimer, failedBasemap='satellite';
+});
+let tileTimer, failedBasemap='light';
 function mapNotice(message){
  document.querySelector('#tile-status').textContent=message;
  document.querySelector('#map-service-text').textContent=message;
@@ -214,16 +214,20 @@ function setMapStyle(next,notify=false){
  mapNotice('');
  for(const tiles of Object.values(onlineBasemaps))map.removeLayer(tiles);
  map.removeLayer(satelliteLabels);
+ map.removeLayer(lightLabels);
  mapStyle=next;
+ land.setStyle(landStyle);
  const online=onlineBasemaps[next];
  const frame=document.querySelector('.map-frame');
  frame.classList.toggle('is-street',next==='street');
  frame.classList.toggle('is-satellite',next==='satellite');
+ frame.classList.toggle('is-light-atlas',next==='light'||next==='atlas');
  if(online){
   map.removeLayer(labels);
   map.removeLayer(grids);
   online.addTo(map);
   if(next==='satellite')satelliteLabels.addTo(map);
+  if(next==='light')lightLabels.addTo(map);
  }else{
   labels.addTo(map);
   grids.addTo(map);
@@ -236,13 +240,13 @@ function setMapStyle(next,notify=false){
  if(notify){
   document.querySelector('#layer-menu').classList.add('hidden');
   document.querySelector('#layers').setAttribute('aria-expanded','false');
-  showToast({satellite:'Peta satelit ditampilkan.',street:'Peta jalan OpenStreetMap ditampilkan.',atlas:'Peta sederhana ditampilkan.'}[next]);
+  showToast({light:'Atlas terang ditampilkan.',satellite:'Peta satelit ditampilkan.',street:'Peta jalan OpenStreetMap ditampilkan.',atlas:'Peta sederhana ditampilkan.'}[next]);
  }
 }
 function fallbackMap(style){
  failedBasemap=style;
  setMapStyle('atlas');
- document.querySelector('#retry-map').textContent=style==='satellite'?'Coba peta satelit':'Coba peta jalan';
+ document.querySelector('#retry-map').textContent=({light:'Coba atlas terang',satellite:'Coba peta satelit',street:'Coba peta jalan'})[style];
  mapNotice('Peta sederhana aktif.');
 }
 document.querySelector('#retry-map').onclick=()=>setMapStyle(failedBasemap);
@@ -295,7 +299,7 @@ function render(){
  document.querySelector('#visible-count').textContent=mappedNetwork.length;document.querySelector('#directory-total').textContent=rows.length;document.querySelector('#result-count').textContent=`${rows.length} lokasi ditemukan`;
  document.querySelector('#clear-filters').classList.toggle('hidden',type==='all'&&region==='all'&&!query&&coordinateFilter==='all');document.querySelector('#list-order').classList.toggle('hidden',type!=='all'||region!=='all'||!!query||coordinateFilter!=='all');
  watch.setRegion(region);
- regionControl.getContainer().querySelectorAll('[data-map-region]').forEach(button=>{
+ document.querySelectorAll('[data-map-region]').forEach(button=>{
    button.setAttribute('aria-pressed', String(button.dataset.mapRegion===region));
  });
  document.querySelector('#map-region-label').textContent=region==='all'?'Seluruh Indonesia':region;document.querySelector('#scope-label').textContent=region==='all'?'Cakupan nasional':region;
@@ -318,7 +322,7 @@ function render(){
 
 function setType(next){type=next;closeDetail();render();updateViewForRows();}
 function clearFilters(nextRegion='all',animate=true){directoryParentId=null;directory.setParent(null);coordinateFilter='all';document.querySelector('#coordinate-filter').value='all';type='all';region=nextRegion;query='';document.querySelector('#search').value='';document.querySelector('#region').value=region;closeDetail();render();updateViewForRows(animate);}
-function setPanel(open){if(open){document.querySelector('.rainfall-panel')?.classList.add('hidden');document.querySelector('.slope-panel')?.classList.add('hidden');document.querySelector('.inarisk-panel')?.classList.add('hidden');document.querySelector('#inarisk-toggle')?.setAttribute('aria-expanded','false');document.querySelector('#layer-menu').classList.add('hidden');}panelOpen=open;document.querySelector('.explorer').classList.toggle('panel-hidden',!open);const button=document.querySelector('#panel-toggle');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Sembunyikan daftar lokasi':'Tampilkan daftar lokasi');button.innerHTML=i(open?'panel-right-close':'panel-right-open')+'<span>Daftar lokasi</span>';refreshIcons();requestAnimationFrame(()=>{const target=open?document.querySelector(document.querySelector('.explorer').classList.contains('detail-open')?'#detail-back':'#directory-back'):document.querySelector('#panel-toggle');target?.focus({preventScroll:true});});}
+function setPanel(open){const changed=panelOpen!==open;if(open){document.querySelector('.rainfall-panel')?.classList.add('hidden');document.querySelector('.slope-panel')?.classList.add('hidden');document.querySelector('.inarisk-panel')?.classList.add('hidden');document.querySelector('#inarisk-toggle')?.setAttribute('aria-expanded','false');document.querySelector('#layer-menu').classList.add('hidden');}panelOpen=open;document.querySelector('.explorer').classList.toggle('panel-hidden',!open);const button=document.querySelector('#panel-toggle');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Sembunyikan daftar lokasi':'Tampilkan daftar lokasi');button.innerHTML=i(open?'panel-right-close':'panel-right-open')+'<span>Daftar lokasi</span>';refreshIcons();if(changed)requestAnimationFrame(()=>{const target=open?document.querySelector(document.querySelector('.explorer').classList.contains('detail-open')?'#detail-back':'#directory-back'):document.querySelector('#panel-toggle');target?.focus({preventScroll:true});});}
 function closeDetail(){selected=null;map.closePopup();document.querySelector('.explorer').classList.remove('detail-open');document.querySelector('#directory-list').classList.remove('hidden');document.querySelector('#location-detail').classList.add('hidden');document.querySelector('#map-context').classList.add('hidden');renderMarkers();}
 function openLocation(id){
  closeLkaPanel();
@@ -332,7 +336,7 @@ function openLocation(id){
  content.innerHTML=`<div class="office-pop-header"><div class="popup-eyebrow"><span class="popup-type-symbol bank-brand-symbol">${bankLogo(d)}</span><span>${d.type==='kpw'?'KANTOR PERWAKILAN BI':d.type==='pusat'?'KANTOR PUSAT BI':'SKMU'}</span></div><h3>${esc(name)}</h3>${mktbiStatuses[d.id]?`<p class="mktbi-popup mktbi-${mktbiStatuses[d.id]}">MKTBI · ${mktbiLevels[mktbiStatuses[d.id]].label}${mktbiDeclarations[d.id]?` · ${mktbiDeclarations[d.id].dateLabel}`: ''}</p>`: ''}<p class="popup-bank">${esc(d.type==='kpw'?d.city:d.type==='pusat'?d.address:d.bank||'Bank pengelola belum tersedia')}${d.bankAttribution ? `<small class="bank-attribution">${esc(d.bankAttribution)}</small>` : ''}</p><div class="popup-meta"><span>${i('map-pin')}${esc(d.region)}</span></div></div>${d.type==='kas'?`<div class="popup-parent"><span>KPw induk</span><button class="popup-parent-network">${esc(d.kpw)} ${i('chevron-right')}</button></div>`:d.type==='kpw'?`<button class="popup-network-button">${i('network')}${childrenOf(data,d.id).length} SKMU${i('chevron-right')}</button>`:''}${d.type==='kpw'?readiness.popupHtml(d.id):''}${coordinateLabel(d)?`<div class="popup-accuracy coordinate-state ${d.status}"><b></b>${coordinateLabel(d)}</div>`:''}<div class="popup-actions"><button class="popup-detail-button">Lihat detail ${i('arrow-right')}</button><button class="popup-area-button" aria-label="Perbesar titik pada peta">${i('zoom-in')}</button></div>`;
  const hasQgisPreview = d.id === 'KPW-04' && hasSibolgaExport;
  const popupWidth = hasQgisPreview ? Math.min(580,map.getSize().x-36) : 310;
- const popup=L.popup({className:hasQgisPreview?'network-popup qgis-popup':'network-popup',maxHeight:Math.max(140,map.getSize().y-(hasQgisPreview?100:50)),maxWidth:popupWidth,minWidth:hasQgisPreview?popupWidth:250,offset:[0,-12],autoPanPaddingTopLeft:[16,16],autoPanPaddingBottomRight:[16,32],closeButton:true,autoClose:true,closeOnClick:true}).setLatLng(mapCoords(d)).setContent(content);
+ const popup=L.popup({className:hasQgisPreview?'network-popup qgis-popup':'network-popup',maxHeight:Math.max(140,map.getSize().y-(hasQgisPreview?100:50)),maxWidth:popupWidth,minWidth:hasQgisPreview?popupWidth:250,offset:[0,-12],autoPanPaddingTopLeft:[16,document.querySelector('.map-console').offsetHeight+30],autoPanPaddingBottomRight:[16,32],closeButton:true,autoClose:true,closeOnClick:true}).setLatLng(mapCoords(d)).setContent(content);
  popup.on('remove',()=>{if(selected===id&&!document.querySelector('.explorer').classList.contains('detail-open')){selected=null;renderMarkers();}});
  content.querySelector('.popup-network-button')?.addEventListener('click',()=>showFamily(id));content.querySelector('.popup-parent-network')?.addEventListener('click',()=>{const parent=data.find(p=>p.type==='kpw'&&p.name===d.kpw);if(parent)showFamily(parent.id);});
  content.querySelector('.popup-readiness-button')?.addEventListener('click',()=>{location.hash='sarpras/'+id;});
@@ -392,7 +396,7 @@ document.addEventListener('click',e=>{
  }
 });
 document.querySelectorAll('[data-basemap]').forEach(b=>b.onclick=()=>setMapStyle(b.dataset.basemap,true));
-['help','validation','data-note','missing-data'].forEach(id=>document.getElementById(id).onclick=openAudit);document.querySelector('#audit-close').onclick=closeAudit;document.querySelector('#audit-done').onclick=closeAudit;document.querySelector('#audit-modal').onclick=e=>{if(e.target.id==='audit-modal')closeAudit();};
+['help','map-data-info','validation','data-note','missing-data'].forEach(id=>document.getElementById(id).onclick=openAudit);document.querySelector('#audit-close').onclick=closeAudit;document.querySelector('#audit-done').onclick=closeAudit;document.querySelector('#audit-modal').onclick=e=>{if(e.target.id==='audit-modal')closeAudit();};
 document.addEventListener('keydown',e=>{const modalOpen=!document.querySelector('#audit-modal').classList.contains('hidden');if(modalOpen&&e.key==='Tab'){const elements=[...document.querySelectorAll('#audit-modal button')];if(e.shiftKey&&document.activeElement===elements[0]){e.preventDefault();elements.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===elements.at(-1)){e.preventDefault();elements[0].focus();}}if(e.key==='Escape'){if(modalOpen)closeAudit();else if(distanceOpen)toggleDistance(false);else if(selected){closeDetail();render();}else if(panelOpen){if(directoryParentId)showFamily(null);else setPanel(false);}document.querySelector('#layer-menu').classList.add('hidden');layersButton.setAttribute('aria-expanded','false');closeLkaPanel();}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&!modalOpen){e.preventDefault();if(selected)closeDetail();if(!panelOpen)setPanel(true);document.querySelector('#search').focus();}});
 const measure=createMapMeasure({map,icon:i,refreshIcons,onToggle:open=>{distanceOpen=open;if(open){document.querySelector('.rainfall-panel')?.classList.add('hidden');document.querySelector('.slope-panel')?.classList.add('hidden');document.querySelector('.inarisk-panel')?.classList.add('hidden');document.querySelector('#inarisk-toggle')?.setAttribute('aria-expanded','false');document.querySelector('#layer-menu').classList.add('hidden');if(panelOpen)setPanel(false);}}});
 function toggleDistance(open){measure.setOpen(open);}
@@ -417,7 +421,7 @@ function applyWorkspace(){
  const isMap=!(isReadiness||isNews||isSummary||isSimulation||isJuknis||isHome);
  document.querySelector('#app').classList.toggle('home-view',isHome);
  document.querySelector('#beranda').hidden=!isHome;
- document.querySelector('.workspace-heading').hidden=isHome;
+ document.querySelector('.workspace-heading').hidden=isHome||isMap;
  showJuknis(isJuknis);
  for(const [nav,active] of [['home',isHome],['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['simulation',isSimulation],['juknis',isJuknis]]){
   const link=document.querySelector('#'+nav+'-nav');
@@ -462,7 +466,7 @@ new ResizeObserver(()=>{
   renderMarkers();
  },120);
 }).observe(document.querySelector('#map'));
-map.invalidateSize();nationalView();setMapStyle('satellite');render();
+map.invalidateSize();nationalView();setMapStyle('light');render();
 function openLayerSettings(target){
  setPanel(false);
  toggleDistance(false);
