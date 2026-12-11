@@ -1,3 +1,4 @@
+import {mountLkaMap} from './lka-map.js';
 import {mountJuknis} from './juknis-workspace.js';
 import {mktbiStatuses,mktbiLevels,highestMktbiStatus,mktbiDeclarations} from './mktbi-status.js';
 import {mountRainfall} from './rainfall.js';
@@ -121,6 +122,10 @@ const networkPane = map.createPane('officeConnections');
 networkPane.style.zIndex = '510';
 networkPane.style.pointerEvents = 'none';
 const connections = L.layerGroup().addTo(map);
+const renderLka = mountLkaMap({
+  map, host:document.querySelector('#layer-menu'), offices:data, bounds,
+  coordinates:office=>hasOfficeCoords(office)?mapCoords(office):null,
+});
 const markers=L.layerGroup().addTo(map);
 map.createPane('streetMap');map.getPane('streetMap').style.zIndex=450;
 const basemapOptions={pane:'streetMap',maxZoom:19,bounds:bounds,noWrap:true,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'};
@@ -289,7 +294,7 @@ function render(){
      lineCap: 'round', dashArray: '4 4', interactive: false,
    }).addTo(connections);
  }
- directory.render(rows);renderMarkers();refreshIcons();
+ renderLka(rows);directory.render(rows);renderMarkers();refreshIcons();
 }
 document.querySelector('#show-bi-pusat').onclick=()=>{
  if(location.hash==='#peta/BI-PUSAT') {

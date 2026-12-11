@@ -155,3 +155,10 @@
 .mktbi-declaration dl div {display:block;margin-bottom:8px}
 .mktbi-declaration dt {font-weight:700;color:#f2f7ff}
 .mktbi-declaration dd {margin:3px 0 0;text-align:left;color:#eaf3ff;line-height:1.5}
+
+.lka-layer-settings {margin-top:8px;padding:8px;border-top:1px solid #57738c;color:#deebfb;font-size:11px}
+.lka-layer-settings label,.lka-layer-settings a {display:block;margin-bottom:5px}
+.lka-layer-settings input[type=file] {display:block;width:100%;margin-top:3px;font-size:inherit}
+.lka-layer-settings label span {display:inline-block;width:18px;margin-left:3px;border-top:2px dashed #e9abfa;vertical-align:middle}
+.lka-layer-settings p {margin:4px 0}
+.lka-layer-settings a {color:#efbdfc;text-decoration:underline}
