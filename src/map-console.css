@@ -236,3 +236,5 @@
  .map-active :is(.console-menus,.console-view) {padding:3px;border-radius:9px}
  .map-active .explorer .explorer-top.map-console {gap:4px}
 }
+
+.map-active .is-satellite .satellite-imagery-tiles {filter:saturate(1.12) contrast(1.04)}
