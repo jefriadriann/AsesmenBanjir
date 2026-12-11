@@ -3,6 +3,7 @@ import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import './disaster-center.css';
 import {mountWebgisSummary} from './webgis-summary.js';
+import {loadBmkgAlerts} from './bmkg-weather.js';
 
 const bnpb = 'https://inarisk.bnpb.go.id/webgis-bi/';
 const labels = {Extreme:'Ekstrem',Severe:'Berat',Moderate:'Sedang',Minor:'Ringan'};
@@ -148,9 +149,7 @@ export function mountDisasterCenter({map,offices,trigger}) {
   const button=dialog.querySelector('[data-refresh]');
   button.disabled=true;
   try {
-   const response=await fetch('/api/bmkg-alerts',{signal:AbortSignal.timeout(27000)});
-   if(!response.ok)throw Error();
-   snapshot=await response.json();
+   snapshot=await loadBmkgAlerts();
    failed=false;
   } catch {failed=true;}
   finally {busy=false;button.disabled=false;render();}

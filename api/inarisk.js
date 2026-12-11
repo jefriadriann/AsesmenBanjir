@@ -25,7 +25,7 @@ for (const layer of services) {
 }
 
 const dashboard = 'https://inarisk.bnpb.go.id/dashboard-monev-bencana/';
-const nowcast = 'https://nowcasting.bmkg.go.id/arcgis/rest/services/production/nowcasting_publik_phase2/MapServer';
+const nowcast = 'https://www.bmkg.go.id/alerts/nowcast/id';
 const discharge = 'https://flood-api.open-meteo.com/v1/flood';
 const extraLayers = [
  ['bahaya_longsor', 'Bahaya tanah longsor', 'INDEKS_BAHAYA_TANAHLONGSOR1'],
@@ -42,8 +42,9 @@ for (const [name, kind, wmsLayer] of extraLayers) {
  services.push({name, kind, service:`monev/${name}/ImageServer`, type:'ImageServer', sourceUrl:capabilities, group:'Dashboard Monev'});
 }
 const ministry = 'https://geoportal.planologi.kehutanan.go.id/server/rest/services/Peta_Interaktif_2026/';
+services.push({name:'nowcasting',kind:'Nowcasting aktif BMKG',service:'monev/nowcasting/MapServer',type:'MapServer',
+ sourceUrl:nowcast,credit:'BMKG',group:'Dashboard Monev'});
 const arcgisLayers = {
- nowcasting: {label:'Nowcasting aktif BMKG',url:nowcast,layers:'show:2',credit:'BMKG'},
  das: {label:'Batas DAS',url:ministry+'DAS_AR_50K/MapServer',credit:'Kementerian Kehutanan'},
  administrasi: {label:'Batas administrasi kabupaten/kota',url:ministry+'RBI50K_ADMINISTRASI_KAB_KOTA_202512/MapServer',credit:'Kementerian Kehutanan'},
  penggunaan_lahan: {label:'Penggunaan lahan 2025',url:ministry+'PL_AR_250K/MapServer',layers:'show:0',credit:'Kementerian Kehutanan'},
@@ -114,6 +115,10 @@ export async function handleInarisk(params) {
  const arcgis = arcgisLayers[layer.name];
  const wms = layer.name === 'sesar' ? 'https://inarisk1.bnpb.go.id/geoserver/basemap/wms' : WMS;
 
+ if (layer.name==='nowcasting') {
+  if(mode==='metadata')return {json:{metadata:{name:layer.kind,sourceUrl:nowcast},featuresUrl:'/api/bmkg-alerts'}};
+  return {status:400,json:{error:'Nowcasting tersedia sebagai poligon peringatan aktif melalui /api/bmkg-alerts.'}};
+ }
  if (mode === 'metadata') {
   if (layer.group) {
    const legendUrl = wmsLayer ? wms+'?'+new URLSearchParams({service:'WMS',version:'1.0.0',request:'GetLegendGraphic',format:'image/png',layer:wmsLayer}) : null;

@@ -9,7 +9,7 @@ test('the catalog exposes the official flood studies and district capacity', asy
  const {json:{services}} = await handleInarisk(params('catalog'));
  assert.equal(services.length,21);
  assert.deepEqual(services.filter(layer=>layer.hazard==='banjir').map(layer=>layer.study), ['bahaya','risiko','kerentanan','kapasitas']);
- assert.ok(services.every(layer=>['inarisk1.bnpb.go.id','nowcasting.bmkg.go.id','geoportal.planologi.kehutanan.go.id'].includes(new URL(layer.sourceUrl).hostname)));
+ assert.ok(services.every(layer=>['inarisk1.bnpb.go.id','www.bmkg.go.id','geoportal.planologi.kehutanan.go.id'].includes(new URL(layer.sourceUrl).hostname)));
 });
 
 test('the proxy rejects unlisted services and invalid bboxes', async () => {
@@ -74,4 +74,12 @@ test('discharge keeps model units and omits missing samples', async t => {
  const {json} = await handleInarisk(params('discharge',{lat:'-6.9',lng:'107.6'}));
  assert.deepEqual(json.days,[{date:'2026-11-27',value:8.7,max:55}]);
  assert.equal(json.timeZone,'UTC');
+});
+
+test('BMKG Monev points to the official CAP feed and provides the vector endpoint', async () => {
+ const service='monev/nowcasting/MapServer';
+ const {json}=await handleInarisk(params('metadata',{service}));
+ assert.equal(json.metadata.sourceUrl,'https://www.bmkg.go.id/alerts/nowcast/id');
+ assert.equal(json.featuresUrl,'/api/bmkg-alerts');
+ assert.equal((await handleInarisk(params('image',{service,bbox:'0,0,256,256'}))).status,400);
 });

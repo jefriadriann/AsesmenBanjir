@@ -1,0 +1,93 @@
+{
+  "retrievedOn": "2026-12-11",
+  "bounds": [
+    [
+      -11.703647824326,
+      94.394970055279
+    ],
+    [
+      6.311337308301,
+      141.502623554507
+    ]
+  ],
+  "layers": {
+    "administrasi": {
+      "width": 3933,
+      "height": 1512,
+      "credit": "Kementerian Kehutanan",
+      "legend": "json"
+    },
+    "bahaya_cuaca_ekstrem": {
+      "width": 5244,
+      "height": 2016,
+      "credit": "BNPB InaRISK",
+      "legend": "png"
+    },
+    "bahaya_gempa": {
+      "width": 5244,
+      "height": 2016,
+      "credit": "BNPB InaRISK",
+      "legend": "png"
+    },
+    "bahaya_karhutla": {
+      "width": 5244,
+      "height": 2016,
+      "credit": "BNPB InaRISK",
+      "legend": "png"
+    },
+    "bahaya_kekeringan": {
+      "width": 5244,
+      "height": 2016,
+      "credit": "BNPB InaRISK",
+      "legend": "png"
+    },
+    "bahaya_longsor": {
+      "width": 5244,
+      "height": 2016,
+      "credit": "BNPB InaRISK",
+      "legend": "png"
+    },
+    "das": {
+      "width": 3933,
+      "height": 1512,
+      "credit": "Kementerian Kehutanan",
+      "legend": "json"
+    },
+    "kawasan_hutan": {
+      "width": 3933,
+      "height": 1512,
+      "credit": "Kementerian Kehutanan",
+      "legend": "json"
+    },
+    "lahan_kritis": {
+      "width": 3933,
+      "height": 1512,
+      "credit": "Kementerian Kehutanan",
+      "legend": "json"
+    },
+    "penggunaan_lahan": {
+      "width": 2622,
+      "height": 1008,
+      "credit": "Kementerian Kehutanan",
+      "legend": "json"
+    },
+    "risiko_abrasi": {
+      "width": 5244,
+      "height": 2016,
+      "credit": "BNPB InaRISK",
+      "legend": "png"
+    },
+    "risiko_longsor": {
+      "width": 5244,
+      "height": 2016,
+      "credit": "BNPB InaRISK",
+      "legend": "png"
+    },
+    "sesar": {
+      "width": 5244,
+      "height": 2016,
+      "credit": "BNPB InaRISK",
+      "legend": "png"
+    }
+  }
+}

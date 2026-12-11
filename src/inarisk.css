@@ -102,3 +102,5 @@
   .inarisk-panel:has(#monev-overlays[open]) { width: auto; }
   .monev-cards { grid-template-columns: 1fr; }
 }
+.monev-layer-retry {padding:5px 8px;margin-top:5px;border:1px solid currentColor;border-radius:5px;font-weight:650;font-size:11px}
+.monev-layer-retry[hidden] {display:none}
