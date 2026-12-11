@@ -1,11 +1,12 @@
 export function siteMasthead(icon) {
   return `<header class="sekar-masthead">
     <div class="masthead-inner">
-      <a class="sekar-signature" id="home-nav" href="#beranda" aria-label="SEKAR BENCANA beranda">
+      <a class="sekar-signature" href="#beranda" aria-label="SEKAR BENCANA beranda">
         <img src="/brand/sekar-badge.png" alt="" width="43" height="43">
         <span>SEKAR <small>BENCANA</small></span>
       </a>
       <nav class="site-navigation" id="site-navigation" aria-label="Navigasi utama">
+        <a id="home-nav" href="#beranda">Beranda</a>
         <details class="site-nav-group">
           <summary>Peta &amp; Pantauan ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
@@ -43,9 +44,9 @@ export function siteLanding({icon, locations, offices, skmu}) {
     <section class="sekar-hero" aria-labelledby="landing-title">
       <img class="sekar-hero-image" src="/brand/sekar-nusantara.webp" alt="" fetchpriority="high" width="1672" height="941">
       <div class="sekar-hero-content">
-        <p class="sekar-hero-context">Pantauan jaringan Bank Indonesia</p>
-        <h1 id="landing-title">Risiko bencana dan kesiapan KPw</h1>
-        <p>Jelajahi peta risiko Indonesia, pantau kejadian, dan lihat kesiapan sarpras serta simulasi tiap kantor.</p>
+        <p class="sekar-hero-context">Risiko dan kesiapsiagaan jaringan Bank Indonesia</p>
+        <h1 id="landing-title">SEKAR BENCANA</h1>
+        <p>Temukan kantor Bank Indonesia dan SKMU pada peta risiko, pantau kejadian bencana, serta lihat kesiapan peralatan dan simulasi tiap kantor.</p>
         <div class="sekar-hero-actions">
           <a class="sekar-main-link" href="#peta">Jelajahi peta ${icon('arrow-right')}</a>
           <a href="#ringkasan">Ringkasan pantauan ${icon('arrow-up-right')}</a>
@@ -56,6 +57,17 @@ export function siteLanding({icon, locations, offices, skmu}) {
         <div><dt>Kantor perwakilan</dt><dd>${offices}</dd></div>
         <div><dt>SKMU</dt><dd>${skmu}</dd></div>
       </dl>
+    </section>
+    <section class="sekar-about" aria-labelledby="sekar-about-title">
+      <div>
+        <h2 id="sekar-about-title">Tentang SEKAR</h2>
+        <p>SEKAR BENCANA menyatukan peta jaringan Bank Indonesia, informasi kebencanaan, dan hasil survei kesiapsiagaan KPw. Gunakan peta untuk memahami bahaya di sekitar kantor, lalu buka rincian Sarpras dan Simulasi untuk melihat kesiapan yang dilaporkan.</p>
+      </div>
+      <ul aria-label="Jelajahi fitur SEKAR">
+        <li><a href="#peta">${icon('map')}<span><strong>Peta jaringan dan risiko</strong><small>Lokasi kantor, SKMU, LKA, dan layer asesmen.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#ringkasan">${icon('layout-dashboard')}<span><strong>Pantauan bencana</strong><small>Ringkasan kondisi dan sumber peringatan.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#sarpras">${icon('shield-check')}<span><strong>Kesiapsiagaan kantor</strong><small>Inventaris sarpras, status simulasi, dan juknis.</small></span>${icon('arrow-up-right')}</a></li>
+      </ul>
     </section>
     <section class="sekar-destinations" aria-labelledby="destinations-title">
       <h2 id="destinations-title">Kesiapsiagaan kantor</h2>
@@ -92,6 +104,12 @@ export function bindSiteNavigation() {
     });
   }
   nav.addEventListener('click',event=>{if(event.target.closest('a'))close();});
+  for (const link of document.querySelectorAll('.sekar-masthead a[href="#beranda"]')) {
+    link.addEventListener('click',()=>{
+      const home = document.querySelector('#beranda');
+      if (!home.hidden) home.scrollTop=0;
+    });
+  }
   document.addEventListener('click',event=>{if(!event.target.closest('.sekar-masthead'))close();});
   document.addEventListener('keydown',event=>{
     if(event.key!=='Escape')return;

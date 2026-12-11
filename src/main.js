@@ -423,7 +423,9 @@ function applyWorkspace(){
  const isJuknis=view==='juknis', isHome=!view||view==='beranda';
  const isMap=!(isReadiness||isNews||isSummary||isSimulation||isJuknis||isHome);
  document.querySelector('#app').classList.toggle('home-view',isHome);
- document.querySelector('#beranda').hidden=!isHome;
+ const home=document.querySelector('#beranda');
+ home.hidden=!isHome;
+ if(isHome)home.scrollTop=0;
  document.querySelector('.workspace-heading').hidden=isHome||isMap;
  showJuknis(isJuknis);
  for(const [nav,active] of [['home',isHome],['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['simulation',isSimulation],['juknis',isJuknis]]){

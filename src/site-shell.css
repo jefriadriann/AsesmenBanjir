@@ -204,7 +204,7 @@
     linear-gradient(0deg,#102720ed,transparent 54%);
 }
 
-.sekar-hero-content { max-width: 690px; margin: 0 0 clamp(36px, 8vh, 86px); }
+.sekar-hero-content { max-width: 780px; margin: 0 0 clamp(36px, 8vh, 86px); }
 .sekar-hero-context { color: #f3c890; font-weight: 750; font-size: 12px; letter-spacing: .11em; text-transform: uppercase; }
 .sekar-hero h1 {
   max-width: 12ch;
@@ -298,3 +298,31 @@
   .sekar-hero h1 { font-size: clamp(37px, 11vw, 52px); }
   .sekar-destination-grid { grid-template-columns: 1fr; }
 }
+
+.sekar-hero h1 {max-width:none;letter-spacing:-.055em}
+.sekar-about {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  align-items:start;
+  gap:clamp(24px,6vw,100px);
+  width:min(1320px,100%);
+  margin:auto;
+  padding:clamp(28px,6vw,80px) clamp(24px,5vw,64px) clamp(20px,3vw,40px);
+}
+.sekar-about h2 {
+  margin:0 0 12px;
+  font:750 clamp(25px,4vw,50px)/1.1 'Manrope Variable',sans-serif;
+  letter-spacing:-.045em;
+}
+.sekar-about p {max-width:53ch;margin:0;color:#385b50;font-size:clamp(14px,1.4vw,17px);line-height:1.65}
+.sekar-about ul {list-style:none;margin:0;padding:0;border-top:1px solid #c8d9cf}
+.sekar-about li {border-bottom:1px solid #c8d9cf}
+.sekar-about a {
+  display:grid;grid-template-columns:22px 1fr 16px;gap:11px;align-items:center;
+  padding:12px 5px;color:#204b40;
+}
+.sekar-about a:hover {background:#e8f1e8}
+.sekar-about a svg {width:17px;height:17px;color:#3a7e70}
+.sekar-about a strong,.sekar-about a small {display:block}
+.sekar-about a small {margin-top:2px;color:#436458}
+@media(max-width:700px) {.sekar-about {grid-template-columns:1fr}}
