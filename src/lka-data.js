@@ -1,7 +1,7 @@
 import offices from './lka-kpw.json';
 
 export const lkaByOffice = offices;
-export const lkaSource = 'LKA KPw.xlsx';
+export const lkaSource = 'Rekap LKA KPw';
 export const lkaStatuses = [
   {id:'mapped',label:'Terpetakan'},
   {id:'pending',label:'Perlu konfirmasi'},

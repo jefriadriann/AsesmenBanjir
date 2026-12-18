@@ -1,65 +1,53 @@
-import L from 'leaflet';
+import sibolgaExport from './qgis-exports/sibolga.webp?url';
 import './qgis-preview.css';
 
-const exports = import.meta.glob('./qgis-exports/sibolga.{png,webp}', {
-  eager: true, query: '?url', import: 'default',
-});
-const sibolgaExport = Object.values(exports)[0];
 export const hasSibolgaExport = Boolean(sibolgaExport);
-const title = 'Peta QGIS · Sibolga';
 
-export function mountSibolgaPreview(content, popup) {
-  const section = document.createElement('section');
-  section.className = 'qgis-preview';
-  section.innerHTML = `
-    <h4>${title}</h4>
-    <p role="status"></p>
-    <div class="qgis-viewport" aria-label="${title}" hidden></div>
-    <button type="button" class="qgis-reset" hidden>Pas ke bingkai</button>
-    <a class="qgis-download" download="Peta-QGIS-Sibolga.webp" hidden>Unduh gambar QGIS</a>
-  `;
-  content.querySelector('.popup-meta').after(section);
-  const status = section.querySelector('[role=status]');
-  const viewport = section.querySelector('.qgis-viewport');
-  const reset = section.querySelector('.qgis-reset');
-  const download = section.querySelector('.qgis-download');
-  L.DomEvent.disableClickPropagation(viewport);
-  L.DomEvent.disableScrollPropagation(viewport);
-  let viewer;
-
-  popup.on('add', async () => {
-    status.textContent = 'Memuat pratinjau peta…';
-    const image = new Image();
-    image.alt = title;
-    image.src = sibolgaExport;
-    try {
-      await image.decode();
-    } catch {
-      status.textContent = 'Pratinjau peta gagal dimuat.';
-      return;
-    }
-    if (!viewport.isConnected) return;
-    viewport.hidden = false;
-    reset.hidden = false;
-    download.href = sibolgaExport;
-    download.download = 'Peta-QGIS-Sibolga.' + (sibolgaExport.split('.').pop()==='png' ? 'png' : 'webp');
-    download.hidden = false;
-    status.textContent = 'Gulir untuk zoom, lalu geser gambar untuk melihat detail.';
-    popup.update();
-    const bounds = L.latLngBounds([[0, 0], [image.naturalHeight, image.naturalWidth]]);
-    viewer = L.map(viewport, {
-      crs: L.CRS.Simple, scrollWheelZoom: true, zoomAnimation: false, attributionControl: false,
-      minZoom: -20, zoomSnap: 0, zoomDelta: 0.5,
-      maxBounds: bounds.pad(.3), maxBoundsViscosity: 1,
-    });
-    viewer.fitBounds(bounds, {animate: false});
-    const fitZoom = viewer.getZoom();
-    viewer.setMinZoom(fitZoom).setMaxZoom(fitZoom + 5);
-    L.imageOverlay(image, bounds).addTo(viewer);
-    reset.onclick = () => {
-      viewer.invalidateSize({pan: false});
-      viewer.setView(bounds.getCenter(), fitZoom, {animate: false});
-    };
+function openSibolgaReport(trigger) {
+  const dialog=document.createElement('dialog');
+  dialog.className='qgis-report';
+  dialog.setAttribute('aria-labelledby','qgis-report-title');
+  dialog.innerHTML=`
+    <header class="qgis-report-head">
+      <div><p>KPw Bank Indonesia · Sumatera Utara</p><h2 id="qgis-report-title">Kajian medan dan banjir Sibolga</h2></div>
+      <form method="dialog"><button aria-label="Tutup kajian Sibolga">Tutup <span aria-hidden="true">×</span></button></form>
+    </header>
+    <div class="qgis-report-body">
+      <figure class="qgis-report-figure">
+        <div class="qgis-map-visual">
+          <img src="${sibolgaExport}" alt="Peta QGIS Sibolga. Titik KPw berada di sisi barat. Area kajian banjir terlihat di bagian tenggara peta.">
+          <span class="qgis-callout qgis-callout-office" aria-hidden="true">KPw Sibolga</span>
+          <span class="qgis-callout qgis-callout-flood" aria-hidden="true">Area risiko banjir</span>
+        </div>
+        <figcaption>Ekspor QGIS · Kota Sibolga <a href="${sibolgaExport}" target="_blank" rel="noopener">Buka ukuran penuh ↗</a></figcaption>
+      </figure>
+      <section class="qgis-report-analysis" aria-labelledby="qgis-readout">
+        <h3 id="qgis-readout">Risiko banjir terkonsentrasi di sebagian wilayah</h3>
+        <p>Area yang ditandai pada lapisan risiko banjir terlihat di bagian kanan bawah peta, di sisi tenggara. Cakupannya kecil dalam bingkai ini, sehingga prioritas peninjauan dapat difokuskan pada kantong tersebut dan akses yang bersinggungan dengannya.</p>
+        <div class="qgis-report-facts">
+          <section><span class="qgis-key relief"></span><h4>Dataran rendah</h4><p>Warna merah menunjukkan medan yang lebih rendah. Periksa jalur aliran dan kondisi drainase sebelum menyimpulkan potensi genangan di lokasi tertentu.</p></section>
+          <section><span class="qgis-key terrain"></span><h4>Dataran tinggi</h4><p>Warna hijau hingga biru menunjukkan elevasi yang lebih tinggi. Perbedaan elevasi membantu membaca peralihan antara pesisir dan lereng.</p></section>
+          <section><span class="qgis-key office"></span><h4>Titik KPw Sibolga</h4><p>Penanda menunjukkan lokasi kantor. Tinjau posisi kantor dan rute aksesnya terhadap area risiko yang terlihat di tenggara.</p></section>
+        </div>
+        <aside><strong>Untuk tindak lanjut</strong><p>Cocokkan area yang ditandai dengan legenda dan data InaRISK serta catatan genangan setempat. Ekspor ini belum memuat skala kelas atau tanggal kajian, sehingga tingkat risiko di titik kantor perlu dikonfirmasi dengan data sumber.</p>
+        <a href="https://inarisk.bnpb.go.id/" target="_blank" rel="noopener noreferrer">Rujukan InaRISK BNPB ↗</a></aside>
+      </section>
+    </div>`;
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(trigger.isConnected)trigger.focus({preventScroll:true});
   });
-  popup.on('remove', () => viewer?.remove());
+  document.querySelector('#app').append(dialog);
+  dialog.showModal();
+}
+
+export function mountSibolgaPreview(content) {
+  const trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className='qgis-report-trigger';
+  trigger.setAttribute('aria-haspopup','dialog');
+  trigger.innerHTML='<span>Kajian QGIS Sibolga</span><span aria-hidden="true">↗</span>';
+  trigger.addEventListener('click',()=>openSibolgaReport(trigger));
+  const target=content.querySelector('.popup-meta,.detail-hero');
+  target.after(trigger);
 }

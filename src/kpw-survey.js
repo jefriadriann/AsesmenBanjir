@@ -2,7 +2,7 @@ import simulationRecap from './kpw-simulation-recap.json';
 import published from './kpw-published-results.json';
 import questions from './kpw-survey.json';
 import {bankLogo} from './banks.js';
-import {readSurveyRows, simulationStatus} from './kpw-results-import.js';
+import {simulationStatus} from './kpw-results-import.js';
 import './kpw-survey.css';
 
 const storageKey = 'sekar.kpw-results.2026.eligible-rows';
@@ -171,61 +171,6 @@ export function surveyOverview() {
     <div><span>Sudah simulasi</span><strong>${simulated}</strong></div>
     <div><span>Belum ada hasil</span><strong>${46-records.length}</strong></div></div>
     ${networkEquipment(records)}`;
-}
-
-export function mountResultsImport(host, offices, onApplied) {
-  host.innerHTML = `<details class="survey-import"><summary>Impor hasil survei Excel</summary>
-    <p>Pilih ekspor Excel dari Microsoft Forms dengan prioritas Kepala Unit MI, Aset Logistik, lalu PAM per KPw. Untuk peran yang sama, digunakan respons dengan waktu pengisian terbaru. Hasil yang sudah diterbitkan berlaku untuk semua pengguna. Impor di browser dapat menambahkan KPw di luar rekap terbit.</p>
-    <label>Berkas .xlsx <input type="file" accept=".xlsx"></label>
-    <div data-import-review role="status"></div>
-    <button type="button" data-apply disabled>Terapkan hasil</button></details>`;
-  const input = host.querySelector('input');
-  const review = host.querySelector('[data-import-review]');
-  const apply = host.querySelector('[data-apply]');
-  let pending;
-  input.onchange = async () => {
-    apply.disabled = true;
-    pending = null;
-    const file = input.files[0];
-    if (!file) { review.textContent = ''; return; }
-    if (file.size > 10 * 1024 * 1024) {
-      review.textContent = 'Ukuran berkas melebihi 10 MB.';
-      return;
-    }
-    review.textContent = 'Memeriksa kolom dan kantor…';
-    try {
-      const {default: readWorkbook} = await import('read-excel-file/browser');
-      const sheets = await readWorkbook(file);
-      if (input.files[0] !== file) return;
-      let parsed, lastError;
-      for (const sheet of sheets) {
-        try { parsed = readSurveyRows(sheet.data, questions, offices); break; }
-        catch (error) { lastError = error; }
-      }
-      if (!parsed) throw lastError || Error('Lembar respons tidak ditemukan.');
-      const replacements = Object.keys(parsed.data).filter(id => readImportedResults()[id]).length;
-      review.textContent = `${Object.keys(parsed.data).length} KPw · ${parsed.columns}/${questions.length} kolom dikenali`
-        + (parsed.ignored ? ` · ${parsed.ignored} respons tidak dipakai setelah seleksi` : '')
-        + (replacements ? ` · ${replacements} hasil KPw akan diganti` : '')
-        + (parsed.unmatched.length ? ` · Kolom belum cocok: ${parsed.unmatched.join(', ')}. Samakan judulnya dengan butir PDF lalu unggah ulang untuk menangkap kolom tersebut.` : '');
-      pending = {data: parsed.data, source: file.name};
-      apply.disabled = false;
-    } catch (error) {
-      if (input.files[0] === file) review.textContent = error.message || 'Berkas Excel belum dapat dibaca.';
-    }
-  };
-  apply.onclick = () => {
-    if (!pending) return;
-    try {
-      const results = readImportedResults();
-      const importedAt = new Date().toISOString();
-      for (const [id, answers] of Object.entries(pending.data)) results[id] = {answers, importedAt, source: pending.source};
-      localStorage.setItem(storageKey, JSON.stringify(results));
-      onApplied();
-    } catch {
-      review.textContent = 'Hasil belum tersimpan. Penyimpanan browser tidak tersedia atau penuh.';
-    }
-  };
 }
 
 function renderInventoryAnswer(id, value) {
@@ -398,13 +343,12 @@ export function createSimulationWorkspace(data) {
 
       const visible = offices.filter(office => !filter || (status(office) || 'unknown') === filter);
       host.innerHTML = `<header class="survey-landing-hero simulation-landing"><div><p>Survei KPwDN · Akhir 2026</p><h1>Simulasi Bencana</h1>
-        <span>Pantau pelaksanaan, jenis simulasi, dan pelaporan ke DMR per kantor.</span><a href="#sarpras">Lihat Kesiapan Sarpras ↗</a></div></header>
+        <a href="#sarpras">Lihat Kesiapan Sarpras ↗</a></div></header>
         <div class="simulation-metrics">${statuses.map(s => `<div><span>${statusLabel(s)}</span><strong>${offices.filter(o => status(o) === s).length}</strong>${s === 'Sudah' ? breakdown : ''}</div>`).join('')}</div>
-        <div data-import></div>
+
         <label class="survey-filter">Status simulasi <select data-sim-filter>
         ${[['','Semua KPw'],['Sudah','Sudah simulasi'],['Belum','Belum simulasi'],['unknown','Belum ada data']].map(([v,s]) => `<option value="${v}" ${v === filter ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
         <div class="simulation-list">${visible.map(o => `<a href="#simulasi/${o.id}"><div class="simulation-office-heading">${bankLogo(o)}<span><strong>${escape(o.name)}</strong><small>${escape(o.city)}</small></span></div><b class="simulation-office-status" data-state="${status(o)}">${statusLabel(status(o))}<small>DMR · ${escape(answers(o)[86] || 'Belum ada data')}</small></b></a>`).join('') || '<p>Tidak ada KPw dengan status ini.</p>'}</div>`;
-      mountResultsImport(host.querySelector('[data-import]'), offices, () => show());
       host.querySelector('[data-sim-filter]').onchange = event => {
         filter = event.target.value;
         show();

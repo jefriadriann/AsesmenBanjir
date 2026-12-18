@@ -24,7 +24,6 @@ export function landscapeControls(icon) {
   return `<div class="sekar-landscape-controls" role="group" aria-label="Foto pemandangan Indonesia">
     <div class="sekar-landscape-caption">${icon('map-pin')}<div><strong data-landscape-title>${title}</strong><small data-landscape-region>${region}</small></div></div>
     <div class="sekar-landscape-buttons">
-      ${landscapes.map(({title},index)=>`<button type="button" data-landscape-select="${index}" aria-pressed="${index===0}" aria-label="Tampilkan ${title}" title="${title}"><span aria-hidden="true"></span></button>`).join('')}
       <button type="button" class="sekar-landscape-playback" data-landscape-playback aria-label="Jeda pergantian foto">
         <span data-landscape-pause-icon>${icon('pause')}</span><span data-landscape-play-icon hidden>${icon('play')}</span>
       </button>
@@ -45,7 +44,6 @@ export function landscapeCredits() {
 
 export function mountLandscapeCarousel(hero) {
   const images=[...hero.querySelectorAll('[data-landscape]')];
-  const buttons=[...hero.querySelectorAll('[data-landscape-select]')];
   const title=hero.querySelector('[data-landscape-title]');
   const region=hero.querySelector('[data-landscape-region]');
   const playback=hero.querySelector('[data-landscape-playback]');
@@ -93,7 +91,7 @@ export function mountLandscapeCarousel(hero) {
     clearTimeout(timer);
     clearTimeout(changeTimer);
     if (!playing || !visible || document.hidden) return;
-    const next=buttons.map((_,offset)=>(active+offset+1)%images.length)
+    const next=images.map((_,offset)=>(active+offset+1)%images.length)
       .find(index=>index!==active&&!unavailable.has(index));
     if (next===undefined) return;
     timer=setTimeout(()=>{load(next);},1600);
@@ -112,8 +110,6 @@ export function mountLandscapeCarousel(hero) {
         image.classList.toggle('is-outgoing',i===active);
         image.classList.toggle('is-active',i===index);
       });
-      buttons[active].setAttribute('aria-pressed','false');
-      buttons[index].setAttribute('aria-pressed','true');
       title.textContent=landscapes[index].title;
       region.textContent=landscapes[index].region;
       active=index;
@@ -132,10 +128,6 @@ export function mountLandscapeCarousel(hero) {
     schedule();
   }
 
-  buttons.forEach((button,index)=>button.addEventListener('click',()=>{
-    setPlaying(false);
-    show(index);
-  }));
   playback.addEventListener('click',()=>setPlaying(!playing));
   motion.addEventListener('change',event=>setPlaying(!event.matches));
   document.addEventListener('visibilitychange',schedule);

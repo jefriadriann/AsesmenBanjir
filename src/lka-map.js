@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import survey from './kpw-published-results.json';
-import {lkaByOffice, lkaSource, lkaStatuses} from './lka-data.js';
+import {lkaByOffice, lkaStatuses} from './lka-data.js';
 
 const color = '#e9abfa';
 const pointKey = ({office,number}) => office.id+'/'+number;
@@ -11,7 +11,7 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds, ico
   const officesById = new Map(directory.map(office=>[office.id,office]));
   const mapped = directory.flatMap(office=>{
     const {point} = lkaByOffice[office.id];
-    return point ? [{office,number:'1',point,source:lkaSource}] : [];
+    return point ? [{office,number:'1',point}] : [];
   });
   const template = ['kpw,lka,latitude,longitude'];
   for (const office of directory) {
@@ -25,7 +25,7 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds, ico
 
   host.innerHTML = `<header class="lka-directory-head">
     <div class="lka-directory-icon">${icon('map-pin')}</div>
-    <div><h2 id="lka-title">Lokasi Kerja Alternatif</h2><p>LKA 1 · ${lkaSource}</p></div>
+    <div><h2 id="lka-title">Lokasi Kerja Alternatif</h2></div>
     <button type="button" data-lka-close aria-label="Tutup direktori LKA">${icon('x')}</button>
   </header>
   <div class="lka-directory-body">
@@ -76,6 +76,11 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds, ico
       const heading = document.createElement('div');
       heading.className = 'lka-row-copy';
       heading.append(title,detail);
+      if (lkaByOffice[id].address) {
+        const address=document.createElement('p');
+        address.textContent=lkaByOffice[id].address;
+        heading.append(address);
+      }
       item.append(heading);
       const actions = document.createElement('div');
       actions.className = 'lka-row-actions';
@@ -105,7 +110,7 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds, ico
     markers.clear();
     const mappedPoints = toggle.checked ? points.filter(({office})=>visible.has(office.id)) : [];
     for (const entry of mappedPoints) {
-      const {office,number,point,source} = entry;
+      const {office,number,point} = entry;
       const parent = coordinates(office);
       if (parent) L.polyline([parent,point],{
         pane:'officeConnections',className:'kpw-lka-link',color,weight:2,dashArray:'5 5',lineCap:'round',interactive:false,
@@ -117,11 +122,9 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds, ico
       detail.className = 'lka-point-info';
       const heading = document.createElement('strong');
       heading.textContent = title;
-      const coordinate = document.createElement('p');
-      coordinate.textContent = point.map(value=>value.toFixed(6)).join(', ');
-      const credit = document.createElement('small');
-      credit.textContent = source;
-      detail.append(heading,coordinate,credit);
+      const address = document.createElement('p');
+      address.textContent = (number==='1'&&lkaByOffice[office.id].address)||'Alamat belum tercantum';
+      detail.append(heading,address);
       const compact = map.getZoom()<8;
       const marker = L.marker(point,{
         icon:L.divIcon({
@@ -176,7 +179,7 @@ export function mountLkaMap({map, host, count, offices, coordinates, bounds, ico
         const [id,number,lat,lng] = parts;
         const office = officesById.get(id);
         const point = [Number(lat),Number(lng)];
-        const entry = {office,number,point,source:'CSV impor · sesi ini'};
+        const entry = {office,number,point};
         if (parts.length===4 && !lat && !lng) continue;
         if (parts.length!==4 || !office || lkaByOffice[id].status==='none' || !/^[1-9]\d*$/.test(number)
           || !lat || !lng || !point.every(Number.isFinite) || !bounds.contains(point) || keys.has(pointKey(entry))) {

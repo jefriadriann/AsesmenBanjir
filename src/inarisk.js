@@ -13,7 +13,7 @@ const copernicus={
 };
 const floodClasses=[['#6ce5f7','Kurang dari 1 m'],['#1d9efa','1 hingga kurang dari 3 m'],['#3a64fa','3 hingga kurang dari 10 m'],['#8448f0','10 m atau lebih']];
 export function tileBbox({x,y,z}){const world=40075016.68557849,span=world/2**z;return [x*span-world/2,world/2-(y+1)*span,(x+1)*span-world/2,world/2-y*span].join(',');}
-export function mountInarisk({map,bounds,refreshIcons,onAbout,onOpen}){
+export function mountInarisk({map,bounds,refreshIcons,onOpen}){
  const frame=document.querySelector('.map-frame');let overlay=null,activeService=null,services=[],requestId=0,pending=null,controller=null,busy=false,cache={services:[],metadata:{}};
  try{const stored=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(stored&&Date.now()-stored.savedAt<CACHE_AGE&&Array.isArray(stored.services)&&stored.metadata&&typeof stored.metadata==='object')cache=stored;}catch{}
  const remember=()=>{try{localStorage.setItem(CACHE_KEY,JSON.stringify({...cache,savedAt:Date.now()}));}catch{}};
@@ -31,14 +31,8 @@ export function mountInarisk({map,bounds,refreshIcons,onAbout,onOpen}){
  copernicusButton.setAttribute('aria-pressed','false');
  copernicusButton.innerHTML='<i data-lucide="waves"></i><span>Banjir sungai · Copernicus</span>';
  document.querySelector('#risk-layer-buttons').append(copernicusButton);
- const monevButton = document.createElement('button');
- monevButton.id = 'monev-toggle';
- monevButton.type = 'button';
- monevButton.innerHTML = '<i data-lucide="layers"></i><span>Lapisan Monev InaRISK</span>';
- monevButton.setAttribute('aria-controls','monev-overlays');
- document.querySelector('#risk-layer-buttons').append(monevButton);
  const monevLayers = new Map();
- const panel=document.createElement('section');panel.className='inarisk-panel hidden';panel.setAttribute('aria-label','Kajian banjir dan lapisan Monev InaRISK');panel.innerHTML=`<div class="inarisk-head"><h2 id="inarisk-title">Kajian banjir</h2><button id="inarisk-close" aria-label="Tutup pengaturan banjir dan Monev"><i data-lucide="x"></i></button></div><details id="monev-overlays"><summary><span>Pilihan lapisan</span><span id="monev-count"></span></summary><p class="monev-preview-credit">Nowcasting mengikuti peringatan aktif BMKG. Lapisan kajian dan referensi menampilkan arsip peta nasional dari penyedia data.</p><div id="monev-options"></div><button type="button" id="monev-retry" class="hidden">Muat ulang daftar lapisan</button></details><div data-inarisk-flood><label class="inarisk-check"><input type="checkbox" id="inarisk-visible">Tampilkan kajian banjir</label><div id="inarisk-status" role="status">Aktifkan kajian banjir untuk melihatnya di peta.</div><details id="inarisk-connection" class="hidden"><summary>Detail koneksi</summary><p id="inarisk-connection-error"></p><a href="/api/inarisk?mode=catalog" target="_blank" rel="noopener noreferrer">Periksa respons katalog ↗</a></details><div id="inarisk-controls"><label class="inarisk-service-label">Sumber dan jenis kajian<select id="inarisk-service"><option value="${defaultFlood}">Bahaya banjir · BNPB InaRISK</option><option value="${copernicus.service}">${copernicus.kind}</option></select></label><label class="inarisk-opacity-label">Opasitas warna<span id="inarisk-opacity-value">100%</span><input type="range" id="inarisk-opacity" min="0" max="100" value="100" aria-label="Opasitas lapisan banjir"></label><div id="inarisk-legend"></div><div id="inarisk-summary"></div><div id="inarisk-metadata"></div></div><button id="inarisk-retry">Perbarui lapisan</button><a href="https://inarisk.bnpb.go.id/" target="_blank" rel="noopener noreferrer" class="inarisk-source-link">Buka InaRISK BNPB <i data-lucide="arrow-up-right"></i></a><details id="inarisk-discharge"><summary>Prakiraan debit sungai · GloFAS</summary><p>Data model dalam m³/detik. Geser peta ke sungai yang ingin dicek, lalu baca nilai sel model terdekat.</p><button id="inarisk-discharge-read" type="button">Baca debit di tengah peta</button><div id="inarisk-discharge-result" role="status"></div></details><p><a href="https://inarisk.bnpb.go.id/dashboard-monev-bencana/" target="_blank" rel="noopener noreferrer">Dashboard dan simulasi resmi BNPB ↗</a></p><button class="inarisk-about" id="inarisk-about">Tentang sumber</button></div>`;frame.append(panel);
+ const panel=document.createElement('section');panel.className='inarisk-panel hidden';panel.setAttribute('aria-label','Kajian banjir');panel.innerHTML=`<div class="inarisk-head"><h2 id="inarisk-title">Kajian banjir</h2><button id="inarisk-close" aria-label="Tutup pengaturan banjir"><i data-lucide="x"></i></button></div><div data-inarisk-flood><label class="inarisk-check"><input type="checkbox" id="inarisk-visible">Tampilkan kajian banjir</label><div id="inarisk-status" role="status">Aktifkan kajian banjir untuk melihatnya di peta.</div><details id="inarisk-connection" class="hidden"><summary>Detail koneksi</summary><p id="inarisk-connection-error"></p><a href="/api/inarisk?mode=catalog" target="_blank" rel="noopener noreferrer">Periksa respons katalog ↗</a></details><div id="inarisk-controls"><label class="inarisk-service-label">Sumber dan jenis kajian<select id="inarisk-service"><option value="${defaultFlood}">Bahaya banjir · BNPB InaRISK</option><option value="${copernicus.service}">${copernicus.kind}</option></select></label><label class="inarisk-opacity-label">Opasitas warna<span id="inarisk-opacity-value">100%</span><input type="range" id="inarisk-opacity" min="0" max="100" value="100" aria-label="Opasitas lapisan banjir"></label><div id="inarisk-legend"></div><div id="inarisk-summary"></div><div id="inarisk-metadata"></div></div><button id="inarisk-retry">Perbarui lapisan</button><a href="https://inarisk.bnpb.go.id/" target="_blank" rel="noopener noreferrer" class="inarisk-source-link">Buka InaRISK BNPB <i data-lucide="arrow-up-right"></i></a><details id="inarisk-discharge"><summary>Prakiraan debit sungai · GloFAS</summary><p>Data model dalam m³/detik. Geser peta ke sungai yang ingin dicek, lalu baca nilai sel model terdekat.</p><button id="inarisk-discharge-read" type="button">Baca debit di tengah peta</button><div id="inarisk-discharge-result" role="status"></div></details><p><a href="https://inarisk.bnpb.go.id/dashboard-monev-bencana/" target="_blank" rel="noopener noreferrer">Dashboard dan simulasi resmi BNPB ↗</a></p></div>`;frame.append(panel);
  const status=panel.querySelector('#inarisk-status'),retry=panel.querySelector('#inarisk-retry'),select=panel.querySelector('#inarisk-service'),visible=panel.querySelector('#inarisk-visible'),opacity=panel.querySelector('#inarisk-opacity'),controls=panel.querySelector('#inarisk-controls');
  const connection=panel.querySelector('#inarisk-connection'),connectionError=panel.querySelector('#inarisk-connection-error');
  const setStatus=(text,error=false)=>{if(!error)connection.classList.add('hidden');status.textContent=text;status.classList.toggle('error',error);button.classList.toggle('source-error',error);};
@@ -55,7 +49,6 @@ export function mountInarisk({map,bounds,refreshIcons,onAbout,onOpen}){
    return;
   }
   if(activeService)select.value=activeService.service;setStatus(overlay?'Pembaruan gagal. Lapisan sebelumnya tetap tersedia.':message,true);connection.classList.remove('hidden');connectionError.textContent=error?.message||message;finish(token);}
- panel.querySelector('#inarisk-about').onclick=()=>onAbout?.();
  const setActive=value=>{
   const isCopernicus=activeService===copernicus;
   for(const [control,selected] of [[button,!isCopernicus],[copernicusButton,isCopernicus]]){
@@ -159,23 +152,16 @@ export function mountInarisk({map,bounds,refreshIcons,onAbout,onOpen}){
    updateWhenIdle:true,updateWhenZooming:false,maxZoom:19,attribution:escape(service.credit||'BNPB InaRISK')});
  }
 
- const monev = panel.querySelector('#monev-overlays');
- const monevOptions = panel.querySelector('#monev-options');
- const monevCount = panel.querySelector('#monev-count');
+ const catalog=document.createElement('div');
+ catalog.className='risk-catalog';
+ catalog.innerHTML='<div id="monev-options"></div><button type="button" id="monev-retry" class="hidden">Muat ulang lapisan</button>';
+ const riskMenu=document.querySelector('.risk-sheet');
+ riskMenu.append(catalog);
+ const monevOptions=catalog.querySelector('#monev-options');
  const archiveDate=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
   .format(new Date(monevSnapshots.retrievedOn+'T00:00:00Z'));
- const monevRetry = panel.querySelector('#monev-retry');
+ const monevRetry = catalog.querySelector('#monev-retry');
  monevRetry.onclick=()=>load(true,true);
- const monevGroups = [
-  ['water', 'Cuaca dan aliran air', ['nowcasting','das']],
-  ['hazard', 'Bahaya dan risiko', ['bahaya_longsor','risiko_longsor','bahaya_gempa','sesar','bahaya_karhutla','bahaya_kekeringan','bahaya_cuaca_ekstrem','risiko_abrasi']],
-  ['land', 'Lahan dan batas wilayah', ['penggunaan_lahan','kawasan_hutan','lahan_kritis','administrasi']],
-  ['other', 'Lapisan lainnya', []],
- ];
- const updateMonevCount = () => {
-  const active=[...monevLayers.values()].filter(state=>state.hasImage).length;
-  monevCount.textContent = active ? active+' aktif' : '';
- };
  function activateMonev(service,entry) {
   const previous=monevLayers.get(service.service);
   previous?.dispose?.();
@@ -215,27 +201,14 @@ export function mountInarisk({map,bounds,refreshIcons,onAbout,onOpen}){
  }
 
  function renderMonev() {
-  const list = services.filter(service => service.group);
+  const primary=['nowcasting','das'];
+  const rank=service=>primary.includes(service.name)?primary.indexOf(service.name):primary.length;
+  const list=services.filter(service=>service.group).sort((a,b)=>rank(a)-rank(b));
   monevOptions.replaceChildren();
   monevRetry.classList.toggle('hidden',busy||list.length>0);
-  updateMonevCount();
   if (!list.length) {
-   monevOptions.textContent = busy?'Memuat daftar lapisan…':'Daftar lapisan Monev belum dapat dimuat.';
+   monevOptions.textContent = busy?'Memuat daftar lapisan…':'Daftar lapisan belum dapat dimuat.';
    return;
-  }
-  const groupCards = new Map();
-  for (const [key, title, names] of monevGroups) {
-   const group = document.createElement('section');
-   group.className = 'monev-group';
-   group.dataset.category = key;
-   const heading = document.createElement('h3');
-   heading.textContent = title;
-   const cards = document.createElement('div');
-   cards.className = 'monev-cards';
-   group.append(heading,cards);
-   for (const name of names) groupCards.set(name,cards);
-   groupCards.set(key,cards);
-   monevOptions.append(group);
   }
   for (const service of list) {
    const row = document.createElement('div');
@@ -252,7 +225,7 @@ export function mountInarisk({map,bounds,refreshIcons,onAbout,onOpen}){
    preview.height = 54;
    preview.loading = 'lazy';
    preview.decoding = 'async';
-   if (service.name!=='nowcasting'&&groupCards.has(service.name)) preview.src = '/monev-previews/'+service.name+'.webp?v=2';
+   if (service.name!=='nowcasting'&&Object.hasOwn(monevSnapshots.layers,service.name)) preview.src = '/monev-previews/'+service.name+'.webp?v=2';
    else preview.hidden = true;
    const name = document.createElement('span');
    name.className = 'monev-name';
@@ -299,14 +272,13 @@ export function mountInarisk({map,bounds,refreshIcons,onAbout,onOpen}){
    retry.setAttribute('aria-label','Muat ulang '+service.kind);
    retry.onclick=()=>activateMonev(service,update);
    row.append(label,feedback,retry,details);
-   (groupCards.get(service.name) || groupCards.get('other')).append(row);
+   monevOptions.append(row);
    const update=()=>{
     const state=monevLayers.get(service.service);
     const message=state?.message||'';
     if(feedback.textContent!==message)feedback.textContent=message;
     checkbox.checked=Boolean(state&&!state.failed);
     retry.hidden=!state?.failed;
-    updateMonevCount();
    };
    const current=monevLayers.get(service.service);
    if(current)current.update=update;
@@ -322,19 +294,10 @@ export function mountInarisk({map,bounds,refreshIcons,onAbout,onOpen}){
     }
    };
   }
-  for (const group of monevOptions.children) {
-   group.hidden = !group.lastElementChild.childElementCount;
-  }
  }
- function setView(showMonev) {
-  panel.querySelector('#inarisk-title').textContent=showMonev?'Lapisan Monev InaRISK':'Kajian banjir';
-  panel.querySelector('[data-inarisk-flood]').hidden=showMonev;
-  monev.hidden=!showMonev;
-  monev.open=showMonev;
-  if(showMonev&&!services.length&&!busy)load(false,true);
- }
- monevButton.onclick=()=>onOpen?.('monev');
- setView(false);
+ riskMenu.parentElement.addEventListener('toggle',()=>{
+  if(riskMenu.parentElement.open&&!services.length&&!busy)load(false,true);
+ });
 
  function stageCopernicus(token,notice=''){
   if(token!==requestId)return;
@@ -403,5 +366,5 @@ export function mountInarisk({map,bounds,refreshIcons,onAbout,onOpen}){
   else choose(services.find(s=>s.service===select.value),begin());
  };
  opacity.oninput=e=>{panel.querySelector('#inarisk-opacity-value').textContent=e.target.value+'%';overlay?.setOpacity(Number(e.target.value)/100);};refreshIcons();
- return {setView};
+
 }

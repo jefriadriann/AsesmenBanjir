@@ -264,3 +264,53 @@
 .map-active #inarisk-status {font-size:13px;color:#dae9f0}
 .map-active #inarisk-status.error {color:#ffe0a9}
 .map-active #inarisk-summary:empty {display:none}
+
+/* Let the basemap continue beneath the navigation. */
+#app.map-view > .app-main {margin-top:calc(-1 * var(--masthead-height))}
+#app.map-view .explorer {
+  --map-controls-bottom:calc(var(--masthead-height) + 64px)
+}
+#app.map-view .explorer .explorer-top.map-console {inset-block-start:calc(var(--masthead-height) + 10px)}
+@media(max-width:720px){
+  #app.map-view .explorer {--map-controls-bottom:calc(var(--masthead-height) + 93px)}
+  #app.map-view .explorer .explorer-top.map-console {inset-block-start:calc(var(--masthead-height) + 6px)}
+}
+.map-active .console-sheet.risk-sheet {
+  width:min(355px,calc(100vw - 24px));
+  max-height:min(66dvh,580px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.risk-catalog {border-top:1px solid #bfd2c5;margin-top:6px;padding-top:7px;color:#25473e}
+.risk-catalog .monev-option {background:#f1f6f0;color:#25473e;border:0;border-bottom:1px solid #d2ded6;border-radius:0;padding:8px;box-shadow:none}
+.risk-catalog .monev-option > label {display:flex;align-items:center;gap:9px;font-size:13px}
+.risk-catalog .monev-preview {width:34px;height:30px;border-radius:5px;object-fit:cover;background:#d3e2dc}
+.risk-catalog .monev-preview[hidden] {display:none}
+.risk-catalog .monev-name {flex:1}
+.risk-catalog .monev-option > details {margin-top:5px;font-size:12px;color:#31594b}
+.risk-catalog .monev-option > details > summary {display:list-item;width:max-content;border:0;min-height:auto;padding:3px 0;background:transparent;color:inherit;box-shadow:none}
+.risk-catalog .monev-option > small:empty {display:none}
+.risk-catalog .monev-option > small {display:block;margin-top:4px;color:#355848}
+.risk-catalog a {color:#1e5953}
+.risk-catalog img.inarisk-source-legend {height:auto;max-width:100%}
+.map-active .network-popup-card .popup-meta {font-size:13px;line-height:1.45}
+.map-active .network-popup-card .popup-meta span {align-items:flex-start}
+.map-active #location-detail .detail-hero {background:linear-gradient(130deg,#163c39,#244f49);color:#f1f8f4}
+.map-active #location-detail .detail-hero :is(p,.detail-id,.detail-type) {color:#cbe3d6}
+.map-active #location-detail > .qgis-report-trigger {margin:10px 14px;width:calc(100% - 28px)}
+.lka-row-copy p {margin:5px 0 0;font-size:12px;line-height:1.45;color:#466052}
+.map-active .inarisk-panel {
+  top:var(--map-controls-bottom);
+  bottom:auto;
+  max-height:calc(100% - var(--map-controls-bottom) - 45px);
+}
+.map-console .risk-catalog [hidden] {display:none}
+.map-active .console-menu:first-child .risk-catalog details summary {
+  background:transparent;
+  color:#31594b;
+  padding:3px 0;
+}
+.risk-catalog .monev-option {--monev-accent:#99d7b6}
+.risk-catalog .monev-option:has(input:checked) {background:#e2f1e6}
+.map-active .console-menu:has(.risk-catalog input:checked) > summary::after {background:#25835d}

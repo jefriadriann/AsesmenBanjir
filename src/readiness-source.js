@@ -1,4 +1,4 @@
-import {mountSurveyResults, mountResultsImport, surveyOverview, surveyOfficeSummary} from './kpw-survey.js';
+import {mountSurveyResults, surveyOverview, surveyOfficeSummary} from './kpw-survey.js';
 import {landmarkLogo,landmarkCredits} from './landmarks.js';
 import './readiness.css';
 import './readiness-source.css';
@@ -41,7 +41,7 @@ export function createReadiness({data, refreshIcons, onMap}) {
       host.innerHTML = `<header class="survey-landing-hero"><div><p>Survei KPwDN · Akhir 2026</p>
         <h1>Kesiapan Sarpras</h1><span>Pantau peralatan, proteksi gedung, dan kesiapan penanganan bencana per kantor.</span>
         <a href="#simulasi">Pantau Simulasi Bencana ↗</a></div><img src="/sarpras/pump.webp" alt="Pompa air portabel" width="360" height="240"></header>
-        ${surveyOverview()}<div data-survey-import></div>
+        ${surveyOverview()}
         <div class="survey-directory-toolbar"><h2>Direktori KPw</h2><div>
         <label>Cari kantor<input type="search" data-office-query placeholder="Nama KPw atau kota" value="${esc(query)}"></label>
         <label>Ketersediaan hasil<select data-office-filter>
@@ -52,7 +52,6 @@ export function createReadiness({data, refreshIcons, onMap}) {
       const updateCards=() => {host.querySelector('.survey-office-grid').innerHTML=cards();};
       host.querySelector('[data-office-query]').oninput = event => {query=event.target.value;updateCards();};
       host.querySelector('[data-office-filter]').onchange = event => {filter=event.target.value;updateCards();};
-      mountResultsImport(host.querySelector('[data-survey-import]'),offices,()=>show());
     }
     host.scrollTop=0;
     refreshIcons();

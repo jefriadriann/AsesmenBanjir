@@ -569,3 +569,75 @@
   color:#4b3421;
   font-size:14px;
 }
+
+/* A shared translucent masthead connects the navigation to the terrain. */
+#app.map-view > .sekar-masthead {
+  background:linear-gradient(110deg,#112d2ff5,#173134eb 60%,#173735d9);
+  color:#f6faf4;
+  border-color:#d8ead346;
+}
+.map-view .sekar-signature small {color:#f0cc92}
+.map-view .masthead-actions button {border-color:#c4dfd05c}
+.map-view .site-nav-group summary:hover,.map-view .site-navigation > a:hover,
+.map-view .masthead-actions button:hover {background:#e2f8e530}
+.map-view .site-nav-group[open] summary {background:#e2f8e530}
+@media(max-width:850px){.map-view .site-nav-group[open] summary {background:#e0eee6}}
+
+.sekar-hero::before {
+  content:'';
+  position:absolute;
+  inset:auto 0 0;
+  height:clamp(65px,12vw,145px);
+  background:linear-gradient(0deg,var(--sekar-paper) 0%,#f5f5edc2 14%,#f5f5ed34 55%,transparent 100%);
+  pointer-events:none;
+}
+.sekar-hero-footer {
+  position:relative;
+  z-index:1;
+  border-top:0;
+  align-items:center;
+  padding-bottom:clamp(42px,7vw,94px);
+}
+.sekar-explore {text-shadow:0 1px 8px #07241e;color:#fff}
+.sekar-landscape-controls {
+  width:auto;
+  max-width:100%;
+  min-height:42px;
+  margin-bottom:0;
+  padding:5px 7px 5px 12px;
+  gap:14px;
+  background:#13332dcc;
+}
+.sekar-landscape-caption strong {font-size:14px}
+.sekar-landscape-caption small {font-size:12px}
+.sekar-landscape-buttons {width:auto}
+@media(max-width:560px){.sekar-landscape-controls{display:flex}.sekar-hero-footer{justify-content:flex-end}}
+
+.sekar-destination-grid {margin-top:18px;gap:clamp(12px,2vw,24px)}
+.sekar-destination {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-content:end;
+  min-height:clamp(220px,25vw,330px);
+  border-color:#355449;
+  background:#1c3833;
+  color:#fff;
+  border-radius:17px;
+}
+.sekar-destination img,.sekar-destination::after {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sekar-destination img {object-fit:cover;aspect-ratio:auto}
+.sekar-destination::after {content:'';background:linear-gradient(0deg,#102822fb,#102822d4 25%,#10282222 72%)}
+.sekar-destination > div {padding:clamp(14px,2vw,24px)}
+.sekar-destination h3 {font:760 clamp(17px,2vw,23px)/1.25 var(--font-heading)}
+.sekar-destination p {color:#e2f0e7}
+.sekar-destination svg {color:#f6ce92}
+.sekar-asset-credit {margin:0 auto;padding:0 clamp(24px,5vw,64px) 24px;max-width:1320px;color:#385b50}
+.sekar-asset-credit a {text-decoration:underline}
+.sekar-destination-guide {background:linear-gradient(135deg,#3f736b,#173936)}
+.sekar-guide-covers {position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sekar-guide-covers img {inset:9% 18% auto auto;width:49%;height:auto;object-fit:contain;border-radius:4px;box-shadow:0 8px 20px #112d2b66;transform:rotate(8deg)}
+.sekar-guide-covers img + img {inset:11% auto auto 14%;transform:rotate(-9deg)}
+.sekar-destination img,.sekar-guide-covers {z-index:0}
+.sekar-destination::after {z-index:1}
+.sekar-destination > div {position:relative;z-index:2}

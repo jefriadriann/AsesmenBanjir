@@ -11,7 +11,7 @@ export function siteMasthead(icon) {
       <nav class="site-navigation" id="site-navigation" aria-label="Navigasi utama">
         <a id="home-nav" href="#beranda">Beranda</a>
         <details class="site-nav-group">
-          <summary>Peta &amp; Pantauan ${icon('chevron-down')}</summary>
+          <summary>Monitoring Peta ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
             <a id="map-nav" href="#peta">${icon('map')}<span>Peta Risiko Bencana</span></a>
             <a id="summary-nav" href="#ringkasan">${icon('layout-dashboard')}<span>Ringkasan Pantauan</span></a>
@@ -40,9 +40,9 @@ export function siteMasthead(icon) {
 
 export function siteLanding({icon}) {
   const destinations = [
-    {href:'#sarpras', title:'Kesiapan Sarpras', image:'/sarpras/pump.webp', description:'Tinjau peralatan, kesiapan gedung, dan lokasi kerja alternatif per KPw.'},
-    {href:'#simulasi', title:'Simulasi Bencana', image:'/sarpras/fire-training.webp', description:'Lihat pelaksanaan simulasi dan status laporan ke DMR.'},
-    {href:'#juknis', title:'Referensi Juknis', image:'/sarpras/evacplan.webp', description:'Buka pedoman banjir, gempa dan tsunami, erupsi, serta kabut asap.'},
+    {href:'#sarpras', title:'Kesiapan Sarpras', image:'/brand/kesiapsiagaan/sarpras.webp', description:'Tinjau peralatan, kesiapan gedung, dan lokasi kerja alternatif per KPw.'},
+    {href:'#simulasi', title:'Simulasi Bencana', image:'/brand/kesiapsiagaan/simulasi.webp', description:'Lihat pelaksanaan simulasi dan status laporan ke DMR.'},
+    {href:'#juknis', title:'Referensi Juknis', image:'/brand/kesiapsiagaan/juknis-banjir.webp', description:'Buka pedoman banjir, gempa dan tsunami, erupsi, serta kabut asap.'},
   ];
   return `<main id="beranda" class="site-landing" hidden>
     <section class="sekar-hero" aria-labelledby="landing-title">
@@ -82,15 +82,15 @@ export function siteLanding({icon}) {
       <div class="sekar-guide-topics">
         <details>
           <summary>${icon('layers')} Kajian bahaya dan risiko ${icon('chevron-down')}</summary>
-          <p>Bahaya banjir menunjukkan potensi kejadian di suatu wilayah. Peta risiko juga mempertimbangkan kerentanan dan kapasitas. Gunakan kemiringan lahan untuk membaca medan, dengan satuan persen sesuai legenda.</p>
+          <p>Bahaya banjir menunjukkan potensi kejadian di suatu wilayah. Peta risiko juga mempertimbangkan kerentanan dan kapasitas.</p>
         </details>
         <details>
           <summary>${icon('cloud-rain')} Data cuaca dan kejadian ${icon('chevron-down')}</summary>
-          <p>Periksa tanggal pada lapisan curah hujan. Periode yang telah berakhir ditampilkan sebagai arsip. Untuk kondisi terkini, lihat peringatan BMKG, status gunung api dari MAGMA Indonesia, dan waktu publikasi berita.</p>
+          <p>Lihat peringatan aktif BMKG, status gunung api dari MAGMA Indonesia, dan waktu publikasi laporan kejadian.</p>
         </details>
         <details>
           <summary>${icon('network')} Koneksi dan lokasi alternatif ${icon('chevron-down')}</summary>
-          <p>Garis putus-putus hijau kebiruan menghubungkan SKMU dengan KPw. Garis ungu menghubungkan LKA dengan KPw. Pilih penanda untuk melihat alamat dan status koordinat, atau gunakan Alat peta → Ukur jarak untuk menghitung jarak antartitik.</p>
+          <p>Garis putus-putus hijau kebiruan menghubungkan SKMU dengan KPw. Garis ungu menghubungkan LKA dengan KPw. Pilih penanda untuk melihat alamat dan status koordinat, atau gunakan Tools → Ukur Jarak untuk menghitung jarak antartitik.</p>
         </details>
       </div>
     </section>
@@ -102,7 +102,6 @@ export function siteLanding({icon}) {
       </div>
       <dl>
         <div><dt>${icon('network')} Hubungan dengan kantor induk</dt><dd>Garis putus-putus berwarna hijau kebiruan menunjukkan hubungan SKMU dengan KPw. Pilih penanda untuk membuka rincian lokasi dan kantor induknya.</dd></div>
-        <div><dt>${icon('download')} Daftar koordinat</dt><dd>Gunakan daftar koordinat untuk meninjau lokasi di luar peta. <a href="/Database-Koordinat-SKMU.xlsx" download>Unduh koordinat SKMU</a></dd></div>
       </dl>
     </section>
     <section class="sekar-lka" aria-labelledby="sekar-lka-title">
@@ -124,15 +123,16 @@ export function siteLanding({icon}) {
     </section>
     <section class="sekar-destinations" aria-labelledby="destinations-title">
       <h2 id="destinations-title">Kesiapsiagaan kantor</h2>
-      <p class="sekar-destinations-intro">Tinjau kesiapan fasilitas berdasarkan survei, pelaksanaan simulasi dan pelaporannya kepada DMR, serta petunjuk teknis untuk tiap jenis bencana.</p>
       <div class="sekar-destination-grid">
-        ${destinations.map(({href,title,image,description})=>`<a href="${href}" class="sekar-destination">
-          <img src="${image}" width="480" height="250" loading="lazy" alt="">
+        ${destinations.map(({href,title,image,description})=>`<a href="${href}" class="sekar-destination${href==='#juknis'?' sekar-destination-guide':''}">
+          ${href==='#juknis'? `<span class="sekar-guide-covers" aria-hidden="true"><img src="/brand/kesiapsiagaan/juknis-gempa.webp" alt="" loading="lazy"><img src="${image}" alt="" loading="lazy"></span>`
+            : `<img src="${image}" width="1280" height="768" loading="lazy" alt="">`}
           <div><h3>${title} ${icon('arrow-up-right')}</h3><p>${description}</p></div>
         </a>`).join('')}
       </div>
     </section>
     ${landscapeCredits()}
+    <p class="sekar-asset-credit"><a href="/sarpras/kredit-foto.html">Kredit foto kesiapsiagaan</a></p>
   </main>`;
 }
 

@@ -27,24 +27,6 @@ try {
       {id:'future',title:'Peringatan mendatang',rank:2,level:'Moderate',start:now+60000,end:now+120000,polygons:[polygon]},
      ],
     }}):route.fulfill({status:502,json:{error:'Feed tidak tersedia'}}));
-    let earthEngineAvailable=true;
-    const dem=await page.evaluate(()=>{
-      const canvas=document.createElement('canvas');
-      canvas.width=canvas.height=256;
-      const context=canvas.getContext('2d');
-      const data=context.createImageData(256,256);
-      for(let offset=0;offset<data.data.length;offset+=4){
-        data.data.set([128,Math.floor(offset/1024)%256,0,255],offset);
-      }
-      context.putImageData(data,0,0);
-      return canvas.toDataURL().split(',')[1];
-    });
-    await page.route('**/api/slope?*',route=>{
-      const mode=new URL(route.request().url()).searchParams.get('mode');
-      if(mode==='config')return route.fulfill({json:{available:true,state:'configured'}});
-      if(mode==='tile'&&!earthEngineAvailable)return route.fulfill({status:502,json:{error:'Earth Engine unavailable'}});
-      return route.fulfill({contentType:'image/png',body:mode==='dem'?Buffer.from(dem,'base64'):png});
-    });
     await page.route('**/api/inarisk?*',route=>{
       const {searchParams}=new URL(route.request().url());
       switch(searchParams.get('mode')){
@@ -58,7 +40,6 @@ try {
     });
     await page.goto(new URL('#peta',base).href,{waitUntil:'domcontentloaded'});
     const risk=page.getByText('Lapisan risiko',{exact:true});
-    const setting=(panel,tab)=>page.locator('.'+panel+'-panel [data-layer-panel='+tab+']');
     const pressed=id=>page.waitForFunction(value=>document.getElementById(value)?.getAttribute('aria-pressed')==='true',id);
     const imageCount=name=>page.locator('.leaflet-'+name+'-pane > :is(.leaflet-layer,img)').count();
 
@@ -68,14 +49,15 @@ try {
     assert.equal(await page.locator('.copernicus-flood-raster').evaluate(img=>img.naturalWidth),5244);
     assert.match(await page.locator('#inarisk-status').textContent(),/BNPB belum dapat dimuat/);
 
-    await setting('inarisk','monev').click();
+    await page.locator('#inarisk-close').click();
+    await risk.click();
+    assert(await page.locator('#volcano-map-toggle').isVisible());
     const das=page.getByRole('checkbox',{name:'Batas DAS',exact:true});
     await das.check();
-    await page.waitForFunction(()=>document.querySelector('#monev-count')?.textContent==='1 aktif');
+    await page.locator('img.monev-archive').first().waitFor();
     assert.equal(await imageCount('floodOverlay'),2);
     await page.getByRole('checkbox',{name:'Bahaya tanah longsor',exact:true}).check();
     await page.getByRole('checkbox',{name:'Risiko tanah longsor',exact:true}).check();
-    await page.waitForFunction(()=>document.querySelector('#monev-count')?.textContent==='3 aktif');
     assert.equal(await page.locator('img.monev-archive').count(),3);
 
     const weather=page.getByRole('checkbox',{name:'Nowcasting aktif BMKG',exact:true});
@@ -85,27 +67,17 @@ try {
     assert.equal(await weather.isChecked(),false);
     bmkgAvailable=true;
     await retry.click();
-    await page.waitForFunction(()=>document.querySelector('#monev-count')?.textContent==='4 aktif');
     await page.getByText(/1 area peringatan aktif/).waitFor();
     await page.locator('.leaflet-monevWeather-pane canvas').waitFor();
     await weather.uncheck();
     await page.getByRole('checkbox',{name:'Bahaya tanah longsor',exact:true}).uncheck();
     await page.getByRole('checkbox',{name:'Risiko tanah longsor',exact:true}).uncheck();
 
-    await setting('inarisk','slope').click();
-    await page.locator('#slope-visible').check();
-    await pressed('slope-toggle');
-    await setting('slope','rainfall').click();
-    await page.locator('#rainfall-visible').check();
-    await pressed('rainfall-toggle');
-    for(const pane of ['slopeOverlay','rainfallOverlay'])assert.equal(await imageCount(pane),1);
-
-    await setting('rainfall','inarisk').click();
+    assert.equal(await page.locator('#slope-toggle,#rainfall-toggle').count(),0);
+    await page.locator('#inarisk-toggle').click();
     await page.locator('#inarisk-visible').uncheck();
     assert.equal(await page.locator('.copernicus-flood-raster').count(),0);
     assert.equal(await imageCount('floodOverlay'),1);
-    assert.equal(await imageCount('slopeOverlay'),1);
-    assert.equal(await imageCount('rainfallOverlay'),1);
 
     bnpbAvailable=true;
     await page.locator('#inarisk-service').selectOption(flood.service);
@@ -113,20 +85,12 @@ try {
     await pressed('inarisk-toggle');
     await page.locator('#inarisk-opacity').fill('55');
     assert.equal(await page.locator('.leaflet-floodOverlay-pane > .leaflet-layer').filter({has:page.locator('img[src*="layer_bahaya_banjir"]')}).evaluate(layer=>layer.style.opacity),'0.55');
-    await setting('inarisk','slope').click();
-    await page.locator('#slope-visible').uncheck();
-    earthEngineAvailable=false;
-    await page.locator('#slope-visible').check();
-    await page.locator('.leaflet-slopeOverlay-pane canvas[data-terrain=drawn]').first().waitFor();
-    assert.match(await page.locator('#slope-source').textContent(),/Mapzen/);
-    await pressed('slope-toggle');
-
-    const paneOrder=await page.evaluate(() => ['slopeOverlay','rainfallOverlay','floodOverlay','officeConnections','marker']
+    const paneOrder=await page.evaluate(() => ['floodOverlay','officeConnections','marker']
       .map(name=>Number(getComputedStyle(document.querySelector('.leaflet-'+name+'-pane')).zIndex)));
     assert(paneOrder.every((level,index)=>index===0||level>paneOrder[index-1]),paneOrder.join(' < '));
     assert.deepEqual(errors,[]);
     await page.close();
-    console.log('PASS: risk controls, Copernicus fallback, Monev, independent layers, and slope fallback, viewport',width);
+    console.log('PASS: risk controls, Copernicus fallback, direct archive and BMKG layers, viewport',width);
   }
 } finally {
   await browser.close();
