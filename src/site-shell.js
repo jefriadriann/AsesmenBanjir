@@ -4,17 +4,20 @@ import {landscapeBackground,landscapeControls,landscapeCredits} from './site-lan
 export function siteMasthead(icon) {
   return `<header class="sekar-masthead">
     <div class="masthead-inner">
+      <div class="siska-brand-group">
       <a class="sekar-signature" href="#beranda" aria-label="SISKA beranda">
         <img src="/brand/siska.svg" alt="" width="43" height="43">
-        <span>SISKA</span>
+        <span>SISKA <small>Sistem Informasi Spasial<br>dan Kesiapsiagaan</small></span>
       </a>
+        <span class="siska-bnpb" hidden><span aria-hidden="true">×</span><img src="/brand/bnpb.png" width="40" height="40" alt="BNPB"></span>
+      </div>
       <nav class="site-navigation" id="site-navigation" aria-label="Navigasi utama">
         <a id="home-nav" href="#beranda">Beranda</a>
         <details class="site-nav-group">
           <summary>Monitoring Peta ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
             <a id="map-nav" href="#peta">${icon('map')}<span>Peta Risiko Bencana</span></a>
-            <a id="summary-nav" href="#ringkasan">${icon('layout-dashboard')}<span>Ringkasan Pantauan</span></a>
+            <a id="summary-nav" href="#ringkasan">${icon('layout-dashboard')}<span>Ringkasan Pantauan X BNPB</span></a>
           </div>
         </details>
         <details class="site-nav-group">
@@ -53,7 +56,7 @@ export function siteLanding({icon}) {
         <p>Tinjau risiko bencana di sekitar kantor Bank Indonesia, ikuti peringatan resmi, dan periksa kesiapan fasilitas serta lokasi kerja alternatif di tiap wilayah.</p>
         <div class="sekar-hero-actions">
           <a class="sekar-main-link" href="#peta">Buka peta risiko ${icon('arrow-right')}</a>
-          <a href="#ringkasan">Ringkasan pantauan ${icon('arrow-up-right')}</a>
+          <a href="#ringkasan">Ringkasan Pantauan X BNPB ${icon('arrow-up-right')}</a>
         </div>
       </div>
       <div class="sekar-hero-footer">

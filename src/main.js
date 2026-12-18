@@ -483,7 +483,9 @@ function applyWorkspace(){
  document.querySelector('.app-main').classList.toggle('readiness-active',isReadiness);
  document.querySelector('.app-main').classList.toggle('map-active',isMap);
  document.querySelector('#app').classList.toggle('map-view',isMap);
- document.querySelector('.map-title h1').textContent=isJuknis?'Referensi Juknis':isSummary?'Ringkasan Pantauan':isNews?'Berita kebencanaan':isReadiness?'Kesiapan Sarpras':isSimulation?'Simulasi Bencana':'Peta Risiko Bencana';
+ document.querySelector('#app').classList.toggle('summary-view',isSummary);
+ document.querySelector('.siska-bnpb').hidden=!isSummary;
+ document.querySelector('.map-title h1').textContent=isJuknis?'Referensi Juknis':isSummary?'Ringkasan Pantauan X BNPB':isNews?'Berita kebencanaan':isReadiness?'Kesiapan Sarpras':isSimulation?'Simulasi Bencana':'Peta Risiko Bencana';
  document.querySelector('.title-tag').innerHTML=i('globe')+'Indonesia';
  if(!isMap){
   map.closePopup();

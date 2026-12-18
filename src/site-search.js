@@ -4,7 +4,7 @@ import {lkaByOffice} from './lka-data.js';
 const pages = [
   ['Peta Risiko Bencana','peta','Peta jaringan, layer risiko, dan wilayah koordinasi'],
   ['Lokasi Kerja Alternatif','peta/lka','Direktori LKA dan status koordinat'],
-  ['Ringkasan Pantauan','ringkasan','Peringatan dan kondisi bencana'],
+  ['Ringkasan Pantauan X BNPB','ringkasan','Peringatan dan kondisi bencana'],
   ['Berita Bencana','berita','Kejadian dan berita kebencanaan'],
   ['Kesiapan Sarpras','sarpras','Peralatan dan kesiapan gedung per KPw'],
   ['Simulasi Bencana','simulasi','Pelaksanaan dan pelaporan ke DMR'],

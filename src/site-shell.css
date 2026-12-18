@@ -658,3 +658,29 @@
 .siska-identity dd {margin:0;font-size:14px}
 .siska-identity strong {display:block;margin:5px 0;font-size:16px}
 @media(max-width:720px){.siska-identity dl{grid-template-columns:1fr}}
+
+.siska-brand-group,.siska-bnpb {display:flex;align-items:center;gap:8px}
+.siska-bnpb[hidden] {display:none}
+.siska-bnpb img {width:40px;height:40px;object-fit:contain;background:#f5f8f4;border-radius:8px;padding:3px}
+.siska-brand-group .sekar-signature small {
+  color:inherit;font:600 9px/1.14 'Manrope Variable',sans-serif;letter-spacing:0;margin-top:3px
+}
+#app.summary-view > .sekar-masthead {
+  background:linear-gradient(110deg,#112d2f,#173735);color:#f6faf4;border-color:#37594f
+}
+.summary-view .masthead-actions button {border-color:#c4dfd05c}
+.summary-view .site-navigation > a:hover,.summary-view .site-nav-group summary:hover,
+.summary-view .masthead-actions button:hover {background:#e2f8e530}
+#app.summary-view .workspace-heading {
+  background:#173735;border-color:#37594f;color:#f6faf4
+}
+#app.summary-view .workspace-heading h1 {color:#f6faf4}
+@media(max-width:850px){
+  .siska-brand-group,.siska-bnpb,.siska-brand-group .sekar-signature {gap:5px}
+  .siska-bnpb img {width:32px;height:32px}
+}
+@media(max-width:360px){
+  .summary-view .siska-brand-group .sekar-signature small {font-size:8px}
+  .summary-view .masthead-inner {padding-inline:8px}
+  .summary-view .masthead-actions {gap:3px}
+}
