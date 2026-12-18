@@ -33,13 +33,16 @@ try {
     const lkaMarker=page.locator('.lka-map-marker[title="LKA 1 · KPw '+office.name+'"]');
     await officeMarker.click();
     assert.equal(await points(),'1');
-    const markerBounds=await officeMarker.boundingBox();
-    await page.mouse.move(markerBounds.x+markerBounds.width+8,markerBounds.y+markerBounds.height/2);
+    const mapBounds=await page.locator('#map').boundingBox();
+    const moveOnMap=(x,y)=>page.locator('#map').dispatchEvent('mousemove',{
+      clientX:mapBounds.x+mapBounds.width*x,clientY:mapBounds.y+mapBounds.height*y,bubbles:true,
+    });
+    await moveOnMap(.4,.4);
     const preview=page.locator('.leaflet-measureLine-pane path[stroke-dasharray="5 6"]');
     await preview.waitFor({state:'attached'});
     const originalPath=await preview.getAttribute('d');
     await preview.evaluate(path=>{path.dataset.preview='original';});
-    await page.mouse.move(markerBounds.x+markerBounds.width+16,markerBounds.y+markerBounds.height/2+8);
+    await moveOnMap(.55,.55);
     await page.waitForFunction(original=>document.querySelector('[data-preview="original"]')?.getAttribute('d')!==original,originalPath);
     assert.equal(await preview.getAttribute('data-preview'),'original');
     await lkaMarker.click();
