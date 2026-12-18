@@ -100,7 +100,7 @@ test('simultaneous refresh requests reuse one feed load and duplicate story URLs
   };
   const load = createNewsLoader({fetcher, now: () => Date.parse('2026-11-18T05:00:00Z')});
   const [a, b] = await Promise.all([load(), load({force: true})]);
-  assert.equal(requests, NEWS_SOURCES.length * 3 + 3 + 2);
+  assert.equal(requests, NEWS_SOURCES.length * 3 + 3 + 2 + 3);
   assert.equal(a.items.length, NEWS_SOURCES.length);
   assert.deepEqual(a, b);
 });
@@ -206,4 +206,24 @@ test('official felt earthquakes keep the measured epicentre and surface in highl
   assert.equal(result.items.length, 1);
   assert.deepEqual(result.items[0].coords, [-0.76, 99.71]);
   assert.equal(selectHeadlines(result.items)[0].sourceId, 'bmkg');
+});
+
+test('publisher headlines require a photo and caption for a reported disaster', async () => {
+  const origin='https://www.antaranews.com';
+  const tagLinks=['banjir-rendam-rumah','banjir-terjang-desa','penghargaan-penanganan-banjir']
+    .map((slug,index)=>`<a href="${origin}/berita/${90+index}/${slug}">Baca</a>`).join('');
+  const story=(title,caption)=>`<meta property="og:title" content="${title}">
+    <meta property="article:published_time" content="2026-11-17T05:00:00Z">
+    <meta property="og:image" content="https://cdn.antaranews.com/foto.jpg">
+    <figcaption class="fig-caption">${caption}</figcaption>`;
+  const fetcher=async url=>{
+    if(url.startsWith(origin+'/tag/'))return new Response(tagLinks);
+    if(url.includes('/90/'))return new Response(story('Banjir rendam rumah warga','Banjir merendam rumah warga di Agam. ANTARA'));
+    if(url.includes('/91/'))return new Response(story('Banjir terjang desa','Foto arsip banjir dari tahun lalu.'));
+    assert(!url.includes('/92/'),'Coverage about awards should not be a candidate');
+    return new Response('',{status:503});
+  };
+  const load=createNewsLoader({fetcher,now:()=>Date.parse('2026-11-17T10:00:00Z')});
+  const {items}=await load();
+  assert.deepEqual(items.map(({title,imageVerified})=>[title,imageVerified]),[['Banjir rendam rumah warga',true]]);
 });

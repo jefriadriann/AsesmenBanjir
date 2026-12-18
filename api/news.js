@@ -1,6 +1,6 @@
 import {publisherPoint} from '../src/news-location.js';
 import {XMLParser, XMLValidator} from 'fast-xml-parser';
-import {BMKG_SOURCE, NEWS_SOURCES, NEWS_REFRESH_MS, NEWS_REFRESH_MINUTES, classifyIncident, comparePublicationDate} from '../src/news-data.js';
+import {BMKG_SOURCE, NEWS_SOURCES, NEWS_REFRESH_MS, NEWS_REFRESH_MINUTES, classifyIncident, classifyNews, comparePublicationDate} from '../src/news-data.js';
 
 const DIRECT_FEEDS = {
   antara: 'https://www.antaranews.com/rss/terkini.xml',
@@ -10,7 +10,7 @@ const DIRECT_FEEDS = {
 const IMAGE_HOSTS = ['antaranews.com', 'cnnindonesia.com', 'detik.com', 'detik.net.id', 'metrotvnews.com', 'reuters.com', 'reutersmedia.net', 'apnews.com', 'ap.org', 'kompas.com', 'kompas.id', 'kompas.tv', 'kompascloud.net', 'kompas.cloud', 'bbci.co.uk', 'bbc.com', 'bbc.co.uk', ...NEWS_SOURCES.map(source => source.domain)];
 const parser = new XMLParser({ignoreAttributes: false, processEntities: false});
 const text = value => typeof value === 'string' ? value : typeof value === 'number' ? String(value) : value?.['#text'] || '';
-const clean = value => text(value).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+const clean = value => text(value).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 export function safeUrl(value, hosts) {
   try {
     const url = new URL(value);
@@ -56,6 +56,52 @@ async function readFeed(fetcher, url, source, indexed) {
   if (!response.ok) throw Error('Feed unavailable');
   return parseNews(await response.text(), source, indexed);
 }
+const antara=NEWS_SOURCES.find(source=>source.id==='antara');
+const antaraOrigin='https://www.antaranews.com';
+const otherCoverage=/\b(?:penghargaan|apresiasi|simulasi|latihan|kilas balik|prakiraan|antisipasi|pencegahan)\b/i;
+const substitutePhoto=/\b(?:ilustrasi|arsip|dokumentasi lama|foto lama|simulasi|stock photo|file photo)\b/i;
+
+function articleMeta(html) {
+  const fields=new Map();
+  for (const [tag] of html.matchAll(/<meta\s+[^>]+>/gi)) {
+    const attrs=Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map(([,name,value])=>[name.toLowerCase(),value]));
+    if (attrs.property&&attrs.content) fields.set(attrs.property,clean(attrs.content));
+  }
+  return fields;
+}
+
+async function readPublisherIncidents(fetcher) {
+  const signal=AbortSignal.timeout(11000);
+  const read=async url=>{
+    const response=await fetcher(url,{signal,redirect:'error',headers:{Accept:'text/html'}});
+    if (!response.ok) throw Error('Halaman penerbit belum tersedia.');
+    return response.text();
+  };
+  const pages=await Promise.allSettled(['banjir','longsor','gempa'].map(async topic=>{
+    const html=await read(antaraOrigin+'/tag/'+topic);
+    const urls=[...new Set([...html.matchAll(/href="(https:\/\/www\.antaranews\.com\/berita\/\d+\/[a-z0-9-]+)"/gi)].map(match=>match[1]))];
+    return urls.filter(url=>{
+      const slug=url.split('/').at(-1).replaceAll('-',' ');
+      return !otherCoverage.test(slug)&&classifyIncident(slug);
+    }).slice(0,7);
+  }));
+  const urls=[...new Set(pages.flatMap(page=>page.status==='fulfilled'?page.value:[]))].slice(0,12);
+  const results=await Promise.allSettled(urls.map(async url=>{
+    const html=await read(url);
+    const meta=articleMeta(html);
+    const title=meta.get('og:title')||'';
+    const published=Date.parse(meta.get('article:published_time'));
+    const incident=classifyIncident(title,published,url);
+    const photoCaption=clean(html.match(/<figcaption\b[^>]*class="[^"]*\bfig-caption\b[^"]*"[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1]);
+    const image=safeUrl(meta.get('og:image'),[antara.domain]);
+    if (!incident||!Number.isFinite(published)||otherCoverage.test(title)||!image
+      || !photoCaption||substitutePhoto.test(photoCaption)||!classifyNews(photoCaption).length) return null;
+    return {title,url,source:antara.name,sourceId:antara.id,publishedAt:new Date(published).toISOString(),
+      image,imageVerified:true,summary:'',...incident,via:'Situs penerbit'};
+  }));
+  return results.flatMap(result=>result.status==='fulfilled'&&result.value?[result.value]:[]);
+}
+
 const earthquakeBase = 'https://data.bmkg.go.id/DataMKG/TEWS/';
 async function readEarthquakes(fetcher) {
   const read = async file => {
@@ -89,6 +135,7 @@ export function createNewsLoader({fetcher = fetch, now = Date.now} = {}) {
     if (!force && cached && now() < Date.parse(cached.nextRefreshAt)) return cached;
     if (pending) return pending;
     pending = (async () => {
+      const publisherPhotos=readPublisherIncidents(fetcher);
       const earthquakes = readEarthquakes(fetcher).catch(() => []);
       const results = await Promise.allSettled(NEWS_SOURCES.map(async source => {
         const indexed = ['hydro', 'geo', 'extreme'].map(group => readFeed(fetcher, indexedFeed(source, group), source, true));
@@ -98,18 +145,24 @@ export function createNewsLoader({fetcher = fetch, now = Date.now} = {}) {
         const items = feeds.flatMap(feed => feed.status === 'fulfilled' ? feed.value : []);
         return {source, items: [...new Map(items.map(item => [item.url, item])).values()]};
       }));
-      const official = await earthquakes;
+      const [official, verified]=await Promise.all([earthquakes,publisherPhotos]);
       const successful = results.filter(result => result.status === 'fulfilled');
-      if (!successful.length && !official.length) {
+      if (!successful.length && !official.length && !verified.length) {
         if (cached) return {...cached, stale: true, partial: true, sources: cached.sources.map(source => ({...source, status: 'unavailable'}))};
         throw Error('Sumber berita belum dapat dihubungi. Silakan coba lagi.');
       }
+      const verifiedSourceIds=new Set(verified.map(article=>article.sourceId));
       const sources = NEWS_SOURCES.map((source, index) => {
         const result = results[index];
-        return {...source, status: result.status === 'fulfilled' ? 'available' : 'unavailable', count: result.status === 'fulfilled' ? result.value.items.length : 0};
+        return {...source, status: result.status === 'fulfilled' || verifiedSourceIds.has(source.id) ? 'available' : 'unavailable', count: result.status === 'fulfilled' ? result.value.items.length : 0};
       });
       const retained = (cached?.items || []).filter(item => sources.some(source => source.id === item.sourceId && source.status === 'unavailable')).map(item => ({...item, stale: true}));
-      const fresh = [...official, ...successful.flatMap(result => result.value.items)];
+      const feedItems=successful.flatMap(result=>result.value.items);
+      const feedByUrl=new Map(feedItems.map(article=>[article.url,article]));
+      const fresh=[...verified.map(article=>{
+        const feedArticle=feedByUrl.get(article.url);
+        return feedArticle?{...feedArticle,...article,summary:feedArticle.summary}:article;
+      }),...official,...feedItems];
       const time = now();
       const urls = new Set(), headlines = new Set(), items = [];
       for (const item of [...fresh, ...retained]) {
@@ -122,7 +175,9 @@ export function createNewsLoader({fetcher = fetch, now = Date.now} = {}) {
         items.push(item);
       }
       items.sort(comparePublicationDate);
-      cached = {items: items.slice(0, 300), sources, fetchedAt: new Date(time).toISOString(),
+      const featured=items.filter(article=>article.imageVerified);
+      const others=items.filter(article=>!article.imageVerified).slice(0,300-featured.length);
+      cached = {items: [...featured,...others].sort(comparePublicationDate), sources, fetchedAt: new Date(time).toISOString(),
         nextRefreshAt: new Date(time + NEWS_REFRESH_MS).toISOString(), refreshIntervalMinutes: NEWS_REFRESH_MINUTES,
         partial: successful.length < NEWS_SOURCES.length, stale: false};
       return cached;

@@ -13,7 +13,7 @@ const stories = [
   ['Earthquake hits Japan', 'reuters', 'Reuters', 'earthquake'],
   ['Climate and drought response', 'ap', 'Associated Press', 'climate'],
   ['BMKG: hujan lebat', 'bbc', 'BBC', 'weather'],
-].map(([title, sourceId, source, topic], index) => ({title, sourceId, source, topics: [topic], url: `https://news.google.com/rss/articles/story${index}`, publishedAt: '2026-11-17T05:00:00Z', image: index<2?'https://www.antaranews.com/news-photo-'+index+'.svg':null, summary: '', via: index<2?'RSS':'Google News'}));
+].map(([title, sourceId, source, topic], index) => ({title, sourceId, source, topics: [topic], url: `https://news.google.com/rss/articles/story${index}`, publishedAt: '2026-11-17T05:00:00Z', imageVerified:index<2, image: index<2?'https://www.antaranews.com/news-photo-'+index+'.svg':null, summary: '', via: index<2?'RSS':'Google News'}));
 try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({viewport: {width, height: 900}});

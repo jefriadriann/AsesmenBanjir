@@ -41,7 +41,7 @@ const prevention = /\b(?:antisipasi|mengantisipasi|siapkan|menyiapkan|persiapan|
 const hypothetical = /\b(?:jika|apabila|andai|kemungkinan|diperkirakan|diprediksi|diprakirakan|berpotensi|bisa|dapat|akan|bakal)\s+(?:[\p{L}\d.,]+\s+){0,4}(?:terendam|terdampak|terisolasi|mengungsi|menewaskan|melanda|diterjang|tertimbun|putus|terjadi|longsor)\b/iu;
 const retrospective = /\b(?:kilas balik|napak tilas|setahun silam|setahun lalu|tahun silam|video lama|rekaman lama|arsip|simulasi|latihan evakuasi)\b/i;
 const impact = /\b(?:terendam|kebanjiran|terdampak|tertimbun|terisolasi|mengungsi|diungsikan|dievakuasi|meninggal|tewas|menewaskan|korban jiwa|displaced|displaces|evacuated|killed|flooded|inundated|(?:akses|jalan|jembatan)\s+(?:\w+\s+){0,2}(?:putus|tertutup|ambles|ambruk)|(?:rumah|bangunan)\s+(?:\w+\s+){0,2}(?:rusak|roboh|hanyut)|surut|pascabanjir|pascalongsor|tanggap darurat)\b/i;
-const occurrence = /\b(?:melanda|menerjang|diterjang|menggenangi|menghantam|meluap|ambruk|menimbun|menutup akses|terjadi|strikes|hits|sweeps)\b/i;
+const occurrence = /\b(?:melanda|dilanda|menerjang|diterjang|menggenangi|rendam|merendam|(?:titik|lokasi) (?:banjir|longsor)|menghantam|meluap|ambruk|menimbun|menutup akses|terjadi|strikes|hits|sweeps)\b/i;
 const eventHeadline = /^(?:update\s*[:–-]?\s*|berita\s+terkini\s*[:–-]?\s*)?(?:banjir|(?:tanah\s+)?longsor|floods?|landslides?)\s+\p{L}/iu;
 const largeImpact = /\b(?:tewas|meninggal|menewaskan|korban jiwa|tertimbun|terisolasi|mengungsi|diungsikan|pengungsian|displaces|displaced|killed|(?:akses|jalan|jembatan)\s+(?:\w+\s+){0,2}(?:putus|ambruk)|tanggap darurat|(?:ratusan|ribuan|\d{3,}(?:[.,]\d{3})*)\s+(?:rumah|warga|jiwa|keluarga|kk))\b/i;
 

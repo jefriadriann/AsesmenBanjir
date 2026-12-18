@@ -38,7 +38,15 @@ export function createNews({onUpdate = () => {}} = {}) {
       const image=new Image();
       image.referrerPolicy='no-referrer';
       image.src=url;
-      checkedImages.set(url,image.decode().then(()=>image.naturalWidth>=480 && image.naturalHeight>=200,()=>false));
+      let timer;
+      const deadline=new Promise(resolve=>{
+        timer=setTimeout(()=>{
+          image.removeAttribute('src');
+          resolve(false);
+        },6500);
+      });
+      const decoded=image.decode().then(()=>image.naturalWidth>=480&&image.naturalHeight>=200,()=>false);
+      checkedImages.set(url,Promise.race([decoded,deadline]).finally(()=>clearTimeout(timer)));
     }
     return Promise.resolve(checkedImages.get(url));
   }
@@ -62,17 +70,17 @@ export function createNews({onUpdate = () => {}} = {}) {
       host.querySelector('#news-latest-heading').classList.toggle('hidden',!rest.length);
     };
     const candidates=selectHeadlines(items.filter(article=>
-      article.image&&article.sourceId!=='bmkg'&&article.via!=='Google News'
+      article.image&&article.imageVerified&&!article.stale
     ),8);
     const ready=candidates.filter(article=>checkedImages.get(article.image)===true);
-    draw(ready.slice(0,3));
+    draw(selectHeadlines(ready));
     if (ready.length>=3||candidates.every(article=>typeof checkedImages.get(article.image)==='boolean')) return;
     Promise.all(candidates.map(async article=>{
       const valid=await checkSourceImage(article.image);
       checkedImages.set(article.image,valid);
       return valid?article:null;
     })).then(results=>{
-      if (revision===cardRevision&&!host.classList.contains('hidden')) draw(results.filter(Boolean).slice(0,3));
+      if (revision===cardRevision&&!host.classList.contains('hidden')) draw(selectHeadlines(results.filter(Boolean)));
     });
   }
   function render() {
