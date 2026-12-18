@@ -307,7 +307,7 @@
 .sekar-landscape-credits summary { width: fit-content; cursor: pointer; font-weight: 650; }
 .sekar-landscape-credits li { margin-bottom: 4px; }
 .sekar-landscape-credits a { text-decoration: underline; }
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   .sekar-hero-footer { justify-content: space-between; }
   .sekar-landscape-controls { margin-bottom: 16px; }
 }
@@ -332,7 +332,7 @@
 .sekar-destination p { margin:6px 0 0; color:#45645b; font-size:15px; line-height:1.55; }
 .sekar-masthead :is(button,a,summary):focus-visible,.site-landing a:focus-visible { outline: 2px solid #38a392; outline-offset: 3px; }
 
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   #app { --masthead-height: 62px; }
   .masthead-inner { grid-template-columns: 1fr auto; gap: 6px; }
   .masthead-actions #site-menu-toggle { display: flex; }
@@ -581,7 +581,7 @@
 .map-view .site-nav-group summary:hover,.map-view .site-navigation > a:hover,
 .map-view .masthead-actions button:hover {background:#e2f8e530}
 .map-view .site-nav-group[open] summary {background:#e2f8e530}
-@media(max-width:850px){.map-view .site-nav-group[open] summary {background:#e0eee6}}
+@media(max-width: 1100px){.map-view .site-nav-group[open] summary {background:#e0eee6}}
 
 .sekar-hero::before {
   content:'';
@@ -675,7 +675,7 @@
   background:#173735;border-color:#37594f;color:#f6faf4
 }
 #app.summary-view .workspace-heading h1 {color:#f6faf4}
-@media(max-width:850px){
+@media(max-width: 1100px){
   .siska-brand-group,.siska-bnpb,.siska-brand-group .sekar-signature {gap:5px}
   .siska-bnpb img {width:32px;height:32px}
 }
@@ -683,4 +683,7 @@
   .summary-view .siska-brand-group .sekar-signature small {font-size:8px}
   .summary-view .masthead-inner {padding-inline:8px}
   .summary-view .masthead-actions {gap:3px}
+}
+@media(max-width:360px){
+  #app.summary-view .masthead-actions > button {width:34px;min-width:0;padding-inline:0;justify-content:center}
 }
