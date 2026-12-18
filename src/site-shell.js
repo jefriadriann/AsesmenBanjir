@@ -23,8 +23,7 @@ export function siteMasthead(icon) {
         <details class="site-nav-group">
           <summary>Kesiapsiagaan ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
-            <a id="readiness-nav" href="#sarpras">${icon('shield-check')}<span>Kesiapan Sarpras</span></a>
-            <a id="simulation-nav" href="#simulasi">${icon('siren')}<span>Simulasi Bencana</span></a>
+            <a id="readiness-nav" href="#sarpras">${icon('shield-check')}<span>Sarpras &amp; Simulasi</span></a>
             <a id="juknis-nav" href="#juknis">${icon('book-open')}<span>Referensi Juknis</span></a>
           </div>
         </details>
@@ -43,8 +42,7 @@ export function siteMasthead(icon) {
 
 export function siteLanding({icon}) {
   const destinations = [
-    {href:'#sarpras', title:'Kesiapan Sarpras', image:'/brand/kesiapsiagaan/sarpras.webp', description:'Tinjau peralatan, kesiapan gedung, dan lokasi kerja alternatif per KPw.'},
-    {href:'#simulasi', title:'Simulasi Bencana', image:'/brand/kesiapsiagaan/simulasi.webp', description:'Lihat pelaksanaan simulasi dan status laporan ke DMR.'},
+    {href:'#sarpras', title:'Sarpras &amp; Simulasi', image:'/brand/kesiapsiagaan/sarpras.webp', description:'Tinjau peralatan, kesiapan gedung, dan lokasi kerja alternatif per KPw.'},
     {href:'#juknis', title:'Referensi Juknis', image:'/brand/kesiapsiagaan/juknis-banjir.webp', description:'Buka pedoman banjir, gempa dan tsunami, erupsi, serta kabut asap.'},
   ];
   return `<main id="beranda" class="site-landing" hidden>
@@ -70,9 +68,9 @@ export function siteLanding({icon}) {
         <p>Sistem Informasi Spasial dan Kesiapsiagaan</p></div>
       </header>
       <dl>
-        <div data-part="amber"><dt>Amber · kepala</dt><dd><strong>Kewaspadaan</strong>Lingkaran amber melambangkan orang yang memperhatikan peringatan dan mengenali risiko di sekitarnya.</dd></div>
-        <div data-part="navy"><dt>Biru navy · tubuh dan lengan</dt><dd><strong>Kesiapan bertindak</strong>Tubuh membentuk huruf S. Lengan terbuka menggambarkan kesiapan pegawai dan tim untuk saling membantu saat bencana.</dd></div>
-        <div data-part="teal"><dt>Hijau teal · peta</dt><dd><strong>Kesiapsiagaan berbasis lokasi</strong>Peta menjadi pijakan karena kondisi tiap kantor menentukan sarpras, lokasi kerja alternatif, dan skenario latihan yang perlu disiapkan.</dd></div>
+        <div><dt>Lingkaran kuning</dt><dd>Mengingatkan kita untuk peka terhadap peringatan dan risiko di sekitar kantor.</dd></div>
+        <div><dt>Sosok dengan tangan terbuka</dt><dd>Bentuk tubuhnya menyerupai huruf S. Tangan yang terbuka menggambarkan kesiapan untuk saling membantu saat bencana.</dd></div>
+        <div><dt>Peta hijau</dt><dd>Setiap kantor menghadapi risiko yang berbeda. Peta membantu menentukan perlengkapan, lokasi kerja alternatif, dan latihan yang dibutuhkan.</dd></div>
       </dl>
     </section>
     <section class="sekar-about" aria-labelledby="sekar-about-title">

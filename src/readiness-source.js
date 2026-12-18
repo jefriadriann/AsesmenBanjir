@@ -10,7 +10,7 @@ export function createReadiness({data, refreshIcons, onMap}) {
   const host = document.createElement('section');
   host.id = 'readiness-workspace';
   host.className = 'readiness-workspace hidden';
-  host.setAttribute('aria-label','Kesiapan Sarpras KPw');
+  host.setAttribute('aria-label','Sarpras & Simulasi KPw');
   document.querySelector('.app-main').append(host);
   let query = '', filter = 'all';
   const icon = name => `<i data-lucide="${name}"></i>`;
@@ -32,15 +32,15 @@ export function createReadiness({data, refreshIcons, onMap}) {
     if (office) {
       host.innerHTML = `<div class="survey-nav"><a href="#sarpras">← Semua KPw</a>
         <button type="button" data-office-map>${icon('map-pin')}Lihat di peta</button></div>
-        <header class="survey-office-hero">${landmarkLogo(office)}<div><p>Kesiapan Sarpras</p>
+        <header class="survey-office-hero">${landmarkLogo(office)}<div><p>Sarpras &amp; Simulasi</p>
         <h1>KPw ${esc(office.name)}</h1><span>${esc(office.city)} · ${esc(office.region)}</span></div></header>
         <div data-survey-results></div>`;
       mountSurveyResults(host.querySelector('[data-survey-results]'),office);
       host.querySelector('[data-office-map]').onclick = () => onMap(office.id);
     } else {
       host.innerHTML = `<header class="survey-landing-hero"><div><p>Survei KPwDN · Akhir 2026</p>
-        <h1>Kesiapan Sarpras</h1><span>Pantau peralatan, proteksi gedung, dan kesiapan penanganan bencana per kantor.</span>
-        <a href="#simulasi">Pantau Simulasi Bencana ↗</a></div><img src="/sarpras/pump.webp" alt="Pompa air portabel" width="360" height="240"></header>
+        <h1>Sarpras &amp; Simulasi</h1><span>Lihat kesiapan peralatan, pelaksanaan simulasi, dan laporan ke DMR per kantor.</span>
+        </div><img src="/sarpras/pump.webp" alt="Pompa air portabel" width="360" height="240"></header>
         ${surveyOverview()}
         <div class="survey-directory-toolbar"><h2>Direktori KPw</h2><div>
         <label>Cari kantor<input type="search" data-office-query placeholder="Nama KPw atau kota" value="${esc(query)}"></label>
@@ -61,7 +61,7 @@ export function createReadiness({data, refreshIcons, onMap}) {
     const result=surveyOfficeSummary(id);
     return `<div class="popup-readiness source-popup"><div><span>SARPRAS · SURVEI 2026</span><strong>${result.evidence?'Hasil tersedia':'Belum ada data'}</strong></div>
       ${result.evidence?`<p>${esc(result.caption)}</p>`:''}
-      <button class="popup-readiness-button" data-readiness-id="${id}">Lihat kesiapan sarpras ${icon('arrow-right')}</button></div>`;
+      <button class="popup-readiness-button" data-readiness-id="${id}">Lihat sarpras dan simulasi ${icon('arrow-right')}</button></div>`;
   }
   return {show,hide(){host.classList.add('hidden');},popupHtml};
 }

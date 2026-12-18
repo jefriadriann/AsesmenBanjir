@@ -1,7 +1,6 @@
 import simulationRecap from './kpw-simulation-recap.json';
 import published from './kpw-published-results.json';
 import questions from './kpw-survey.json';
-import {bankLogo} from './banks.js';
 import {simulationStatus} from './kpw-results-import.js';
 import './kpw-survey.css';
 
@@ -166,9 +165,11 @@ function networkEquipment(records) {
 
 export function surveyOverview() {
   const records = Object.values(readResults());
-  const simulated = Object.values(simulationRecap).filter(record => record.simulasi === 'Ya').length;
+  const recap = Object.values(simulationRecap);
+  const simulated = recap.filter(record => record.simulasi === 'Ya');
+  const reported = simulated.filter(record => record.dmr === 'Ada').length;
   return `<div class="survey-kpi-grid"><div><span>Survei yang diterima</span><strong>${records.length}</strong></div>
-    <div><span>Sudah simulasi</span><strong>${simulated}</strong></div>
+    <div><span>Sudah simulasi</span><strong>${simulated.length} dari ${recap.length}</strong><small>${reported} KPw sudah melapor ke DMR · ${recap.length-simulated.length} KPw belum ada data simulasi</small></div>
     <div><span>Belum ada hasil</span><strong>${46-records.length}</strong></div></div>
     ${networkEquipment(records)}`;
 }
@@ -280,82 +281,34 @@ function drillGallery(answers) {
     <div class="drill-grid">${cards.join('')}</div></section>`;
 }
 
-export function mountSurveyResults(host, office, {simulationOnly = false} = {}) {
+export function mountSurveyResults(host, office) {
   const record = readResults()[office.id];
   const recap = simulationRecap[office.id];
   const answers = simulationAnswers(office.id,record?.answers);
-  const hasDetails = record || (simulationOnly && recap);
-  const state = simulationStatus(answers);
-  const groups = simulationOnly ? sections.filter(([, first]) => first === 81) : sections;
   host.classList.add('survey-form');
   host.innerHTML = `<header><div><p class="survey-eyebrow">KPwDN · Posisi akhir 2026</p>
-    <h2>${simulationOnly ? 'Pelaksanaan simulasi' : 'Hasil survei kesiapan sarpras'}</h2></div></header>
-    <div class="survey-callout"><strong>${statusLabel(state)}</strong><a href="#${simulationOnly ? 'sarpras' : 'simulasi'}/${office.id}">
-      ${simulationOnly ? 'Buka hasil sarpras' : 'Buka status simulasi'} ↗</a></div>
-    ${!simulationOnly ? (record ? `<p>Sumber sarpras · ${escape(record.source)}</p>` : '<p>Hasil survei sarpras belum tersedia untuk KPw ini.</p>') : ''}
-    ${recap ? '<p>Sumber simulasi · Rekap KPw 2026</p>' : ''}
-    ${simulationOnly && recap ? `<p>PKT · ${recap.pkt || 'Belum ada data'}</p>` : ''}
-    ${record && !simulationOnly ? equipmentGallery(answers) : ''}
-    ${hasDetails && simulationOnly ? drillGallery(answers) : ''}
-    ${hasDetails ? `<div class="inventory-toolbar"><div><h3 class="survey-inventory-title">Rincian per kelompok</h3></div>
-      <label>${simulationOnly ? 'Cari rincian simulasi' : 'Cari sarpras'}<input type="search" data-inventory-search placeholder="${simulationOnly ? 'Jenis simulasi atau status DMR' : 'Dayung, genset, LKA, APAR…'}"></label>
-      <p data-inventory-message role="status" hidden></p></div>` : ''}
-    ${hasDetails ? groups.map(([label, first, last, image]) => {
-      const fields = questions.filter(question => !(recap && [83,84,85,87].includes(question.id)) && (question.id >= first && question.id <= last || first === 33 && [131,132].includes(question.id)));
+    <h2>Hasil survei sarpras dan simulasi</h2></div></header>
+    ${recap ? `<section class="survey-simulation" aria-label="Simulasi bencana">
+      <h3>Simulasi bencana</h3>
+      <dl>
+        <div><dt>PKT</dt><dd>${escape(recap.pkt || 'Belum ada data')}</dd></div>
+        <div><dt>Pelaksanaan</dt><dd>${statusLabel(simulationStatus(answers))}</dd></div>
+        <div><dt>Jenis simulasi</dt><dd>${escape(recap.jenis || 'Belum ada data')}</dd></div>
+        <div><dt>Laporan ke DMR</dt><dd>${escape(recap.dmr || 'Belum ada data')}</dd></div>
+      </dl>
+      ${drillGallery(answers)}
+    </section>` : ''}
+    ${record ? `<p>Sumber sarpras · ${escape(record.source)}</p>` : '<p>Hasil survei sarpras belum tersedia untuk KPw ini.</p>'}
+    ${record ? equipmentGallery(answers) : ''}
+    ${record ? `<div class="inventory-toolbar"><div><h3 class="survey-inventory-title">Rincian sarpras</h3></div>
+      <label>Cari sarpras<input type="search" data-inventory-search placeholder="Dayung, genset, LKA, APAR…"></label>
+      <p data-inventory-message role="status" hidden></p></div>
+    ${sections.map(([label, first, last, image]) => {
+      if (first === 81 && answers[88] == null) return '';
+      const fields = questions.filter(question => first === 81 ? question.id === 88 : (question.id >= first && question.id <= last) || (first === 33 && [131,132].includes(question.id)));
       const filled = fields.filter(({id}) => id === 2 || answers[id] != null).length;
-      return `<details class="survey-section" ${first === 81 ? 'open' : ''}><summary>${image ? photo(image, 'survey-section-photo') : ''}<span>${label}<small>${filled}/${fields.length} butir terisi</small></span></summary>
+      return `<details class="survey-section"><summary>${image ? photo(image, 'survey-section-photo') : ''}<span>${first === 81 ? 'Kesiapan pegawai' : label}<small>${filled}/${fields.length} butir terisi</small></span></summary>
         <div class="inventory-rows">${renderInventoryRows(fields, answers, record, office)}</div></details>`;
-    }).join('') : ''}`;
+    }).join('')}` : ''}`;
   bindInventorySearch(host);
-}
-
-export function createSimulationWorkspace(data) {
-  const offices = data.filter(office => office.type === 'kpw').sort((a, b) => a.name.localeCompare(b.name, 'id'));
-  const host = document.createElement('section');
-  host.id = 'simulation-workspace';
-  host.className = 'readiness-workspace simulation-workspace hidden';
-  document.querySelector('.app-main').append(host);
-  let filter = '';
-  function show(id) {
-    host.classList.remove('hidden');
-    const office = offices.find(item => item.id === id);
-    if (office) {
-      host.innerHTML = `<a class="survey-back" href="#simulasi">← Semua KPw</a><h1>${bankLogo(office)} ${escape(office.name)}</h1><div data-simulation-results></div>`;
-      mountSurveyResults(host.querySelector('[data-simulation-results]'), office, {simulationOnly:true});
-    } else {
-      const results = readResults();
-      const answers = office => simulationAnswers(office.id,results[office.id]?.answers);
-      const status = office => simulationStatus(answers(office));
-      const statuses = ['Sudah','Belum',''];
-      const completed = offices.filter(office => status(office) === 'Sudah');
-      const reporting = [
-        ['ada', 'Ada laporan'],
-        ['tidak ada', 'Tidak ada laporan'],
-      ];
-      const reportStatuses = completed.map(office => String(answers(office)[86] ?? '')
-        .trim().toLowerCase().replace(/[.!]+$/, ''));
-      const counts = reporting.map(([key,label]) => ({label,count:reportStatuses.filter(value => value === key).length}));
-      const unknownReports = completed.length - counts.reduce((sum, item) => sum + item.count, 0);
-      const breakdown = `<p class="simulation-reporting-label" id="simulation-reporting-label">Pelaporan ke DMR</p>
-      <ul class="simulation-reporting" aria-labelledby="simulation-reporting-label">
-        ${counts.map(({label,count}) => `<li><span>${label}</span><b>${count}</b></li>`).join('')}
-      </ul>${unknownReports ? `<small class="simulation-reporting-unknown">${unknownReports} KPw belum mengisi status DMR</small>` : ''}`;
-
-      const visible = offices.filter(office => !filter || (status(office) || 'unknown') === filter);
-      host.innerHTML = `<header class="survey-landing-hero simulation-landing"><div><p>Survei KPwDN · Akhir 2026</p><h1>Simulasi Bencana</h1>
-        <a href="#sarpras">Lihat Kesiapan Sarpras ↗</a></div></header>
-        <div class="simulation-metrics">${statuses.map(s => `<div><span>${statusLabel(s)}</span><strong>${offices.filter(o => status(o) === s).length}</strong>${s === 'Sudah' ? breakdown : ''}</div>`).join('')}</div>
-
-        <label class="survey-filter">Status simulasi <select data-sim-filter>
-        ${[['','Semua KPw'],['Sudah','Sudah simulasi'],['Belum','Belum simulasi'],['unknown','Belum ada data']].map(([v,s]) => `<option value="${v}" ${v === filter ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
-        <div class="simulation-list">${visible.map(o => `<a href="#simulasi/${o.id}"><div class="simulation-office-heading">${bankLogo(o)}<span><strong>${escape(o.name)}</strong><small>${escape(o.city)}</small></span></div><b class="simulation-office-status" data-state="${status(o)}">${statusLabel(status(o))}<small>DMR · ${escape(answers(o)[86] || 'Belum ada data')}</small></b></a>`).join('') || '<p>Tidak ada KPw dengan status ini.</p>'}</div>`;
-      host.querySelector('[data-sim-filter]').onchange = event => {
-        filter = event.target.value;
-        show();
-        host.querySelector('[data-sim-filter]').focus();
-      };
-    }
-    host.scrollTop = 0;
-  }
-  return {show, hide() { host.classList.add('hidden'); }};
 }

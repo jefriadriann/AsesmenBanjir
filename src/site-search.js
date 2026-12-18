@@ -6,8 +6,7 @@ const pages = [
   ['Lokasi Kerja Alternatif','peta/lka','Direktori LKA dan status koordinat'],
   ['Ringkasan Pantauan X BNPB','ringkasan','Peringatan dan kondisi bencana'],
   ['Berita Bencana','berita','Kejadian dan berita kebencanaan'],
-  ['Kesiapan Sarpras','sarpras','Peralatan dan kesiapan gedung per KPw'],
-  ['Simulasi Bencana','simulasi','Pelaksanaan dan pelaporan ke DMR'],
+  ['Sarpras & Simulasi','sarpras','Peralatan dan kesiapan gedung per KPw'],
   ['Referensi Juknis','juknis','Petunjuk teknis penanggulangan bencana'],
   ['Beranda','beranda','Tentang SISKA'],
 ];

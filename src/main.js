@@ -10,7 +10,7 @@ import {jakartaOfficeReferences} from './central-office.js';
 import {createDirectory} from './directory.js';
 import {mountInarisk} from './inarisk.js';
 import {hasSibolgaExport,mountSibolgaPreview} from './qgis-preview.js';
-import {createSimulationWorkspace,surveyOfficeSummary} from './kpw-survey.js';
+import {surveyOfficeSummary} from './kpw-survey.js';
 import {createReadiness} from './readiness-source.js';
 import {locationCoords,isVerified} from './distance.js';
 import {bankLogo,bankBrand} from './banks.js';
@@ -447,7 +447,6 @@ function showFamily(id){directoryParentId=id;directory.setParent(id);query='';do
 const directory=createDirectory({data,icon:i,escape:esc,coordinateLabel,onFamily:showFamily,onLocation:openDetail,onMap:()=>{setPanel(false);updateViewForRows();},onReadiness:id=>{location.hash='sarpras/'+id;},onClose:()=>setPanel(false)});
 document.querySelector('#directory-filter-toggle').onclick=()=>{const hidden=document.querySelector('#directory-advanced').classList.toggle('hidden');document.querySelector('#directory-filter-toggle').setAttribute('aria-expanded',String(!hidden));};
 const readiness=createReadiness({data,refreshIcons,onMap:id=>{location.hash=id?'peta/'+id:'peta';}});
-const simulation=createSimulationWorkspace(data);
 const news = createNews({onUpdate: snapshot => watch.update(snapshot)});
 const watch = mountNewsWatch({
   map, locations: data, readiness: surveyOfficeSummary,
@@ -459,22 +458,22 @@ function applyWorkspace(){
  toggleDistance(false);
  closeLkaPanel();
  closeSiteNavigation();
+ if(/^#simulasi(?:\/|$)/.test(location.hash)) history.replaceState(history.state,'',location.hash.replace(/^#simulasi/,'#sarpras'));
  const [view,id,subsection]=location.hash.slice(1).split('/');
- const isReadiness=view==='sarpras', isNews=view==='berita', isSummary=view==='ringkasan', isSimulation=view==='simulasi';
+ const isReadiness=view==='sarpras', isNews=view==='berita', isSummary=view==='ringkasan';
  const isJuknis=view==='juknis', isHome=!view||view==='beranda';
- const isMap=!(isReadiness||isNews||isSummary||isSimulation||isJuknis||isHome);
+ const isMap=!(isReadiness||isNews||isSummary||isJuknis||isHome);
  document.querySelector('#app').classList.toggle('home-view',isHome);
  const home=document.querySelector('#beranda');
  home.hidden=!isHome;
  if(isHome)home.scrollTop=0;
- document.querySelector('.workspace-heading').hidden=isHome||isMap||isNews||isReadiness||isSimulation;
+ document.querySelector('.workspace-heading').hidden=isHome||isMap||isNews||isReadiness;
  showJuknis(isJuknis);
- for(const [nav,active] of [['home',isHome],['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['simulation',isSimulation],['juknis',isJuknis]]){
+ for(const [nav,active] of [['home',isHome],['map',isMap],['news',isNews],['readiness',isReadiness],['summary',isSummary],['juknis',isJuknis]]){
   const link=document.querySelector('#'+nav+'-nav');
   link.classList.toggle('active',active);
   link.setAttribute('aria-current',active?'page':'false');
  }
- if(isSimulation)simulation.show(id);else simulation.hide();
  watch.setVisible(isMap);
  if(isNews)news.show();else news.hide();
  document.querySelector('#peta').classList.toggle('hidden',!isMap);
@@ -485,7 +484,7 @@ function applyWorkspace(){
  document.querySelector('#app').classList.toggle('map-view',isMap);
  document.querySelector('#app').classList.toggle('summary-view',isSummary);
  document.querySelector('.siska-bnpb').hidden=!isSummary;
- document.querySelector('.map-title h1').textContent=isJuknis?'Referensi Juknis':isSummary?'Ringkasan Pantauan X BNPB':isNews?'Berita kebencanaan':isReadiness?'Kesiapan Sarpras':isSimulation?'Simulasi Bencana':'Peta Risiko Bencana';
+ document.querySelector('.map-title h1').textContent=isJuknis?'Referensi Juknis':isSummary?'Ringkasan Pantauan X BNPB':isNews?'Berita kebencanaan':isReadiness?'Sarpras & Simulasi':'Peta Risiko Bencana';
  document.querySelector('.title-tag').innerHTML=i('globe')+'Indonesia';
  if(!isMap){
   map.closePopup();

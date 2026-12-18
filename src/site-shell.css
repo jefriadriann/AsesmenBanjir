@@ -650,11 +650,8 @@
 .siska-identity h2 {margin:0;font:780 clamp(23px,3vw,36px)/1.2 var(--font-heading)}
 .siska-identity p {margin:.4em 0 0;font-size:clamp(14px,2vw,18px)}
 .siska-identity dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
-.siska-identity dl div {border-top:4px solid var(--part);background:#fff;border-radius:10px;padding:18px;line-height:1.55}
-.siska-identity [data-part="amber"] {--part:#e99b23}
-.siska-identity [data-part="navy"] {--part:#102a43}
-.siska-identity [data-part="teal"] {--part:#08796f}
-.siska-identity dt {font-size:12px;color:#536674}
+.siska-identity dl div {border:1px solid #d8e0da;background:#fbfcf8;border-radius:10px;padding:18px;line-height:1.55}
+.siska-identity dt {font-size:16px;font-weight:700;margin-bottom:6px}
 .siska-identity dd {margin:0;font-size:14px}
 .siska-identity strong {display:block;margin:5px 0;font-size:16px}
 @media(max-width:720px){.siska-identity dl{grid-template-columns:1fr}}
