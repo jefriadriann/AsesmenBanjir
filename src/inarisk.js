@@ -24,12 +24,12 @@ export function mountInarisk({map,bounds,refreshIcons,onOpen}){
  const weatherPane=map.createPane('monevWeather');
  weatherPane.style.zIndex='507';
  weatherPane.style.pointerEvents='none';
- const button=document.createElement('button');button.id='inarisk-toggle';button.setAttribute('aria-label','Kajian banjir InaRISK');button.innerHTML='<i data-lucide="layers"></i><span>Kajian banjir InaRISK</span>';button.setAttribute('aria-expanded','false');button.setAttribute('aria-pressed','false');document.querySelector('#risk-layer-buttons').append(button);
+ const button=document.createElement('button');button.id='inarisk-toggle';button.setAttribute('aria-label','Kajian banjir InaRISK');button.innerHTML='<img class="monev-preview" src="/monev-previews/inarisk-banjir.webp" width="40" height="34" alt=""><span>Kajian banjir InaRISK</span>';button.setAttribute('aria-expanded','false');button.setAttribute('aria-pressed','false');document.querySelector('#risk-layer-buttons').append(button);
  const copernicusButton=document.createElement('button');
  copernicusButton.id='jrc-flood-toggle';
  copernicusButton.type='button';
  copernicusButton.setAttribute('aria-pressed','false');
- copernicusButton.innerHTML='<i data-lucide="waves"></i><span>Banjir sungai · Copernicus</span>';
+ copernicusButton.innerHTML='<img class="monev-preview" src="/monev-previews/copernicus.webp" width="40" height="34" alt=""><span>Banjir sungai · Copernicus</span>';
  document.querySelector('#risk-layer-buttons').append(copernicusButton);
  const monevLayers = new Map();
  const panel=document.createElement('section');panel.className='inarisk-panel hidden';panel.setAttribute('aria-label','Kajian banjir');panel.innerHTML=`<div class="inarisk-head"><h2 id="inarisk-title">Kajian banjir</h2><button id="inarisk-close" aria-label="Tutup pengaturan banjir"><i data-lucide="x"></i></button></div><div data-inarisk-flood><label class="inarisk-check"><input type="checkbox" id="inarisk-visible">Tampilkan kajian banjir</label><div id="inarisk-status" role="status">Aktifkan kajian banjir untuk melihatnya di peta.</div><details id="inarisk-connection" class="hidden"><summary>Detail koneksi</summary><p id="inarisk-connection-error"></p><a href="/api/inarisk?mode=catalog" target="_blank" rel="noopener noreferrer">Periksa respons katalog ↗</a></details><div id="inarisk-controls"><label class="inarisk-service-label">Sumber dan jenis kajian<select id="inarisk-service"><option value="${defaultFlood}">Bahaya banjir · BNPB InaRISK</option><option value="${copernicus.service}">${copernicus.kind}</option></select></label><label class="inarisk-opacity-label">Opasitas warna<span id="inarisk-opacity-value">100%</span><input type="range" id="inarisk-opacity" min="0" max="100" value="100" aria-label="Opasitas lapisan banjir"></label><div id="inarisk-legend"></div><div id="inarisk-summary"></div><div id="inarisk-metadata"></div></div><button id="inarisk-retry">Perbarui lapisan</button><a href="https://inarisk.bnpb.go.id/" target="_blank" rel="noopener noreferrer" class="inarisk-source-link">Buka InaRISK BNPB <i data-lucide="arrow-up-right"></i></a><details id="inarisk-discharge"><summary>Prakiraan debit sungai · GloFAS</summary><p>Data model dalam m³/detik. Geser peta ke sungai yang ingin dicek, lalu baca nilai sel model terdekat.</p><button id="inarisk-discharge-read" type="button">Baca debit di tengah peta</button><div id="inarisk-discharge-result" role="status"></div></details><p><a href="https://inarisk.bnpb.go.id/dashboard-monev-bencana/" target="_blank" rel="noopener noreferrer">Dashboard dan simulasi resmi BNPB ↗</a></p></div>`;frame.append(panel);
@@ -225,8 +225,9 @@ export function mountInarisk({map,bounds,refreshIcons,onOpen}){
    preview.height = 54;
    preview.loading = 'lazy';
    preview.decoding = 'async';
-   if (service.name!=='nowcasting'&&Object.hasOwn(monevSnapshots.layers,service.name)) preview.src = '/monev-previews/'+service.name+'.webp?v=2';
-   else preview.hidden = true;
+   const hasPreview=service.name==='nowcasting'||Object.hasOwn(monevSnapshots.layers,service.name);
+   preview.addEventListener('error',()=>{preview.src='/monev-previews/peta.svg';},{once:true});
+   preview.src=hasPreview?'/monev-previews/'+service.name+'.webp?v=2':'/monev-previews/peta.svg';
    const name = document.createElement('span');
    name.className = 'monev-name';
    name.textContent = service.kind;

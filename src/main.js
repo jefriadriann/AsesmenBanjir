@@ -66,7 +66,7 @@ document.querySelector('.app-main').insertAdjacentHTML('beforeend',`
   <details class="console-menu"><summary>${i('layers')}<span>Lapisan risiko</span>${i('chevron-down')}</summary>
    <div class="console-sheet risk-sheet">
     <div id="risk-layer-buttons" aria-label="Lapisan risiko">
-    <button id="volcano-map-toggle" type="button" aria-pressed="false">${i('mountain')}<span>Gunung api · MAGMA</span></button>
+    <button id="volcano-map-toggle" type="button" aria-pressed="false"><img class="monev-preview" src="/news/volcano.webp" width="40" height="34" alt=""><span>Gunung api · MAGMA</span></button>
     </div>
    </div>
   </details>
