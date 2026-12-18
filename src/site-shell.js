@@ -49,7 +49,6 @@ export function siteLanding({icon}) {
     <section class="sekar-hero" aria-labelledby="landing-title">
       ${landscapeBackground()}
       <div class="sekar-hero-content">
-        <p class="sekar-hero-context">SISKA <span>·</span> Bank Indonesia</p>
         <h1 id="landing-title">Kenali risiko.<br><em>Siapkan respons.</em></h1>
         <p>Tinjau risiko bencana di sekitar kantor Bank Indonesia, ikuti peringatan resmi, dan periksa kesiapan fasilitas serta lokasi kerja alternatif di tiap wilayah.</p>
         <div class="sekar-hero-actions">

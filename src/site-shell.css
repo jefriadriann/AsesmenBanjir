@@ -218,8 +218,6 @@
 }
 
 .sekar-hero-content { max-width: 780px; margin: 0 0 clamp(28px, 6vh, 60px); }
-.sekar-hero-context { color: #ead0a2; font-weight: 750; font-size: 13px; letter-spacing: .09em; text-transform: uppercase; }
-.sekar-hero-context span {margin-inline: 5px}
 .sekar-hero h1 em {color:#ffe2b2;font-style:normal}
 .sekar-hero h1 {
   margin: 14px 0 19px;
@@ -228,7 +226,7 @@
   text-wrap: balance;
 }
 
-.sekar-hero-content > p:not(.sekar-hero-context) {
+.sekar-hero-content > p {
   max-width: 52ch;
   color: #e1eee6;
   font-size: clamp(16px, 1.45vw, 20px);
