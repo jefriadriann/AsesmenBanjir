@@ -2,7 +2,6 @@ import L from 'leaflet';
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import './disaster-center.css';
-import {mountWebgisSummary} from './webgis-summary.js';
 import {loadBmkgAlerts} from './bmkg-weather.js';
 
 const bnpb = 'https://inarisk.bnpb.go.id/webgis-bi/';
@@ -65,7 +64,39 @@ export function mountDisasterCenter({map,offices,trigger}) {
  summary.id='monitoring-summary';
  summary.hidden=true;
  document.querySelector('.app-main').append(summary);
- const dashboard=mountWebgisSummary(summary,offices,refresh);
+ const summaryStatus=node('p','Memuat ringkasan pantauan…');
+ summaryStatus.setAttribute('role','status');
+ summaryStatus.className='summary-load-status';
+ const summaryRetry=node('button','Coba lagi');
+ summaryRetry.type='button';
+ summaryRetry.hidden=true;
+ summaryStatus.append(summaryRetry);
+ summary.append(summaryStatus);
+ let dashboard, loadingSummary;
+
+ function setSummaryVisible(visible) {
+  summary.hidden=!visible;
+  if (!visible||loadingSummary) return;
+  summaryStatus.firstChild.textContent='Memuat ringkasan pantauan…';
+  summaryRetry.hidden=true;
+  loadingSummary=import('./webgis-summary.js').then(({mountWebgisSummary})=>{
+   dashboard=mountWebgisSummary(summary,offices,refresh);
+   summary.querySelector('[data-view-alerts]').onclick=()=>{
+    severityFilter.value='';
+    activeFilter.checked=false;
+    officeFilter.checked=false;
+    dialog.querySelector('[data-tab=alerts]').click();
+    open();
+   };
+   updateStatus();
+  }).catch(()=>{
+   loadingSummary=null;
+   summary.replaceChildren(summaryStatus);
+   summaryStatus.firstChild.textContent='Ringkasan belum dapat dimuat. ';
+   summaryRetry.hidden=false;
+  });
+ }
+ summaryRetry.onclick=()=>setSummaryVisible(true);
  const notice=document.createElement('aside');
  notice.className='disaster-notice';
  notice.hidden=true;
@@ -81,14 +112,20 @@ export function mountDisasterCenter({map,offices,trigger}) {
  const pane=map.createPane('bmkgAlerts');
  pane.style.zIndex='505';
  pane.style.pointerEvents='none';
- let snapshot, selected, busy=false, failed=false;
+ let snapshot, selected, busy=false, failed=false, monitoring=false, lastAttempt=0;
  const seen=new Set();
 
- function open() { notice.hidden=true; if(!dialog.open)dialog.showModal(); }
- function render() {
+ function open() {
+  notice.hidden=true;
+  if (dialog.open) return;
+  dialog.showModal();
+  renderResults();
+  if (!snapshot||Date.now()-lastAttempt>=interval)refresh();
+ }
+ function updateStatus() {
   const now=Date.now();
   const active=(snapshot?.items||[]).filter(item=>item.start<=now&&now<item.end);
-  dashboard.setAlerts(snapshot?active:null,failed||snapshot?.incomplete);
+  dashboard?.setAlerts(snapshot?active:null,failed||snapshot?.incomplete);
   count.textContent=active.length||'';
   count.hidden=!active.length;
   trigger.setAttribute('aria-label',active.length?`Pusat pantauan, ${active.length} peringatan BMKG aktif`:'Pusat pantauan bencana');
@@ -108,6 +145,9 @@ export function mountDisasterCenter({map,offices,trigger}) {
    notice.hidden=false;
   }
   if (!active.some(item=>item.rank>=3)) notice.hidden=true;
+ }
+ function renderResults() {
+  const now=Date.now();
   const current=(snapshot?.items||[]).filter(item=>now<item.end);
   const officeMatches=new Map(current.map(item=>[item.id,offices.filter(office=>Array.isArray(office.coords)&&item.polygons.some(polygon=>inPolygon(office.coords,polygon)))]));
   results.replaceChildren();
@@ -145,6 +185,7 @@ export function mountDisasterCenter({map,offices,trigger}) {
 
  async function refresh() {
   if(busy)return;
+  lastAttempt=Date.now();
   busy=true;
   const button=dialog.querySelector('[data-refresh]');
   button.disabled=true;
@@ -152,36 +193,38 @@ export function mountDisasterCenter({map,offices,trigger}) {
    snapshot=await loadBmkgAlerts();
    failed=false;
   } catch {failed=true;}
-  finally {busy=false;button.disabled=false;render();}
+  finally {busy=false;button.disabled=false;updateStatus();if(dialog.open)renderResults();}
  }
 
  trigger.onclick=open;
- summary.querySelector('[data-view-alerts]').onclick=()=>{
-  severityFilter.value='';
-  activeFilter.checked=false;
-  officeFilter.checked=false;
-  dialog.querySelector('[data-tab=alerts]').click();
-  render();
-  open();
- };
  dialog.querySelector('[data-close]').onclick=()=>dialog.close();
  dialog.querySelector('[data-refresh]').onclick=refresh;
  dialog.querySelector('[data-clear]').onclick=()=>{selected=null;layer.clearLayers();};
  notice.querySelector('[data-open]').onclick=open;
  notice.querySelector('[data-dismiss]').onclick=()=>{notice.hidden=true;};
- officeFilter.onchange=render;
- severityFilter.onchange=render;
- activeFilter.onchange=render;
+ officeFilter.onchange=renderResults;
+ severityFilter.onchange=renderResults;
+ activeFilter.onchange=renderResults;
  dialog.querySelector('[data-summary-link]').onclick=()=>dialog.close();
  for (const tab of dialog.querySelectorAll('[data-tab]')) tab.onclick=()=>{
   for (const button of dialog.querySelectorAll('[data-tab]')) button.setAttribute('aria-pressed',String(button===tab));
   for (const section of dialog.querySelectorAll('[data-view]')) section.hidden=section.dataset.view!==tab.dataset.tab;
  };
  const interval=120000;
- render();
- refresh();
- setInterval(()=>{if(!document.hidden)refresh();},interval);
+ updateStatus();
+ setInterval(()=>{
+  if (!document.hidden&&(monitoring||dialog.open)) refresh();
+ },interval);
  document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden){render();if(!snapshot||Date.now()-Date.parse(snapshot.checkedAt)>interval)refresh();}
+  if(document.hidden)return;
+  updateStatus();
+  if ((monitoring||dialog.open)&&Date.now()-lastAttempt>=interval)refresh();
  });
+ return {
+  setSummaryVisible,
+  setMonitoring(active) {
+   monitoring=active;
+   if (active&&Date.now()-lastAttempt>=interval)refresh();
+  },
+ };
 }

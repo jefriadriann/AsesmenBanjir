@@ -76,3 +76,14 @@
 .news-workspace #news-more {background:#edf6fd;border-color:#c5dced;color:#214e71}
 .news-workspace #news-more:hover {background:#dceefa}
 .news-workspace .news-mobile {background:#edf6fd;color:#214e71;border-color:#c5dced}
+
+.news-heading h1,.news-section-heading h2,.news-latest-heading,.news-copy h2 {
+  font-family:var(--font-heading);
+  letter-spacing:-.025em;
+}
+.news-heading h1 {font-size:clamp(29px, 4.4vw, 50px);line-height:1.12}
+.news-heading p {max-width:63ch;font-size:15px;line-height:1.55}
+.news-copy h2 {line-height:1.4}
+.news-workspace :is(.news-schedule,.news-tools label) {font-size:14px}
+.news-workspace :is(.news-schedule small,.news-copy footer,.news-tags span) {font-size:12px}
+.news-workspace input[type=search] {font-size:16px}

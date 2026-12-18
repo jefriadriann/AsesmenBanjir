@@ -56,7 +56,7 @@ export function mountLandscapeCarousel(hero) {
   const unavailable=new Set();
   let active=0;
   let requestId=0;
-  let timer;
+  let timer, changeTimer, releaseTimer;
   let visible=false;
   let playing=!motion.matches;
 
@@ -78,18 +78,32 @@ export function mountLandscapeCarousel(hero) {
     return pending.get(index);
   }
 
+  function releaseUnused() {
+    clearTimeout(releaseTimer);
+    for (const [index] of pending) {
+      if (index===active) continue;
+      images[index].classList.remove('is-outgoing');
+      images[index].removeAttribute('srcset');
+      images[index].removeAttribute('src');
+      pending.delete(index);
+    }
+  }
+
   function schedule() {
     clearTimeout(timer);
+    clearTimeout(changeTimer);
     if (!playing || !visible || document.hidden) return;
     const next=buttons.map((_,offset)=>(active+offset+1)%images.length)
       .find(index=>index!==active&&!unavailable.has(index));
     if (next===undefined) return;
-    load(next);
-    timer=setTimeout(()=>show(next,true),interval);
+    timer=setTimeout(()=>{load(next);},1600);
+    changeTimer=setTimeout(()=>show(next,true),interval);
   }
 
   async function show(index,automatic=false) {
     clearTimeout(timer);
+    clearTimeout(changeTimer);
+    clearTimeout(releaseTimer);
     const request=++requestId;
     const ready=await load(index);
     if(request!==requestId) return;
@@ -104,6 +118,9 @@ export function mountLandscapeCarousel(hero) {
       region.textContent=landscapes[index].region;
       active=index;
     }
+    // Keep the outgoing image only for the duration of the crossfade.
+    if (motion.matches) releaseUnused();
+    else releaseTimer=setTimeout(releaseUnused,1200);
     schedule();
   }
 
@@ -125,7 +142,7 @@ export function mountLandscapeCarousel(hero) {
   new IntersectionObserver(([entry])=>{
     visible=entry.intersectionRatio>=.15;
     if(visible)load(active).then(schedule);
-    else clearTimeout(timer);
+    else {clearTimeout(timer);clearTimeout(changeTimer);}
   },{threshold:.15}).observe(hero);
   setPlaying(playing);
 }

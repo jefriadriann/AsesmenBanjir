@@ -15,7 +15,6 @@ const normalized = text => text.toLocaleLowerCase('id').normalize('NFKD')
   .replace(/\p{Diacritic}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
 export function mountSiteSearch(locations, icon, onCurrentRoute) {
-  const button=document.querySelector('#site-search-trigger');
   const dialog=document.createElement('dialog');
   dialog.id='site-search-dialog';
   dialog.className='site-search-dialog';
@@ -87,7 +86,6 @@ export function mountSiteSearch(locations, icon, onCurrentRoute) {
     draw();
     dialog.showModal();
   }
-  button.addEventListener('click',open);
   dialog.querySelector('[data-site-search-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{
     const link=event.target.closest('.site-search-results a');
@@ -99,15 +97,15 @@ export function mountSiteSearch(locations, icon, onCurrentRoute) {
     }
   });
   input.addEventListener('input',draw);
+  dialog.addEventListener('keydown',event=>{
+    if(event.key!=='Escape') return;
+    event.preventDefault();
+    dialog.close();
+  });
   input.addEventListener('keydown',event=>{
     if(event.key!=='Enter') return;
     event.preventDefault();
     results.querySelector('a')?.click();
   });
-  document.addEventListener('keydown',event=>{
-    if(!(event.ctrlKey||event.metaKey)||event.key.toLowerCase()!=='k')return;
-    if(document.querySelector('dialog[open]:not(#site-search-dialog)'))return;
-    event.preventDefault();
-    open();
-  });
+  return open;
 }

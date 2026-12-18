@@ -14,10 +14,11 @@ try {
   return route.fulfill({contentType:'image/png',body:png});
  });
  await page.route('**/api/slope?mode=config',route=>route.fulfill({json:{available:false,state:'missing_variable'}}));
- await page.goto(process.env.BASE_URL||'http://localhost:3053');
+ await page.goto(new URL('#peta',process.env.BASE_URL||'http://localhost:3053').href);
  const map=page.locator('#map');
  await page.locator('.map-frame.is-satellite').waitFor();
  await map.locator('.leaflet-tile-loaded[src*="World_Imagery"]').first().waitFor({state:'attached'});
+ await page.locator('.console-tools > summary').click();
  await page.locator('#layers').click();
  await page.locator('[data-basemap="street"]').click();
  await page.locator('.map-frame.is-street').waitFor();

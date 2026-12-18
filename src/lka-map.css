@@ -1,11 +1,6 @@
-#app {
-  --lka-mapped: #9d6db5;
-  --lka-pending: #c68b42;
-  --lka-none: #8b9d91;
-}
-[data-status=mapped],[data-lka-status=mapped] {--lka-status:var(--lka-mapped)}
-[data-status=pending],[data-lka-status=pending] {--lka-status:var(--lka-pending)}
-[data-status=none],[data-lka-status=none] {--lka-status:var(--lka-none)}
+[data-lka-status=mapped] {--lka-status:var(--lka-mapped)}
+[data-lka-status=pending] {--lka-status:var(--lka-pending)}
+[data-lka-status=none] {--lka-status:var(--lka-none)}
 
 .map-active #lka-map-panel {
   width:min(420px,calc(100% - 24px));

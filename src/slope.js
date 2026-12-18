@@ -15,10 +15,17 @@ export function mountSlope({map,bounds,refreshIcons,onOpen}){
   button.classList.toggle('active',value);
   button.setAttribute('aria-pressed',String(value));
  };
- const sourceReady=fetch('/slope-source.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(s=>{
-  source=s;
-  legend.innerHTML=s.legend.map(item=>`<div><b style="background:${escape(item.color)}"></b><span>${escape(item.label)}</span></div>`).join('');
- }).catch(()=>write('Keterangan sumber belum dapat dimuat.',true));
+ let sourceRequest;
+ function loadSource(){
+  sourceRequest ??= fetch('/slope-source.json',{signal:AbortSignal.timeout(12000)})
+   .then(response=>{if(!response.ok)throw Error();return response.json();})
+   .then(metadata=>{
+    source=metadata;
+    legend.innerHTML=source.legend.map(item=>`<div><b style="background:${escape(item.color)}"></b><span>${escape(item.label)}</span></div>`).join('');
+   })
+   .catch(error=>{sourceRequest=null;throw error;});
+  return sourceRequest;
+ }
 
  function showSource(fallback){
   sourcePanel.innerHTML=fallback
@@ -72,8 +79,10 @@ export function mountSlope({map,bounds,refreshIcons,onOpen}){
  async function enable(openPanel=true){
   const token=++generation;desired=true;visible.checked=true;
   if(openPanel){panel.classList.remove('hidden');onOpen?.();}
-  write('Menghubungkan lapisan…');await sourceReady;
-  if(token!==generation||!source)return;
+  write('Menghubungkan lapisan…');
+  try {await loadSource();}
+  catch {if(token===generation)write('Keterangan sumber belum dapat dimuat.',true);return;}
+  if(token!==generation)return;
   try{
    const response=await fetch('/api/slope?mode=config',{signal:AbortSignal.timeout(12000)});
    if(!response.ok)throw Error();

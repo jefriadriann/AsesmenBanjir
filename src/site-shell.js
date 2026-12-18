@@ -48,39 +48,41 @@ export function siteLanding({icon}) {
     <section class="sekar-hero" aria-labelledby="landing-title">
       ${landscapeBackground()}
       <div class="sekar-hero-content">
-        <p class="sekar-hero-context">Risiko dan kesiapsiagaan jaringan Bank Indonesia</p>
-        <h1 id="landing-title">SEKAR BENCANA</h1>
-        <p>Portal pemantauan bencana dan kesiapsiagaan untuk jaringan Bank Indonesia. Tinjau kondisi di sekitar kantor, ikuti peringatan resmi, dan telusuri kesiapan operasional setiap kantor perwakilan.</p>
+        <p class="sekar-hero-context">SEKAR BENCANA <span>·</span> Bank Indonesia</p>
+        <h1 id="landing-title">Kenali risiko.<br><em>Siapkan respons.</em></h1>
+        <p>Tinjau risiko bencana di sekitar kantor Bank Indonesia, ikuti peringatan resmi, dan periksa kesiapan fasilitas serta lokasi kerja alternatif di tiap wilayah.</p>
         <div class="sekar-hero-actions">
-          <a class="sekar-main-link" href="#peta">Jelajahi peta ${icon('arrow-right')}</a>
+          <a class="sekar-main-link" href="#peta">Buka peta risiko ${icon('arrow-right')}</a>
           <a href="#ringkasan">Ringkasan pantauan ${icon('arrow-up-right')}</a>
         </div>
       </div>
       <div class="sekar-hero-footer">
+        <button type="button" class="sekar-explore">${icon('chevron-down')} Jelajahi SEKAR</button>
         ${landscapeControls(icon)}
       </div>
     </section>
     <section class="sekar-about" aria-labelledby="sekar-about-title">
       <div>
-        <h2 id="sekar-about-title">Peta, pantauan, dan kesiapsiagaan</h2>
-        <p>SEKAR BENCANA menyatukan informasi yang diperlukan untuk meninjau kesiapan jaringan Bank Indonesia. Peta menunjukkan kantor perwakilan (KPw), titik layanan SKMU, dan lokasi kerja alternatif (LKA). Gunakan direktori untuk menemukan lokasi, lalu aktifkan lapisan kajian dan data pendukung yang sesuai dengan wilayah yang ditinjau.</p>
+        <h2 id="sekar-about-title" tabindex="-1">Dari pantauan wilayah hingga kesiapan kantor</h2>
+        <p>Gunakan SEKAR untuk meninjau kantor perwakilan (KPw), Sentra Kas Mitra Utama (SKMU), dan Lokasi Kerja Alternatif (LKA). Temukan lokasi di peta, aktifkan lapisan yang sesuai, lalu buka hasil survei untuk melihat kesiapan kantor yang ditinjau.</p>
       </div>
       <ul aria-label="Jelajahi fitur SEKAR">
-        <li><a href="#peta">${icon('map')}<span><strong>Peta jaringan dan risiko</strong><small>Koordinat jaringan, kajian InaRISK, kemiringan lahan, dan curah hujan.</small></span>${icon('arrow-up-right')}</a></li>
-        <li><a href="#ringkasan">${icon('layout-dashboard')}<span><strong>Pantauan bencana</strong><small>Peringatan BMKG, aktivitas gunung api, dan laporan kejadian.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#peta">${icon('map')}<span><strong>Peta jaringan dan risiko</strong><small>Lokasi kantor dan SKMU, kajian InaRISK BNPB, dan lapisan pendukung.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#ringkasan">${icon('layout-dashboard')}<span><strong>Pantauan bencana</strong><small>Peringatan cuaca BMKG dan ringkasan prakiraan berbasis dampak.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#berita">${icon('newspaper')}<span><strong>Berita bencana</strong><small>Ikuti laporan kejadian dan tanggal publikasi dari sumber berita.</small></span>${icon('arrow-up-right')}</a></li>
         <li><a href="#sarpras">${icon('shield-check')}<span><strong>Kesiapsiagaan kantor</strong><small>Inventaris peralatan, kesiapan fasilitas, dan dokumentasi latihan.</small></span>${icon('arrow-up-right')}</a></li>
       </ul>
     </section>
     <section class="sekar-map-guide" aria-labelledby="sekar-map-guide-title">
       <div>
         <h2 id="sekar-map-guide-title">Cara membaca peta risiko</h2>
-        <p>Mulai dari kantor atau wilayah yang ingin ditinjau. Periksa legenda, periode, serta ketelitian koordinat sebelum menggunakan informasi peta untuk menyiapkan langkah operasional.</p>
+        <p>Pilih kantor atau wilayah, lalu aktifkan lapisan di menu Lapisan risiko. Legenda menunjukkan arti setiap warna, dan tanggal sumber menentukan periode yang sedang ditampilkan.</p>
         <a href="#peta">Buka peta risiko ${icon('arrow-right')}</a>
       </div>
       <div class="sekar-guide-topics">
         <details>
           <summary>${icon('layers')} Kajian bahaya dan risiko ${icon('chevron-down')}</summary>
-          <p>InaRISK BNPB menyediakan kajian seperti bahaya, kerentanan, dan risiko banjir. Setiap kajian memiliki legenda tersendiri. Kemiringan lahan membantu membaca kondisi medan dan jaringan aliran air.</p>
+          <p>Bahaya banjir menunjukkan potensi kejadian di suatu wilayah. Peta risiko juga mempertimbangkan kerentanan dan kapasitas. Gunakan kemiringan lahan untuk membaca medan, dengan satuan persen sesuai legenda.</p>
         </details>
         <details>
           <summary>${icon('cloud-rain')} Data cuaca dan kejadian ${icon('chevron-down')}</summary>
@@ -88,14 +90,14 @@ export function siteLanding({icon}) {
         </details>
         <details>
           <summary>${icon('network')} Koneksi dan lokasi alternatif ${icon('chevron-down')}</summary>
-          <p>Garis putus-putus menghubungkan kantor induk dengan SKMU dan LKA. Pilih penanda untuk membaca rincian atau gunakan penggaris untuk mengukur jarak antartitik. Tanda ≈ menandai koordinat perkiraan wilayah.</p>
+          <p>Garis putus-putus hijau kebiruan menghubungkan SKMU dengan KPw. Garis ungu menghubungkan LKA dengan KPw. Pilih penanda untuk melihat alamat dan status koordinat, atau gunakan Alat peta → Ukur jarak untuk menghitung jarak antartitik.</p>
         </details>
       </div>
     </section>
     <section class="sekar-skmu" aria-labelledby="sekar-skmu-title">
       <div>
         <h2 id="sekar-skmu-title">Jaringan SKMU</h2>
-        <p>Peta mengaitkan setiap SKMU dengan kantor perwakilan Bank Indonesia yang membawahinya. Buka direktori SKMU untuk menelusuri titik layanan, bank pengelola, dan alamat yang tercantum dalam data.</p>
+        <p>Sentra Kas Mitra Utama (SKMU) mendukung layanan kas Bank Indonesia melalui bank mitra. Gunakan direktori untuk menemukan titik layanan, alamat, bank pengelola, dan kantor perwakilan yang terkait.</p>
         <a href="#peta/skmu">Jelajahi jaringan SKMU ${icon('arrow-right')}</a>
       </div>
       <dl>
@@ -107,7 +109,7 @@ export function siteLanding({icon}) {
       <div class="sekar-lka-description">
         ${icon('network')}
         <h2 id="sekar-lka-title">Lokasi Kerja Alternatif</h2>
-        <p>LKA mendukung keberlanjutan operasional ketika kantor utama terdampak. Direktori menampilkan status LKA pertama yang tercantum dalam rekap. Titik dengan koordinat tersedia dapat dibuka langsung di peta.</p>
+        <p>Lokasi Kerja Alternatif mendukung kelangsungan operasional saat kantor utama terdampak. Direktori menampilkan status LKA pertama (LKA 1) dalam rekap. Lokasi yang masih perlu konfirmasi tetap bisa ditinjau dari direktori.</p>
         <a href="#peta/lka">Buka direktori LKA ${icon('arrow-right')}</a>
       </div>
       <div class="sekar-lka-coverage">

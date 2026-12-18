@@ -164,15 +164,13 @@ export function mountMapBrief({map, icon, temporaryOffices, onOffice, onOpen}) {
   map.on('moveend resize',schedule);
   const layerObserver=new MutationObserver(schedule);
   layerObserver.observe(document.querySelector('.map-console'),{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed']});
-  const monev=document.querySelector('.map-frame');
-  const overlayObserver=new MutationObserver(records=>{
-    if (records.some(record=>record.target.id==='monev-count')) schedule();
-  });
-  overlayObserver.observe(monev,{subtree:true,childList:true});
-  setOpen(matchMedia('(min-width: 1280px) and (min-height: 660px)').matches);
+  setOpen(false);
 
   return {
     close:()=>setOpen(false),
+    observeOverlayCount(node) {
+      if (node) new MutationObserver(schedule).observe(node,{childList:true});
+    },
     setRows(next,nextScope) { rows=next;scope=nextScope;schedule(); },
     setBase(next) { base=next;schedule(); },
   };
