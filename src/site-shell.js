@@ -4,9 +4,9 @@ import {landscapeBackground,landscapeControls,landscapeCredits} from './site-lan
 export function siteMasthead(icon) {
   return `<header class="sekar-masthead">
     <div class="masthead-inner">
-      <a class="sekar-signature" href="#beranda" aria-label="SEKAR BENCANA beranda">
-        <img src="/brand/sekar-badge.png" alt="" width="43" height="43">
-        <span>SEKAR <small>BENCANA</small></span>
+      <a class="sekar-signature" href="#beranda" aria-label="SISKA beranda">
+        <img src="/brand/siska.svg" alt="" width="43" height="43">
+        <span>SISKA</span>
       </a>
       <nav class="site-navigation" id="site-navigation" aria-label="Navigasi utama">
         <a id="home-nav" href="#beranda">Beranda</a>
@@ -28,7 +28,7 @@ export function siteMasthead(icon) {
         <a id="news-nav" href="#berita">Berita Bencana</a>
       </nav>
       <div class="masthead-actions">
-        <button type="button" id="site-search-trigger" aria-label="Cari di SEKAR" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di SEKAR (Ctrl/⌘ + K)">${icon('search')}</button>
+        <button type="button" id="site-search-trigger" aria-label="Cari di SISKA" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di SISKA (Ctrl/⌘ + K)">${icon('search')}</button>
         <button type="button" id="disaster-trigger" aria-label="Pusat pantauan bencana" aria-haspopup="dialog" aria-controls="disaster-center">
           ${icon('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span>
         </button>
@@ -48,7 +48,7 @@ export function siteLanding({icon}) {
     <section class="sekar-hero" aria-labelledby="landing-title">
       ${landscapeBackground()}
       <div class="sekar-hero-content">
-        <p class="sekar-hero-context">SEKAR BENCANA <span>·</span> Bank Indonesia</p>
+        <p class="sekar-hero-context">SISKA <span>·</span> Bank Indonesia</p>
         <h1 id="landing-title">Kenali risiko.<br><em>Siapkan respons.</em></h1>
         <p>Tinjau risiko bencana di sekitar kantor Bank Indonesia, ikuti peringatan resmi, dan periksa kesiapan fasilitas serta lokasi kerja alternatif di tiap wilayah.</p>
         <div class="sekar-hero-actions">
@@ -57,16 +57,27 @@ export function siteLanding({icon}) {
         </div>
       </div>
       <div class="sekar-hero-footer">
-        <button type="button" class="sekar-explore">${icon('chevron-down')} Jelajahi SEKAR</button>
+        <button type="button" class="sekar-explore">${icon('chevron-down')} Jelajahi SISKA</button>
         ${landscapeControls(icon)}
       </div>
+    </section>
+    <section class="siska-identity" aria-labelledby="siska-identity-title">
+      <header><img src="/brand/siska.svg" width="100" height="104" alt="">
+        <div><h2 id="siska-identity-title">Filosofi logo SISKA</h2>
+        <p>Sistem Informasi Spasial dan Kesiapsiagaan</p></div>
+      </header>
+      <dl>
+        <div data-part="amber"><dt>Amber · kepala</dt><dd><strong>Kewaspadaan</strong>Lingkaran amber melambangkan orang yang memperhatikan peringatan dan mengenali risiko di sekitarnya.</dd></div>
+        <div data-part="navy"><dt>Biru navy · tubuh dan lengan</dt><dd><strong>Kesiapan bertindak</strong>Tubuh membentuk huruf S. Lengan terbuka menggambarkan kesiapan pegawai dan tim untuk saling membantu saat bencana.</dd></div>
+        <div data-part="teal"><dt>Hijau teal · peta</dt><dd><strong>Kesiapsiagaan berbasis lokasi</strong>Peta menjadi pijakan karena kondisi tiap kantor menentukan sarpras, lokasi kerja alternatif, dan skenario latihan yang perlu disiapkan.</dd></div>
+      </dl>
     </section>
     <section class="sekar-about" aria-labelledby="sekar-about-title">
       <div>
         <h2 id="sekar-about-title" tabindex="-1">Dari pantauan wilayah hingga kesiapan kantor</h2>
-        <p>Gunakan SEKAR untuk meninjau kantor perwakilan (KPw), Sentra Kas Mitra Utama (SKMU), dan Lokasi Kerja Alternatif (LKA). Temukan lokasi di peta, aktifkan lapisan yang sesuai, lalu buka hasil survei untuk melihat kesiapan kantor yang ditinjau.</p>
+        <p>Gunakan SISKA untuk meninjau kantor perwakilan (KPw), Sentra Kas Mitra Utama (SKMU), dan Lokasi Kerja Alternatif (LKA). Temukan lokasi di peta, aktifkan lapisan yang sesuai, lalu buka hasil survei untuk melihat kesiapan kantor yang ditinjau.</p>
       </div>
-      <ul aria-label="Jelajahi fitur SEKAR">
+      <ul aria-label="Jelajahi fitur SISKA">
         <li><a href="#peta">${icon('map')}<span><strong>Peta jaringan dan risiko</strong><small>Lokasi kantor dan SKMU, kajian InaRISK BNPB, dan lapisan pendukung.</small></span>${icon('arrow-up-right')}</a></li>
         <li><a href="#ringkasan">${icon('layout-dashboard')}<span><strong>Pantauan bencana</strong><small>Peringatan cuaca BMKG dan ringkasan prakiraan berbasis dampak.</small></span>${icon('arrow-up-right')}</a></li>
         <li><a href="#berita">${icon('newspaper')}<span><strong>Berita bencana</strong><small>Ikuti laporan kejadian dan tanggal publikasi dari sumber berita.</small></span>${icon('arrow-up-right')}</a></li>

@@ -119,3 +119,8 @@
 #news-grid .news-copy {padding:14px 16px}
 .news-source {color:#28665a}
 .news-workspace .news-tags span {background:#e1eee3;border-color:#bcd7c9;color:#254d42}
+
+.news-workspace .news-heading h1 {font-size:clamp(25px,3vw,36px)}
+.news-workspace :is(#news-feature-title,#news-latest-heading) {font-size:clamp(20px,2.3vw,26px)}
+.news-workspace #news-feature .news-headline h2 {font-size:clamp(15px,1.2vw,18px);line-height:1.36}
+.news-workspace #news-grid .news-row h2 {font-size:clamp(14px,1.1vw,16px);line-height:1.42}

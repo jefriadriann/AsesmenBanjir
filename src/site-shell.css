@@ -641,3 +641,20 @@
 .sekar-destination img,.sekar-guide-covers {z-index:0}
 .sekar-destination::after {z-index:1}
 .sekar-destination > div {position:relative;z-index:2}
+
+.sekar-signature img[src$="siska.svg"] {background:#f5f8f4;border-radius:8px;padding:4px}
+.sekar-signature > span {font-size:clamp(19px,2vw,26px);letter-spacing:.04em;font-weight:850}
+.siska-identity {max-width:1320px;margin:0 auto;padding:clamp(24px,5vw,64px);color:#102a43}
+.siska-identity header {display:flex;gap:20px;align-items:center}
+.siska-identity header img {width:clamp(60px,9vw,100px);height:auto}
+.siska-identity h2 {margin:0;font:780 clamp(23px,3vw,36px)/1.2 var(--font-heading)}
+.siska-identity p {margin:.4em 0 0;font-size:clamp(14px,2vw,18px)}
+.siska-identity dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+.siska-identity dl div {border-top:4px solid var(--part);background:#fff;border-radius:10px;padding:18px;line-height:1.55}
+.siska-identity [data-part="amber"] {--part:#e99b23}
+.siska-identity [data-part="navy"] {--part:#102a43}
+.siska-identity [data-part="teal"] {--part:#08796f}
+.siska-identity dt {font-size:12px;color:#536674}
+.siska-identity dd {margin:0;font-size:14px}
+.siska-identity strong {display:block;margin:5px 0;font-size:16px}
+@media(max-width:720px){.siska-identity dl{grid-template-columns:1fr}}
