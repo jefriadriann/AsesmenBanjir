@@ -70,7 +70,7 @@ export function siteLanding({icon}) {
       <dl>
         <div><dt>Lingkaran kuning</dt><dd>Mengingatkan kita untuk peka terhadap peringatan dan risiko di sekitar kantor.</dd></div>
         <div><dt>Sosok dengan tangan terbuka</dt><dd>Bentuk tubuhnya menyerupai huruf S. Tangan yang terbuka menggambarkan kesiapan untuk saling membantu saat bencana.</dd></div>
-        <div><dt>Peta hijau</dt><dd>Setiap kantor menghadapi risiko yang berbeda. Peta membantu menentukan perlengkapan, lokasi kerja alternatif, dan latihan yang dibutuhkan.</dd></div>
+        <div><dt>Peta hijau</dt><dd>Setiap kantor menghadapi risiko yang berbeda. Peta membantu menentukan sarpras, lokasi kerja alternatif, dan simulasi yang dibutuhkan.</dd></div>
       </dl>
     </section>
     <section class="sekar-about" aria-labelledby="sekar-about-title">
@@ -82,7 +82,7 @@ export function siteLanding({icon}) {
         <li><a href="#peta">${icon('map')}<span><strong>Peta jaringan dan risiko</strong><small>Lokasi kantor dan SKMU, kajian InaRISK BNPB, dan lapisan pendukung.</small></span>${icon('arrow-up-right')}</a></li>
         <li><a href="#ringkasan">${icon('layout-dashboard')}<span><strong>Pantauan bencana</strong><small>Peringatan cuaca BMKG dan ringkasan prakiraan berbasis dampak.</small></span>${icon('arrow-up-right')}</a></li>
         <li><a href="#berita">${icon('newspaper')}<span><strong>Berita bencana</strong><small>Ikuti laporan kejadian dan tanggal publikasi dari sumber berita.</small></span>${icon('arrow-up-right')}</a></li>
-        <li><a href="#sarpras">${icon('shield-check')}<span><strong>Kesiapsiagaan kantor</strong><small>Inventaris peralatan, kesiapan fasilitas, dan dokumentasi latihan.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#sarpras">${icon('shield-check')}<span><strong>Kesiapsiagaan kantor</strong><small>Inventaris peralatan, kesiapan fasilitas, dan dokumentasi simulasi.</small></span>${icon('arrow-up-right')}</a></li>
       </ul>
     </section>
     <section class="sekar-map-guide" aria-labelledby="sekar-map-guide-title">
