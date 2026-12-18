@@ -4,7 +4,7 @@ import {measurePath} from './distance.js';
 export function createMapMeasure({map, icon, refreshIcons, onToggle}) {
   const host = document.querySelector('#distance-panel');
   const button = document.querySelector('#map-measure');
-  const layer = L.layerGroup().addTo(map), preview = L.layerGroup().addTo(map);
+  const layer = L.layerGroup().addTo(map);
   let points = [], active = false, finished = false, restoreDoubleClick = false;
   const markerLocations = new WeakMap();
   const registerMarker = layer => {
@@ -14,10 +14,31 @@ export function createMapMeasure({map, icon, refreshIcons, onToggle}) {
   map.on('layeradd',({layer})=>registerMarker(layer));
   map.createPane('measureLine'); map.getPane('measureLine').style.zIndex = 650;
   const options = {pane: 'measureLine', interactive: false};
+  const preview=L.polyline([],{...options,color:'#466f99',weight:2,dashArray:'5 6',opacity:.7});
+  let previewFrame=0, pointer;
+
+  function clearPreview() {
+    cancelAnimationFrame(previewFrame);
+    previewFrame=0;
+    preview.remove();
+  }
+
+  function movePreview({latlng}) {
+    if (finished||!points.length) return;
+    pointer=latlng;
+    if (previewFrame) return;
+    previewFrame=requestAnimationFrame(()=>{
+      previewFrame=0;
+      const result=measurePath([points.at(-1),[pointer.lat,pointer.lng]]);
+      preview.setLatLngs(result.line);
+      if (!map.hasLayer(preview)) preview.addTo(map);
+    });
+  }
+
   const format = meters => meters < 1000 ? `${new Intl.NumberFormat('id-ID', {maximumFractionDigits: 0}).format(meters)} m` : `${new Intl.NumberFormat('id-ID', {maximumFractionDigits: 2}).format(meters / 1000)} km`;
 
   function render() {
-    layer.clearLayers(); preview.clearLayers();
+    layer.clearLayers(); clearPreview();
     const result = measurePath(points);
     if (points.length > 1) {
       L.polyline(result.line, {...options, color: '#ffffff', weight: 7, opacity: .9}).addTo(layer);
@@ -50,20 +71,18 @@ export function createMapMeasure({map, icon, refreshIcons, onToggle}) {
     button.classList.toggle('active', open); button.setAttribute('aria-pressed', String(open));
     if (open) {
       restoreDoubleClick = map.doubleClickZoom.enabled(); map.doubleClickZoom.disable(); map.closePopup(); render();
+      map.on('mousemove',movePreview);
+      map.on('mouseout',clearPreview);
     } else {
       if (restoreDoubleClick) map.doubleClickZoom.enable();
-      layer.clearLayers(); preview.clearLayers();
+      layer.clearLayers();
+      map.off('mousemove',movePreview);
+      map.off('mouseout',clearPreview);
+      clearPreview();
       button.closest('details').querySelector('summary').focus({preventScroll:true});
     }
   }
   map.on('click', event => add([event.latlng.lat, event.latlng.lng]));
-  map.on('mousemove', event => {
-    preview.clearLayers();
-    if (!active || finished || !points.length) return;
-    const result = measurePath([points.at(-1), [event.latlng.lat, event.latlng.lng]]);
-    L.polyline(result.line, {...options, color: '#466f99', weight: 2, dashArray: '5 6', opacity: .7}).addTo(preview);
-  });
-  map.on('mouseout', () => preview.clearLayers());
   const mapNode = map.getContainer();
   const markerAt = target => markerLocations.get(target.closest('.leaflet-marker-icon'));
   mapNode.tabIndex = 0;
