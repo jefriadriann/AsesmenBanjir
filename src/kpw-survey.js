@@ -258,29 +258,6 @@ function bindInventorySearch(host) {
   });
 }
 
-function drillGallery(answers) {
-  if (simulationStatus(answers) !== 'Sudah') return '';
-  const activityPhotos = [
-    [/kebakaran/i,'fire-training','apar'], [/gempa|tsunami/i,'earthquake-drill','evacplan'],
-    [/titik kumpul|evakuasi/i,'evacplan','evacplan'], [/lka|split operation/i,'lka','lka'],
-    [/banjir/i,'sandbags','sandbags'], [/unjuk rasa/i,'protest',null],
-    [/kabut asap/i,'mask','ppe'],
-  ];
-  const raw = answers[82];
-  const activities = (Array.isArray(raw) ? raw : String(raw || '').split(/[;|\n]+/)).filter(item => item.trim());
-  if (!activities.length) return '';
-  const cards = [...new Set(activities.map(item => item.trim()))].map(activity => {
-    const [,image,fallback] = activityPhotos.find(([pattern]) => pattern.test(activity)) || [];
-    const archive = /erupsi/i.test(activity) ? 'volcano' : /gempa|tsunami/i.test(activity) && !availableRowPhotos.has(image) ? 'earthquake' : '';
-    const picture = archive
-      ? `<img src="/news/${archive}.webp" alt="" loading="lazy" width="240" height="144">`
-      : availableRowPhotos.has(image) ? photo(image) : fallback ? photo(fallback) : '';
-    return `<article class="drill-card ${picture?'':'drill-card-text'}">${picture}<h4>${escape(activity)}</h4></article>`;
-  });
-  return `<section class="drill-gallery"><header><h3>Jenis simulasi yang tercatat</h3><a href="/sarpras/kredit-foto.html" target="_blank" rel="noopener noreferrer">Kredit foto sarpras ↗</a><a href="/news/kredit-foto.html" target="_blank" rel="noopener noreferrer">Kredit foto bencana ↗</a></header>
-    <div class="drill-grid">${cards.join('')}</div></section>`;
-}
-
 export function mountSurveyResults(host, office) {
   const record = readResults()[office.id];
   const recap = simulationRecap[office.id];
@@ -296,7 +273,6 @@ export function mountSurveyResults(host, office) {
         <div><dt>Jenis simulasi</dt><dd>${escape(recap.jenis || 'Belum ada data')}</dd></div>
         <div><dt>Laporan ke DMR</dt><dd>${escape(recap.dmr || 'Belum ada data')}</dd></div>
       </dl>
-      ${drillGallery(answers)}
     </section>` : ''}
     ${record ? `<p>Sumber sarpras · ${escape(record.source)}</p>` : '<p>Hasil survei sarpras belum tersedia untuk KPw ini.</p>'}
     ${record ? equipmentGallery(answers) : ''}

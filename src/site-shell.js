@@ -7,7 +7,7 @@ export function siteMasthead(icon) {
       <div class="siska-brand-group">
       <a class="sekar-signature" href="#beranda" aria-label="SISKA beranda">
         <img src="/brand/siska.svg" alt="" width="43" height="43">
-        <span>SISKA <small>Sistem Informasi Spasial<br>dan Kesiapsiagaan</small></span>
+        <span>SISKA <small>Sistem Informasi Spasial dan Kesiapsiagaan</small></span>
       </a>
         <span class="siska-bnpb" hidden><span aria-hidden="true">×</span><img src="/brand/bnpb.png" width="40" height="40" alt="BNPB"></span>
       </div>
