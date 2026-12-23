@@ -17,6 +17,9 @@ createIcons({icons});
 
 const landing=document.querySelector('#beranda');
 const loader=document.querySelector('.workspace-loader');
+landing.addEventListener('scroll',()=>{
+  app.classList.toggle('home-scrolled',landing.scrollTop>32);
+},{passive:true});
 const toolsStatus=document.createElement('p');
 toolsStatus.className='site-tool-status';
 toolsStatus.setAttribute('role','status');

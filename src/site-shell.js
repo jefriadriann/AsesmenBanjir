@@ -6,9 +6,12 @@ export function siteMasthead(icon) {
   return `<header class="sekar-masthead">
     <div class="masthead-inner">
       <div class="siska-brand-group">
-      <a class="sekar-signature" href="#beranda" aria-label="DIANA beranda">
-        <img src="/brand/siska.svg" alt="" width="43" height="43">
-        <span>DIANA <small>Dashboard Mitigasi Bencana</small></span>
+      <a class="sekar-signature" href="#beranda" aria-label="DIANA, Dashboard Mitigasi Bencana, beranda">
+        <img class="diana-mark" src="/brand/diana-mark.webp" alt="" width="46" height="50">
+        <span class="diana-wordmark">
+          <span aria-hidden="true"></span>
+          <small>Dashboard Mitigasi Bencana</small>
+        </span>
       </a>
         <span class="siska-bnpb" hidden><span aria-hidden="true">×</span><img src="/brand/bnpb.png" width="40" height="40" alt="BNPB"></span>
       </div>
@@ -63,15 +66,11 @@ export function siteLanding({icon}) {
       </div>
     </section>
     <section class="siska-identity" aria-labelledby="siska-identity-title">
-      <header><img src="/brand/siska.svg" width="100" height="104" alt="">
-        <div><h2 id="siska-identity-title">Filosofi logo DIANA</h2>
-        <p>Dashboard Mitigasi Bencana</p></div>
-      </header>
-      <dl>
-        <div><dt>Lingkaran kuning</dt><dd>Mengingatkan kita untuk peka terhadap peringatan dan risiko di sekitar kantor.</dd></div>
-        <div><dt>Sosok dengan tangan terbuka</dt><dd>Bentuk tubuhnya menyerupai huruf S. Tangan yang terbuka menggambarkan kesiapan untuk saling membantu saat bencana.</dd></div>
-        <div><dt>Peta hijau</dt><dd>Setiap kantor menghadapi risiko yang berbeda. Peta membantu menentukan sarpras, lokasi kerja alternatif, dan simulasi yang dibutuhkan.</dd></div>
-      </dl>
+      <img class="diana-lockup" src="/brand/diana-lockup.webp" width="560" height="596" loading="lazy" decoding="async" alt="Logo DIANA dengan dua bangunan dan jalur bercabang">
+      <div class="diana-identity-copy">
+        <h2 id="siska-identity-title">Filosofi logo DIANA</h2>
+        <p>Logo DIANA menampilkan kantor perwakilan dan Lokasi Kerja Alternatif yang dihubungkan oleh satu jalur bercabang. Perspektif tiga perempat menggambarkan cara DIANA melihat risiko dari berbagai sisi, mulai dari kondisi wilayah hingga kesiapan kantor. Jalur berujung tembaga menandai pilihan yang telah disiapkan agar kegiatan dapat berlanjut ketika kantor utama terdampak. Aksen yang sama pada huruf A terakhir menegaskan bahwa kesiapsiagaan dimulai sebelum gangguan terjadi.</p>
+      </div>
     </section>
     <section class="sekar-about" aria-labelledby="sekar-about-title">
       <div>

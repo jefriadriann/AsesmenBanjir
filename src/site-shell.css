@@ -154,8 +154,15 @@
   position: absolute;
   inset: 0 0 auto;
   color: #f7fbf7;
-  border-color: #edf8f329;
-  background: linear-gradient(105deg,#102823f5,#172d2bdc);
+  border-color: transparent;
+  background: linear-gradient(180deg,#071a23a8,#071a2300);
+  transition: background-color .3s, border-color .3s, box-shadow .3s;
+}
+
+#app.home-view.home-scrolled .sekar-masthead {
+  background-color:#0b2633ed;
+  border-color:#ecf6ff26;
+  box-shadow:0 7px 25px #0b263328;
 }
 
 .home-view .sekar-signature small { color: #e8c18e; }
@@ -214,7 +221,8 @@
   z-index: -1;
   background:
     linear-gradient(90deg,#0b211eeb 0%,#132923ba 37%,#13292336 75%),
-    linear-gradient(0deg,#102720ed,transparent 54%);
+    linear-gradient(0deg,#102720ed,transparent 54%),
+    linear-gradient(180deg,#081b22ad,transparent 29%);
 }
 
 .sekar-hero-content { max-width: 780px; margin: 0 0 clamp(28px, 6vh, 60px); }
@@ -640,19 +648,44 @@
 .sekar-destination::after {z-index:1}
 .sekar-destination > div {position:relative;z-index:2}
 
-.sekar-signature img[src$="siska.svg"] {background:#f5f8f4;border-radius:8px;padding:4px}
 .sekar-signature > span {font-size:clamp(19px,2vw,26px);letter-spacing:.04em;font-weight:850}
-.siska-identity {max-width:1320px;margin:0 auto;padding:clamp(24px,5vw,64px);color:#102a43}
-.siska-identity header {display:flex;gap:20px;align-items:center}
-.siska-identity header img {width:clamp(60px,9vw,100px);height:auto}
-.siska-identity h2 {margin:0;font:780 clamp(23px,3vw,36px)/1.2 var(--font-heading)}
-.siska-identity p {margin:.4em 0 0;font-size:clamp(14px,2vw,18px)}
-.siska-identity dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
-.siska-identity dl div {border:1px solid #d8e0da;background:#fbfcf8;border-radius:10px;padding:18px;line-height:1.55}
-.siska-identity dt {font-size:16px;font-weight:700;margin-bottom:6px}
-.siska-identity dd {margin:0;font-size:14px}
-.siska-identity strong {display:block;margin:5px 0;font-size:16px}
-@media(max-width:720px){.siska-identity dl{grid-template-columns:1fr}}
+.sekar-signature .diana-mark {width:43px;height:46px;flex:none}
+.diana-wordmark > span {
+  display:block;width:clamp(78px,8vw,113px);aspect-ratio:4.5;
+  background:url('/brand/diana-wordmark.webp') left center / contain no-repeat;
+}
+:is(.home-view,.map-view,.summary-view,.editorial-view) .diana-wordmark > span {
+  background-image:url('/brand/diana-wordmark-light.webp');
+}
+.siska-identity {
+  display:grid;grid-template-columns:minmax(110px,.58fr) minmax(0,1fr);
+  gap:clamp(24px,6vw,94px);align-items:center;
+  max-width:1120px;margin:auto;padding:clamp(30px,6vw,84px) clamp(24px,6vw,72px);
+  color:#102a43;
+}
+.diana-lockup {display:block;width:min(100%,270px);height:auto;justify-self:center}
+.siska-identity h2 {margin:0;font:780 clamp(24px,3.1vw,40px)/1.17 var(--font-heading)}
+.siska-identity p {margin:16px 0 0;font-size:clamp(15px,1.35vw,18px);line-height:1.75;color:#354f60}
+@media(max-width:640px){
+  .sekar-signature .diana-mark {width:34px;height:38px}
+  .siska-identity {grid-template-columns:1fr;gap:24px}
+  .diana-lockup {width:min(50vw,170px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .site-landing:not([hidden]) .sekar-hero-content > * {
+    animation:diana-enter .65s cubic-bezier(.2,.7,.25,1) both;
+  }
+  .site-landing:not([hidden]) .sekar-hero-content > p {animation-delay:.10s}
+  .site-landing:not([hidden]) .sekar-hero-actions {animation-delay:.18s}
+  .site-nav-group[open] .site-nav-dropdown {animation:diana-enter .2s ease-out both}
+  @keyframes diana-enter {
+    from {opacity:0;transform:translateY(9px)}
+    to {opacity:1;transform:translateY(0)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #app.home-view .sekar-masthead {transition:none}
+}
 
 .siska-brand-group,.siska-bnpb {display:flex;align-items:center;gap:8px}
 .siska-bnpb[hidden] {display:none}
