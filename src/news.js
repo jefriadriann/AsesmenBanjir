@@ -87,7 +87,7 @@ export function createNews({onUpdate = () => {}} = {}) {
     onUpdate({data, loading, error});
     if (host.classList.contains('hidden')) return;
     const failedSources = data?.sources?.filter(item => item.status === 'unavailable') || [];
-    host.innerHTML = `<div class="news-heading"><div><span class="news-eyebrow">SISKA</span><h1>Berita kebencanaan</h1><p>Ikuti laporan kejadian dari media dan pembaruan resmi BMKG, dengan fokus pada bencana di Indonesia.</p></div><button id="news-refresh" ${loading ? 'disabled' : ''}>${loading ? 'Memuat…' : 'Perbarui berita'}</button></div>
+    host.innerHTML = `<div class="news-heading"><div><span class="news-eyebrow">DIANA</span><h1>Berita kebencanaan</h1><p>Ikuti laporan kejadian dari media dan pembaruan resmi BMKG, dengan fokus pada bencana di Indonesia.</p></div><button id="news-refresh" ${loading ? 'disabled' : ''}>${loading ? 'Memuat…' : 'Perbarui berita'}</button></div>
       <div class="news-tools"><label class="news-search-label">Cari berita<input id="news-search" type="search" placeholder="Gempa, banjir, atau nama wilayah…" value="${esc(query)}"></label>
       <label>Topik<select id="news-topic"><option value="all">Semua bencana</option>${NEWS_TOPICS.map(item => `<option value="${item.id}" ${topic === item.id ? 'selected' : ''}>${item.label}</option>`).join('')}</select></label>
       <label>Sumber<select id="news-source"><option value="all">Semua portal</option>${[...NEWS_SOURCES, BMKG_SOURCE].map(item => `<option value="${item.id}" ${source === item.id ? 'selected' : ''}>${item.name}</option>`).join('')}</select></label>

@@ -5,9 +5,9 @@ export function siteMasthead(icon) {
   return `<header class="sekar-masthead">
     <div class="masthead-inner">
       <div class="siska-brand-group">
-      <a class="sekar-signature" href="#beranda" aria-label="SISKA beranda">
+      <a class="sekar-signature" href="#beranda" aria-label="DIANA beranda">
         <img src="/brand/siska.svg" alt="" width="43" height="43">
-        <span>SISKA <small>Sistem Informasi Spasial dan Kesiapsiagaan</small></span>
+        <span>DIANA <small>Dashboard Mitigasi Bencana</small></span>
       </a>
         <span class="siska-bnpb" hidden><span aria-hidden="true">×</span><img src="/brand/bnpb.png" width="40" height="40" alt="BNPB"></span>
       </div>
@@ -30,7 +30,7 @@ export function siteMasthead(icon) {
         <a id="news-nav" href="#berita">Berita Bencana</a>
       </nav>
       <div class="masthead-actions">
-        <button type="button" id="site-search-trigger" aria-label="Cari di SISKA" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di SISKA (Ctrl/⌘ + K)">${icon('search')}</button>
+        <button type="button" id="site-search-trigger" aria-label="Cari di DIANA" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di DIANA (Ctrl/⌘ + K)">${icon('search')}</button>
         <button type="button" id="disaster-trigger" aria-label="Pusat pantauan bencana" aria-haspopup="dialog" aria-controls="disaster-center">
           ${icon('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span>
         </button>
@@ -57,14 +57,14 @@ export function siteLanding({icon}) {
         </div>
       </div>
       <div class="sekar-hero-footer">
-        <button type="button" class="sekar-explore">${icon('chevron-down')} Jelajahi SISKA</button>
+        <button type="button" class="sekar-explore">${icon('chevron-down')} Jelajahi DIANA</button>
         ${landscapeControls(icon)}
       </div>
     </section>
     <section class="siska-identity" aria-labelledby="siska-identity-title">
       <header><img src="/brand/siska.svg" width="100" height="104" alt="">
-        <div><h2 id="siska-identity-title">Filosofi logo SISKA</h2>
-        <p>Sistem Informasi Spasial dan Kesiapsiagaan</p></div>
+        <div><h2 id="siska-identity-title">Filosofi logo DIANA</h2>
+        <p>Dashboard Mitigasi Bencana</p></div>
       </header>
       <dl>
         <div><dt>Lingkaran kuning</dt><dd>Mengingatkan kita untuk peka terhadap peringatan dan risiko di sekitar kantor.</dd></div>
@@ -75,9 +75,9 @@ export function siteLanding({icon}) {
     <section class="sekar-about" aria-labelledby="sekar-about-title">
       <div>
         <h2 id="sekar-about-title" tabindex="-1">Dari pantauan wilayah hingga kesiapan kantor</h2>
-        <p>Gunakan SISKA untuk meninjau kantor perwakilan (KPw), Sentra Kas Mitra Utama (SKMU), dan Lokasi Kerja Alternatif (LKA). Temukan lokasi di peta, aktifkan lapisan yang sesuai, lalu buka hasil survei untuk melihat kesiapan kantor yang ditinjau.</p>
+        <p>Gunakan DIANA untuk meninjau kantor perwakilan (KPw), Sentra Kas Mitra Utama (SKMU), dan Lokasi Kerja Alternatif (LKA). Temukan lokasi di peta, aktifkan lapisan yang sesuai, lalu buka hasil survei untuk melihat kesiapan kantor yang ditinjau.</p>
       </div>
-      <ul aria-label="Jelajahi fitur SISKA">
+      <ul aria-label="Jelajahi fitur DIANA">
         <li><a href="#peta">${icon('map')}<span><strong>Peta jaringan dan risiko</strong><small>Lokasi kantor dan SKMU, kajian InaRISK BNPB, dan lapisan pendukung.</small></span>${icon('arrow-up-right')}</a></li>
         <li><a href="#ringkasan">${icon('layout-dashboard')}<span><strong>Pantauan bencana</strong><small>Peringatan cuaca BMKG dan ringkasan prakiraan berbasis dampak.</small></span>${icon('arrow-up-right')}</a></li>
         <li><a href="#berita">${icon('newspaper')}<span><strong>Berita bencana</strong><small>Ikuti laporan kejadian dan tanggal publikasi dari sumber berita.</small></span>${icon('arrow-up-right')}</a></li>

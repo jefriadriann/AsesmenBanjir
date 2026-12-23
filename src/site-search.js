@@ -8,7 +8,7 @@ const pages = [
   ['Berita Bencana','berita','Kejadian dan berita kebencanaan'],
   ['Sarpras & Simulasi','sarpras','Peralatan dan kesiapan gedung per KPw'],
   ['Referensi Juknis','juknis','Petunjuk teknis penanggulangan bencana'],
-  ['Beranda','beranda','Tentang SISKA'],
+  ['Beranda','beranda','Tentang DIANA'],
 ];
 const normalized = text => text.toLocaleLowerCase('id').normalize('NFKD')
   .replace(/\p{Diacritic}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -19,7 +19,7 @@ export function mountSiteSearch(locations, icon, onCurrentRoute) {
   dialog.className='site-search-dialog';
   dialog.setAttribute('aria-labelledby','site-search-title');
   dialog.innerHTML=`<div class="site-search-card">
-    <header><h2 id="site-search-title">Cari di SISKA</h2>
+    <header><h2 id="site-search-title">Cari di DIANA</h2>
       <button type="button" data-site-search-close aria-label="Tutup pencarian">${icon('x')}</button>
     </header>
     <label class="site-search-input">${icon('search')}
