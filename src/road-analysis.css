@@ -1,0 +1,45 @@
+#road-analysis {
+  position:absolute;
+  z-index:810;
+  top:var(--map-controls-bottom,90px);
+  right:12px;
+  width:min(330px,calc(100% - 24px));
+  max-height:calc(100% - var(--map-controls-bottom,90px) - 42px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:14px;
+  color:#183746;
+  background:#fbfdfe;
+  color-scheme:light;
+  border:1px solid #bad1da;
+  border-radius:13px;
+  box-shadow:0 12px 32px #102f4b35;
+}
+#road-analysis header {display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+#road-analysis h2 {font-size:18px;margin:0}
+#road-analysis header button {width:36px;height:36px;font-size:23px;border-radius:8px;background:#eaf2f6}
+#road-analysis form {display:grid;gap:8px}
+#road-analysis label {display:grid;gap:4px;font-size:13px;font-weight:700}
+#road-analysis select {width:100%;min-height:38px;padding:5px 7px;border:1px solid #bccfd8;border-radius:6px;background:#fff;color:#183746}
+#road-analysis .road-submit {min-height:38px;padding:7px 10px;border-radius:7px;background:#155b76;color:#fff;font-weight:700}
+#road-analysis button:disabled {opacity:.6}
+#road-analysis :is(button,select,summary,a):focus-visible {outline:2px solid #157aa2;outline-offset:2px}
+.road-status {font-size:13px;line-height:1.4}
+.road-status:empty {display:none}
+.road-metrics {display:flex;gap:12px;align-items:baseline;margin:13px 0 7px}
+.road-metrics strong {font-size:22px}
+.road-sections summary {cursor:pointer;font-weight:700;font-size:14px;padding:7px 0}
+.road-sections ol {padding-left:22px;margin:4px 0 8px;max-height:180px;overflow:auto}
+.road-sections li button {text-align:left;padding:5px 4px;color:#145873;font-size:13px}
+.road-actions {display:flex;flex-wrap:wrap;gap:7px}
+.road-actions button {padding:7px 9px;border-radius:6px;background:#eaf2f6;color:#153d56;font-size:12px;font-weight:700}
+.road-note {margin:9px 0 0;color:#385666;font-size:12px;line-height:1.45}
+.road-note a {text-decoration:underline}
+.road-endpoint span {
+  display:grid;place-items:center;width:23px;height:23px;
+  border:2px solid white;border-radius:50%;
+  background:var(--road-point);color:white;font:800 12px/1 sans-serif;
+}
+@media(max-width:700px){
+  #road-analysis {inset:auto 10px 31px;width:auto;max-height:min(45%,370px);padding:10px}
+}

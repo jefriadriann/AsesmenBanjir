@@ -5,6 +5,7 @@ import {lkaByOffice, lkaStatuses} from './lka-data.js';
 import {mountJuknis} from './juknis-workspace.js';
 import {mktbiStatuses,mktbiLevels,highestMktbiStatus,mktbiDeclarations} from './mktbi-status.js';
 import {createMapMeasure} from './map-measure.js';
+import {mountRoadAnalysis} from './road-analysis.js';
 import {createNews} from './news.js';
 import {mountNewsWatch} from './news-watch.js';
 import {jakartaOfficeReferences} from './central-office.js';
@@ -93,6 +94,7 @@ document.querySelector('.app-main').insertAdjacentHTML('beforeend',`
   <details class="console-menu console-tools"><summary>${interfaceIcon('settings')}<span>Tools</span>${i('chevron-down')}</summary>
    <div class="console-sheet">
     <button id="layers" type="button" aria-controls="layer-menu" aria-expanded="false"><img class="menu-photo" src="/brand/landscapes/bromo-960.webp" width="30" height="28" alt=""><span>Jenis Peta</span></button>
+    <button id="road-analysis-trigger" type="button" aria-controls="road-analysis" aria-expanded="false">${i('route')}<span>Analisis Jalan</span></button>
     <button id="map-measure" type="button" aria-pressed="false">${i('ruler')}<span>Ukur Jarak</span></button>
    </div>
   </details>
@@ -442,7 +444,17 @@ document.addEventListener('click',e=>{
 });
 document.querySelectorAll('[data-basemap]').forEach(b=>b.onclick=()=>setMapStyle(b.dataset.basemap,true));
 document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'){if(distanceOpen)toggleDistance(false);else if(selected){closeDetail();render();}else if(panelOpen){if(directoryParentId)showFamily(null);else setPanel(false);}document.querySelector('#layer-menu').classList.add('hidden');layersButton.setAttribute('aria-expanded','false');closeLkaPanel();}if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){e.preventDefault();if(selected)closeDetail();if(!panelOpen)setPanel(true);document.querySelector('#search').focus();}});
-const measure=createMapMeasure({map,icon:i,refreshIcons,onToggle:open=>{distanceOpen=open;if(open){closeDetail();closeLkaPanel();hideRiskPanels();document.querySelector('#layer-menu').classList.add('hidden');if(panelOpen)setPanel(false);}}});
+const roadAnalysis=mountRoadAnalysis({
+ map,data,hasOfficeCoords,locationCoords,trigger:document.querySelector('#road-analysis-trigger'),
+ onOpen:()=>{
+  toggleDistance(false);
+  closeLkaPanel();
+  closeDetail();
+  if(panelOpen)setPanel(false);
+  if(mapStyle!=='street')setMapStyle('street',true);
+ },
+});
+const measure=createMapMeasure({map,icon:i,refreshIcons,onToggle:open=>{distanceOpen=open;if(open){roadAnalysis.hide();closeDetail();closeLkaPanel();hideRiskPanels();document.querySelector('#layer-menu').classList.add('hidden');if(panelOpen)setPanel(false);}}});
 function toggleDistance(open){measure.setOpen(open);}
 function showFamily(id){directoryParentId=id;directory.setParent(id);query='';document.querySelector('#search').value='';closeDetail();setPanel(true);render();document.querySelector('#directory-back').focus({preventScroll:true});updateViewForRows();}
 const directory=createDirectory({data,icon:i,escape:esc,coordinateLabel,onFamily:showFamily,onLocation:openDetail,onMap:()=>{setPanel(false);updateViewForRows();},onReadiness:id=>{location.hash='sarpras/'+id;},onClose:()=>setPanel(false)});
