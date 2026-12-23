@@ -340,7 +340,7 @@
 
 @media (max-width: 1220px) {
   #app { --masthead-height: 62px; }
-  .masthead-inner { grid-template-columns: 1fr auto; gap: 6px; }
+  .masthead-inner { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
   .masthead-actions #site-menu-toggle { display: flex; }
   .site-navigation {
     position: absolute;
@@ -354,13 +354,32 @@
     color: #17352e;
     border: 1px solid #c9ded4;
     border-radius: 11px;
+    gap: 3px;
     padding: 7px;
+    max-height:calc(100dvh - var(--masthead-height) - 22px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
     box-shadow: 0 16px 36px #1223324c;
   }
   .site-navigation.mobile-open { display: flex; }
-  .site-nav-group summary { justify-content: space-between; }
-  .site-nav-group[open] summary,.home-view .site-nav-group[open] summary { background: #e7f0eb; }
-  .site-nav-dropdown { position: static; width: auto; border: 0; box-shadow: none; padding-left: 14px; }
+  .site-navigation > a,.site-navigation .site-nav-group > summary {
+    justify-content:flex-start;gap:11px;min-height:46px;padding:9px 11px;
+  }
+  .site-nav-group > summary > svg:last-child {margin-inline-start:auto;flex:none}
+  .site-nav-group[open] > summary > svg:last-child {transform:rotate(180deg)}
+  #app .site-navigation > a:is(:hover,[aria-current=page]),
+  #app .site-nav-group > summary:hover,
+  #app .site-nav-group[open] > summary,
+  #app .site-nav-group:has([aria-current=page]) > summary {
+    background:#e7f0eb;box-shadow:none;
+  }
+  .site-nav-dropdown {
+    position:static;width:auto;min-width:0;border:0;box-shadow:none;
+    padding:3px 0 5px 18px;background:none;
+  }
+  .site-nav-dropdown a {min-height:44px;white-space:normal;}
+  .site-nav-dropdown a svg {flex:none}
+  .site-navigation :is(a,summary):focus-visible {outline-offset:-3px}
 }
 
 @media (max-width: 560px) {
@@ -721,15 +740,6 @@
   .siska-brand-group,.siska-bnpb,.siska-brand-group .sekar-signature {gap:5px}
   .siska-bnpb img {width:32px;height:32px}
 }
-@media(max-width:360px){
-  .summary-view .siska-brand-group .sekar-signature small {font-size:8px}
-  .summary-view .masthead-inner {padding-inline:8px}
-  .summary-view .masthead-actions {gap:3px}
-}
-@media(max-width:360px){
-  #app.summary-view .masthead-actions > button {width:34px;min-width:0;padding-inline:0;justify-content:center}
-}
-
 @media(min-width:1221px) {
   .masthead-inner {grid-template-columns:auto minmax(0,1fr) auto;padding-inline:clamp(20px,3vw,48px);gap:12px}
   .masthead-inner .site-navigation {justify-self:center;gap:2px}
@@ -750,7 +760,6 @@
 .editorial-view .masthead-actions button {border-color:#c4dfd05c}
 .editorial-view .site-navigation > a:hover,.editorial-view .site-nav-group summary:hover,
 .editorial-view .masthead-actions button:hover {background:#e2f8e530}
-.site-navigation > a,.site-nav-group > summary {gap:6px}
 @media(min-width:1221px) and (max-width:1320px) {
   .masthead-inner .site-navigation > a,.masthead-inner .site-navigation summary {padding-inline:5px}
 }
@@ -775,4 +784,23 @@
 
 .sekar-about .interface-icon {
   width:24px;height:24px;color:#286d61;
+}
+
+
+@media(max-width:640px) {
+  .masthead-inner {padding-inline:clamp(10px,3vw,18px)}
+  .masthead-actions {gap:6px}
+  .masthead-actions > button {
+    justify-content:center;width:42px;height:42px;min-width:42px;padding:0;position:relative;
+  }
+  .masthead-actions #disaster-trigger .disaster-label {display:none}
+  .masthead-actions #disaster-trigger [data-count]:not([hidden]) {
+    position:absolute;inset:-3px -3px auto auto;margin:0;
+    border:1px solid #fff;padding-inline:3px;
+  }
+  .siska-brand-group,.siska-brand-group .sekar-signature,.diana-wordmark {min-width:0}
+  .siska-bnpb img {width:clamp(23px,7vw,32px);height:clamp(23px,7vw,32px)}
+  .sekar-hero-actions {display:grid;gap:8px;max-width:360px;margin-top:20px}
+  .sekar-hero-actions a {justify-content:space-between;min-height:46px;padding-inline:14px}
+  .sekar-hero-footer {padding-bottom:42px}
 }

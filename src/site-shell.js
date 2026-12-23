@@ -16,22 +16,22 @@ export function siteMasthead(icon) {
         <span class="siska-bnpb" hidden><span aria-hidden="true">×</span><img src="/brand/bnpb.png" width="40" height="40" alt="BNPB"></span>
       </div>
       <nav class="site-navigation" id="site-navigation" aria-label="Navigasi utama">
-        <a id="home-nav" href="#beranda">${interfaceIcon('home')}Beranda</a>
+        <a id="home-nav" href="#beranda">${interfaceIcon('home')}<span>Beranda</span></a>
         <details class="site-nav-group">
-          <summary>${interfaceIcon('layers')} Monitoring Peta ${icon('chevron-down')}</summary>
+          <summary>${interfaceIcon('layers')}<span>Monitoring Peta</span> ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
             <a id="map-nav" href="#peta">${interfaceIcon('layers')}<span>Peta Risiko Bencana</span></a>
             <a id="summary-nav" href="#ringkasan">${interfaceIcon('monitoring')}<span>Ringkasan Pantauan X BNPB</span></a>
           </div>
         </details>
         <details class="site-nav-group">
-          <summary>${interfaceIcon('risk')} Kesiapsiagaan ${icon('chevron-down')}</summary>
+          <summary>${interfaceIcon('risk')}<span>Kesiapsiagaan</span> ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
             <a id="readiness-nav" href="#sarpras">${interfaceIcon('risk')}<span>Sarpras &amp; Simulasi</span></a>
             <a id="juknis-nav" href="#juknis">${interfaceIcon('guides')}<span>Referensi Juknis</span></a>
           </div>
         </details>
-        <a id="news-nav" href="#berita">${interfaceIcon('news')}Berita Bencana</a>
+        <a id="news-nav" href="#berita">${interfaceIcon('news')}<span>Berita Bencana</span></a>
       </nav>
       <div class="masthead-actions">
         <button type="button" id="site-search-trigger" aria-label="Cari di DIANA" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di DIANA (Ctrl/⌘ + K)">${interfaceIcon('search')}</button>
