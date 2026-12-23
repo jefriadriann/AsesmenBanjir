@@ -658,18 +658,32 @@
   background-image:url('/brand/diana-wordmark-light.webp');
 }
 .siska-identity {
-  display:grid;grid-template-columns:minmax(110px,.58fr) minmax(0,1fr);
-  gap:clamp(24px,6vw,94px);align-items:center;
-  max-width:1120px;margin:auto;padding:clamp(30px,6vw,84px) clamp(24px,6vw,72px);
+  display:grid;grid-template-columns:minmax(115px,.32fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,64px);align-items:center;
+  max-width:1280px;margin:auto;padding:clamp(30px,6vw,84px) clamp(16px,4vw,64px);
   color:#102a43;
 }
 .diana-lockup {display:block;width:min(100%,270px);height:auto;justify-self:center}
 .siska-identity h2 {margin:0;font:780 clamp(24px,3.1vw,40px)/1.17 var(--font-heading)}
-.siska-identity p {margin:16px 0 0;font-size:clamp(15px,1.35vw,18px);line-height:1.75;color:#354f60}
-@media(max-width:640px){
-  .sekar-signature .diana-mark {width:34px;height:38px}
+.diana-philosophy {
+  width:100%;margin-top:20px;border-collapse:collapse;text-align:left;
+  font-size:clamp(14px,1.2vw,16px);line-height:1.56;color:#354f60;
+}
+.diana-philosophy :is(th,td) {
+  padding:clamp(8px,1.25vw,15px);border-bottom:1px solid #cddbd8;
+  vertical-align:top;overflow-wrap:anywhere;
+}
+.diana-philosophy th {color:#102a43;font-weight:750}
+.diana-philosophy th:first-child {width:28%}
+.diana-philosophy thead {background:#e6efec}
+.diana-philosophy strong {color:#102a43}
+@media(max-width:760px){
   .siska-identity {grid-template-columns:1fr;gap:24px}
   .diana-lockup {width:min(50vw,170px)}
+}
+@media(max-width:640px){
+  .sekar-signature .diana-mark {width:34px;height:38px}
+  .diana-philosophy th:first-child {width:34%}
 }
 @media(prefers-reduced-motion:no-preference){
   .site-landing:not([hidden]) .sekar-hero-content > * {

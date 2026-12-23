@@ -69,7 +69,16 @@ export function siteLanding({icon}) {
       <img class="diana-lockup" src="/brand/diana-lockup.webp" width="560" height="596" loading="lazy" decoding="async" alt="Logo DIANA dengan dua bangunan dan jalur bercabang">
       <div class="diana-identity-copy">
         <h2 id="siska-identity-title">Filosofi logo DIANA</h2>
-        <p>Logo DIANA menampilkan kantor perwakilan dan Lokasi Kerja Alternatif yang dihubungkan oleh satu jalur bercabang. Perspektif tiga perempat menggambarkan cara DIANA melihat risiko dari berbagai sisi, mulai dari kondisi wilayah hingga kesiapan kantor. Jalur berujung tembaga menandai pilihan yang telah disiapkan agar kegiatan dapat berlanjut ketika kantor utama terdampak. Aksen yang sama pada huruf A terakhir menegaskan bahwa kesiapsiagaan dimulai sebelum gangguan terjadi.</p>
+        <table class="diana-philosophy" aria-labelledby="siska-identity-title">
+          <thead><tr><th scope="col">Elemen</th><th scope="col">Filosofi</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sudut pandang tiga perempat</th><td>Konsep visualnya diarahkan sekitar <strong>35° dari tampak depan dengan elevasi 20°</strong>. Dari sudut ini, muka, sisi, dan bagian atas bangunan terlihat sekaligus. Itu mencerminkan cara DIANA membaca risiko dengan melihat <strong>kondisi wilayah, peringatan resmi, dan kesiapan kantor</strong> secara bersamaan.</td></tr>
+            <tr><th scope="row">Dua massa bangunan</th><td>Blok tinggi mewakili <strong>kantor perwakilan (KPw)</strong> sebagai lokasi utama kegiatan. Blok kedua mewakili <strong>Lokasi Kerja Alternatif (LKA)</strong>, tempat fungsi kantor dapat dilanjutkan ketika lokasi utama terdampak.</td></tr>
+            <tr><th scope="row">Jalur gading yang bercabang</th><td>Jalur lurus menggambarkan kegiatan sehari-hari. Cabang yang melengkung menggambarkan perpindahan ke lokasi alternatif. Keduanya berangkat dari satu jalur untuk menunjukkan bahwa <strong>lokasinya bisa berubah, sementara fungsi yang dijalankan berlanjut.</strong></td></tr>
+            <tr><th scope="row">Biru tua, gading, dan tembaga</th><td>Biru tua memberi kesan stabil pada kedua bangunan. Gading membuat jalur terbaca jelas di tengah massa biru. Tembaga ditempatkan di ujung cabang untuk menandai <strong>tujuan yang sudah disiapkan</strong> dan menarik perhatian ke sana.</td></tr>
+            <tr><th scope="row">Dua huruf A</th><td>A pertama berwarna biru, bersudut, dan berpalang lurus, mengikuti ketegasan bangunan utama. A terakhir berwarna tembaga dengan bahu melengkung dan palang miring, mengulang gerak jalur alternatif.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
     <section class="sekar-about" aria-labelledby="sekar-about-title">
