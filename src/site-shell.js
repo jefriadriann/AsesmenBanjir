@@ -8,7 +8,7 @@ export function siteMasthead(icon) {
       <div class="siska-brand-group">
         <div class="institution-brand bi-brand">
           <img src="/bank-logos/bank-indonesia.svg" width="37" height="37" alt="">
-          <span>Bank<br>Indonesia</span>
+          <span>BANK<br>INDONESIA</span>
         </div>
       <a class="sekar-signature" href="#beranda" aria-label="DIANA, Dashboard Mitigasi Bencana, beranda">
         <img class="diana-mark" src="/brand/diana-mark.webp" alt="" width="46" height="50">
