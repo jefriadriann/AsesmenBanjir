@@ -820,6 +820,8 @@
 .dr-brand {padding-inline-start:10px;border-inline-start:1px solid #7395a05c}
 :is(.home-view,.map-view,.summary-view,.editorial-view) .bi-brand {color:#d5ebff}
 @media (min-width:1221px) and (max-width:1390px) {
+  .bi-brand {font-size:10px}
+  .site-navigation .interface-icon {width:20px;height:20px}
   .masthead-actions #disaster-trigger .disaster-label {display:none}
   .masthead-inner {padding-inline:18px}
   .masthead-end {gap:8px}
@@ -855,4 +857,9 @@
   .siska-bnpb img {width:19px;height:19px}
   .institution-brand {gap:4px;font-size:9px}
   .diana-wordmark > span {width:64px}
+}
+@media (min-width:1391px) {
+  #app.summary-view .masthead-inner {padding-inline:clamp(18px,1.6vw,36px)}
+  #app.summary-view .site-navigation > a,
+  #app.summary-view .site-navigation summary {padding-inline:6px}
 }
