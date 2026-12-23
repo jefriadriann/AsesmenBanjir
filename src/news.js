@@ -63,7 +63,9 @@ export function createNews({onUpdate = () => {}} = {}) {
       const selected=new Set(headlines.map(article=>article.url));
       const rest=items.filter(article=>!selected.has(article.url));
       feature.hidden=!headlines.length;
-      host.querySelector('#news-headlines').innerHTML=headlines.map(article=>articleCard(article,true)).join('');
+      const shelf=host.querySelector('#news-headlines');
+      shelf.dataset.count=headlines.length;
+      shelf.innerHTML=headlines.map(article=>articleCard(article,true)).join('');
       host.querySelector('#news-grid').innerHTML=rest.slice(0,limit).map(article=>articleCard(article)).join('');
       const more=host.querySelector('#news-more');
       more.classList.toggle('hidden',rest.length<=limit);
@@ -92,7 +94,7 @@ export function createNews({onUpdate = () => {}} = {}) {
     host.innerHTML = `<div class="news-heading"><div><h1>Berita Bencana</h1><p>Laporan kejadian di Indonesia dan pembaruan BMKG.</p></div><button id="news-refresh" ${loading ? 'disabled' : ''}>${loading ? 'Memuat…' : 'Perbarui berita'}</button></div>
       <div class="news-topic-shortcuts" role="group" aria-label="Topik bencana">${featuredTopics.map(id=>{
         const item=NEWS_TOPICS.find(topic=>topic.id===id);
-        return `<button type="button" data-news-topic="${id}" aria-pressed="${topic===id}"><img alt="" src="/news/${id}.webp" width="56" height="40" loading="lazy"><span>${esc(item.label)}</span></button>`;
+        return `<button type="button" data-news-topic="${id}" aria-pressed="${topic===id}"><span>${esc(item.label)}</span></button>`;
       }).join('')}</div>
       <div class="news-tools"><label class="news-search-label">Cari berita<input id="news-search" type="search" placeholder="Gempa, banjir, atau nama wilayah…" value="${esc(query)}"></label>
       <label>Topik<select id="news-topic"><option value="all">Semua bencana</option>${NEWS_TOPICS.map(item => `<option value="${item.id}" ${topic === item.id ? 'selected' : ''}>${item.label}</option>`).join('')}</select></label>

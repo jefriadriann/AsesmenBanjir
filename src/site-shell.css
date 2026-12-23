@@ -713,3 +713,29 @@
   .site-navigation > a > svg,.site-nav-group > summary > svg:first-child {padding:2px;width:12px;height:12px}
   .masthead-inner .site-navigation > a,.masthead-inner .site-navigation summary {padding-inline:5px}
 }
+
+/* Interface artwork shared by the masthead and map. */
+.interface-icon {
+  display:block;width:22px;height:22px;object-fit:contain;flex:none;
+}
+.site-navigation .interface-icon {
+  border-radius:7px;padding:4px;width:25px;height:25px;
+  background:#def1f2;
+}
+.site-navigation [aria-current="page"] .interface-icon {background:#c5f3ed}
+.masthead-actions .interface-icon {width:20px;height:20px}
+.sekar-masthead:not(:is(.home-view *, .map-view *, .summary-view *, .editorial-view *)) .masthead-actions .interface-icon {
+  filter:brightness(0) saturate(100%) invert(26%) sepia(20%) saturate(1567%) hue-rotate(143deg);
+}
+#app.editorial-view > .sekar-masthead,
+#app.summary-view > .sekar-masthead {
+  background:linear-gradient(110deg,#071e32,#0b3445);border-color:#24495a;
+}
+#app.summary-view .workspace-heading {
+  background:#082a3d url('/brand/interface/risk-cover.webp') right center / cover no-repeat;
+  border-color:#274a5c;
+}
+
+.sekar-about .interface-icon {
+  width:30px;height:30px;padding:5px;background:#e0f1f2;border-radius:8px;
+}

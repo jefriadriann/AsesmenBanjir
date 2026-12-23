@@ -12,3 +12,7 @@
 .survey-simulation dt {font-size:12px;color:#46635c}
 .survey-simulation dd {margin:3px 0 0;font-weight:700}
 .survey-kpi-grid small {display:block;margin-top:5px}
+
+.survey-landing-hero {
+  background:#082a3d url('/brand/interface/risk-cover.webp') right center / cover no-repeat;
+}

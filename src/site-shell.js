@@ -1,3 +1,4 @@
+import {interfaceIcon} from './interface-assets.js';
 import {lkaSource,lkaStatuses} from './lka-data.js';
 import {landscapeBackground,landscapeControls,landscapeCredits} from './site-landscapes.js';
 
@@ -12,27 +13,27 @@ export function siteMasthead(icon) {
         <span class="siska-bnpb" hidden><span aria-hidden="true">×</span><img src="/brand/bnpb.png" width="40" height="40" alt="BNPB"></span>
       </div>
       <nav class="site-navigation" id="site-navigation" aria-label="Navigasi utama">
-        <a id="home-nav" href="#beranda">${icon('map-pin')}Beranda</a>
+        <a id="home-nav" href="#beranda">${interfaceIcon('home')}Beranda</a>
         <details class="site-nav-group">
-          <summary>${icon('map')} Monitoring Peta ${icon('chevron-down')}</summary>
+          <summary>${interfaceIcon('layers')} Monitoring Peta ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
-            <a id="map-nav" href="#peta">${icon('map')}<span>Peta Risiko Bencana</span></a>
-            <a id="summary-nav" href="#ringkasan">${icon('layout-dashboard')}<span>Ringkasan Pantauan X BNPB</span></a>
+            <a id="map-nav" href="#peta">${interfaceIcon('layers')}<span>Peta Risiko Bencana</span></a>
+            <a id="summary-nav" href="#ringkasan">${interfaceIcon('monitoring')}<span>Ringkasan Pantauan X BNPB</span></a>
           </div>
         </details>
         <details class="site-nav-group">
-          <summary>${icon('shield-check')} Kesiapsiagaan ${icon('chevron-down')}</summary>
+          <summary>${interfaceIcon('risk')} Kesiapsiagaan ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
-            <a id="readiness-nav" href="#sarpras">${icon('shield-check')}<span>Sarpras &amp; Simulasi</span></a>
-            <a id="juknis-nav" href="#juknis">${icon('book-open')}<span>Referensi Juknis</span></a>
+            <a id="readiness-nav" href="#sarpras">${interfaceIcon('risk')}<span>Sarpras &amp; Simulasi</span></a>
+            <a id="juknis-nav" href="#juknis">${interfaceIcon('guides')}<span>Referensi Juknis</span></a>
           </div>
         </details>
-        <a id="news-nav" href="#berita">${icon('newspaper')}Berita Bencana</a>
+        <a id="news-nav" href="#berita">${interfaceIcon('news')}Berita Bencana</a>
       </nav>
       <div class="masthead-actions">
-        <button type="button" id="site-search-trigger" aria-label="Cari di DIANA" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di DIANA (Ctrl/⌘ + K)">${icon('search')}</button>
+        <button type="button" id="site-search-trigger" aria-label="Cari di DIANA" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di DIANA (Ctrl/⌘ + K)">${interfaceIcon('search')}</button>
         <button type="button" id="disaster-trigger" aria-label="Pusat pantauan bencana" aria-haspopup="dialog" aria-controls="disaster-center">
-          ${icon('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span>
+          ${interfaceIcon('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span>
         </button>
         <button type="button" id="site-menu-toggle" aria-label="Buka navigasi" aria-controls="site-navigation" aria-expanded="false">${icon('menu')}</button>
       </div>
@@ -78,10 +79,10 @@ export function siteLanding({icon}) {
         <p>Gunakan DIANA untuk meninjau kantor perwakilan (KPw), Sentra Kas Mitra Utama (SKMU), dan Lokasi Kerja Alternatif (LKA). Temukan lokasi di peta, aktifkan lapisan yang sesuai, lalu buka hasil survei untuk melihat kesiapan kantor yang ditinjau.</p>
       </div>
       <ul aria-label="Jelajahi fitur DIANA">
-        <li><a href="#peta">${icon('map')}<span><strong>Peta jaringan dan risiko</strong><small>Lokasi kantor dan SKMU, kajian InaRISK BNPB, dan lapisan pendukung.</small></span>${icon('arrow-up-right')}</a></li>
-        <li><a href="#ringkasan">${icon('layout-dashboard')}<span><strong>Pantauan bencana</strong><small>Peringatan cuaca BMKG dan ringkasan prakiraan berbasis dampak.</small></span>${icon('arrow-up-right')}</a></li>
-        <li><a href="#berita">${icon('newspaper')}<span><strong>Berita bencana</strong><small>Ikuti laporan kejadian dan tanggal publikasi dari sumber berita.</small></span>${icon('arrow-up-right')}</a></li>
-        <li><a href="#sarpras">${icon('shield-check')}<span><strong>Kesiapsiagaan kantor</strong><small>Inventaris peralatan, kesiapan fasilitas, dan dokumentasi simulasi.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#peta">${interfaceIcon('layers')}<span><strong>Peta jaringan dan risiko</strong><small>Lokasi kantor dan SKMU, kajian InaRISK BNPB, dan lapisan pendukung.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#ringkasan">${interfaceIcon('monitoring')}<span><strong>Pantauan bencana</strong><small>Peringatan cuaca BMKG dan ringkasan prakiraan berbasis dampak.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#berita">${interfaceIcon('news')}<span><strong>Berita bencana</strong><small>Ikuti laporan kejadian dan tanggal publikasi dari sumber berita.</small></span>${icon('arrow-up-right')}</a></li>
+        <li><a href="#sarpras">${interfaceIcon('risk')}<span><strong>Kesiapsiagaan kantor</strong><small>Inventaris peralatan, kesiapan fasilitas, dan dokumentasi simulasi.</small></span>${icon('arrow-up-right')}</a></li>
       </ul>
     </section>
     <section class="sekar-map-guide" aria-labelledby="sekar-map-guide-title">

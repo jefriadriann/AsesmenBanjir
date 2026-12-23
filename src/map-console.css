@@ -373,3 +373,7 @@
 .map-console .console-menu:first-child > summary > svg:first-child {background:#ffe6b3;color:#6a4b1a}
 .risk-sheet .flood-hazard-legend {width:64px}
 .risk-sheet .monev-option details p {margin:6px 0;color:#405e52;line-height:1.45}
+
+.map-console .console-menu > summary > .interface-icon {
+  width:24px;height:24px;padding:4px;background:#e1f4f4;border-radius:6px;
+}

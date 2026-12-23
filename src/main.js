@@ -1,3 +1,4 @@
+import {interfaceIcon} from './interface-assets.js';
 import {mountMagmaVolcanoMap} from './magma-volcano-map.js';
 import {mountLkaMap} from './lka-map.js';
 import {lkaByOffice, lkaStatuses} from './lka-data.js';
@@ -63,20 +64,20 @@ document.querySelector('.app-main').insertAdjacentHTML('beforeend',`
 <section class="explorer panel-hidden" aria-label="Peta dan direktori jaringan">
 <div class="explorer-top map-console">
  <div class="console-menus">
-  <details class="console-menu"><summary>${i('layers')}<span>Lapisan risiko</span>${i('chevron-down')}</summary>
+  <details class="console-menu"><summary>${interfaceIcon('layers')}<span>Lapisan risiko</span>${i('chevron-down')}</summary>
    <div class="console-sheet risk-sheet">
     <div id="risk-layer-buttons" aria-label="Lapisan risiko">
     <button id="volcano-map-toggle" type="button" aria-pressed="false"><img class="monev-preview" src="/news/volcano.webp" width="40" height="34" alt=""><span>Gunung api · MAGMA</span></button>
     </div>
    </div>
   </details>
-  <details class="console-menu"><summary>${i('triangle-alert')}<span>Prioritas</span>${i('chevron-down')}</summary>
+  <details class="console-menu"><summary>${interfaceIcon('monitoring')}<span>Prioritas</span>${i('chevron-down')}</summary>
    <div class="console-sheet">
     <button id="news-map-toggle" type="button" aria-pressed="false"><img class="menu-photo" src="/news/flood.webp" width="30" height="28" alt=""><span>Penanda berita</span></button>
     <button id="watch-priority" type="button" aria-haspopup="dialog" aria-controls="watch-dialog">${i('bell')}<span>Prioritas pantauan</span></button>
    </div>
   </details>
-  <details class="console-menu"><summary>${i('network')}<span>Lokasi &amp; wilayah</span>${i('chevron-down')}</summary>
+  <details class="console-menu"><summary>${interfaceIcon('people')}<span>Lokasi &amp; wilayah</span>${i('chevron-down')}</summary>
    <div class="console-sheet">
     <button data-type="all" class="active" aria-pressed="true">${i('globe')}<span>Semua lokasi</span></button>
     <button data-type="kpw" aria-pressed="false"><img class="menu-photo" src="/bank-logos/bank-indonesia.svg" width="30" height="28" alt=""><span>KPw Bank Indonesia</span></button>
@@ -89,7 +90,7 @@ document.querySelector('.app-main').insertAdjacentHTML('beforeend',`
     </details>
    </div>
   </details>
-  <details class="console-menu console-tools"><summary>${i('sliders-horizontal')}<span>Tools</span>${i('chevron-down')}</summary>
+  <details class="console-menu console-tools"><summary>${interfaceIcon('settings')}<span>Tools</span>${i('chevron-down')}</summary>
    <div class="console-sheet">
     <button id="layers" type="button" aria-controls="layer-menu" aria-expanded="false"><img class="menu-photo" src="/brand/landscapes/bromo-960.webp" width="30" height="28" alt=""><span>Jenis Peta</span></button>
     <button id="map-measure" type="button" aria-pressed="false">${i('ruler')}<span>Ukur Jarak</span></button>
