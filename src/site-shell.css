@@ -710,14 +710,13 @@
 
 .interface-icon {
   display:block;
-  width:20px;
-  height:20px;
+  width:24px;
+  height:24px;
   flex:none;
-  background-color:currentColor;
-  mask:var(--interface-icon) center / contain no-repeat;
-  forced-color-adjust:none;
+  fill:currentColor;
+  stroke:none;
 }
-.site-navigation .interface-icon,.masthead-actions .interface-icon {width:18px;height:18px}
+.site-navigation .interface-icon,.masthead-actions .interface-icon {width:22px;height:22px}
 #app.editorial-view > .sekar-masthead,
 #app.summary-view > .sekar-masthead {
   background:linear-gradient(110deg,#071e32,#0b3445);border-color:#24495a;
@@ -728,5 +727,5 @@
 }
 
 .sekar-about .interface-icon {
-  width:21px;height:21px;color:#286d61;
+  width:24px;height:24px;color:#286d61;
 }
