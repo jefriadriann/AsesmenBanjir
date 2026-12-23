@@ -43,7 +43,7 @@
 }
 .console-menu:first-child summary {background:#173952;color:#f0f8ff}
 .console-menu:first-child summary svg:last-child {color:#a9cee6}
-.console-menu:has(button[aria-pressed=true]:not([data-type="all"])) summary::after {
+.console-menu:has(button[aria-pressed=true]:not([data-type="all"])) > summary::after {
   content:""; width:6px; height:6px; border-radius:50%; background:#37b7ae;
 }
 .console-sheet {
@@ -225,7 +225,7 @@
 .map-active .console-menu:not(:first-child) summary:hover,
 .map-active .console-view button:hover {background:#456050;border-color:#8ba58a}
 .map-active .console-view #panel-toggle {color:#f0f8e9;background:#3e5d4d;border-color:#799980}
-.map-active .console-menu:has(button[aria-pressed=true]:not([data-type="all"])) summary::after {background:#87d9b0}
+.map-active .console-menu:has(button[aria-pressed=true]:not([data-type="all"])) > summary::after {background:#87d9b0}
 .map-active .is-terrain #map {background:#c7dde0}
 .map-active .is-terrain .map-vignette {display:none}
 .map-active .is-terrain .leaflet-control-attribution {background:#f6faefee;color:#2f5144}
@@ -371,4 +371,50 @@
 
 .map-console .console-menu > summary > .interface-icon {
   width:22px;height:22px;
+}
+
+/* Leave most of the viewport available for map inspection on compact screens. */
+@media (max-width:720px), (max-height:500px) and (pointer:coarse) {
+  .map-active .console-menus:has(.risk-sheet) > .console-menu:first-child[open] {position:static}
+  .map-active .console-sheet.risk-sheet {
+    top:calc(100% + 6px);
+    width:min(355px,calc(100vw - 20px));
+    max-height:38dvh;
+    padding:4px;
+  }
+  .map-active .risk-sheet .monev-option {padding:5px 7px}
+  .map-active .risk-sheet #risk-layer-buttons .risk-primary-row > button,
+  .risk-sheet .monev-option > label {min-height:36px;gap:7px}
+  .risk-sheet .monev-preview {width:30px;height:27px;flex-basis:30px}
+  .risk-sheet .monev-option > details {margin:0 0 0 37px}
+  .map-active .console-menu:first-child .risk-sheet .monev-option details > summary {
+    min-height:27px;padding:3px 0;border-color:transparent;font-size:12px;
+  }
+
+  .map-active .inarisk-panel {
+    inset:auto 10px 34px;
+    width:min(100% - 20px,420px);
+    max-height:min(42dvh,calc(100% - var(--map-controls-bottom) - 38px));
+    margin-left:auto;
+    padding:0;
+    overscroll-behavior:contain;
+    scroll-padding-top:48px;
+  }
+  .map-active .inarisk-head {
+    position:sticky;
+    top:0;
+    z-index:1;
+    padding:0 5px 0 12px;
+    min-height:42px;
+    background:#1c3749;
+    border-bottom:1px solid #708c9b55;
+  }
+  .map-active .inarisk-head h2 {margin:0;font-size:17px}
+  .map-active .inarisk-head button {width:42px;height:42px;padding:0}
+  .map-active .inarisk-panel [data-inarisk-flood] {padding:9px 12px 12px}
+  .map-active #inarisk-status {padding:5px 8px;line-height:1.45}
+  .map-active .inarisk-service-label {margin:6px 0 8px}
+  .map-active .inarisk-opacity-label {margin-top:8px}
+  .map-active .inarisk-opacity-label input {margin-top:3px}
+  .map-active #inarisk-legend {margin-top:8px;padding-top:8px}
 }
