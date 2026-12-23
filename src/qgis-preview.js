@@ -20,7 +20,7 @@ function openSibolgaReport(trigger) {
           <span class="qgis-callout qgis-callout-office" aria-hidden="true">KPw Sibolga</span>
           <span class="qgis-callout qgis-callout-flood" aria-hidden="true">Area risiko banjir</span>
         </div>
-        <figcaption>Ekspor QGIS · Kota Sibolga <a href="${sibolgaPng}" download="Peta-QGIS-Sibolga.png">Unduh PNG</a></figcaption>
+        <figcaption>Ekspor QGIS · Kota Sibolga <span class="qgis-report-links"><a href="${sibolgaPng}" target="_blank" rel="noopener">Buka ukuran penuh ↗</a><a href="${sibolgaPng}" download="Peta-QGIS-Sibolga.png">Unduh PNG</a></span></figcaption>
       </figure>
       <section class="qgis-report-analysis" aria-labelledby="qgis-readout">
         <h3 id="qgis-readout">Risiko banjir terkonsentrasi di sebagian wilayah</h3>

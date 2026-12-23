@@ -48,3 +48,5 @@
 .qgis-key.office {background:#dfcd4f}
 .qgis-report-analysis aside {border-left:3px solid #a47b3b;background:#f6efdf;border-radius:0 8px 8px 0;padding:12px 16px}
 @media(max-width:580px){.qgis-report-facts{grid-template-columns:1fr}.qgis-report-analysis{font-size:14px}}
+
+.qgis-report-links {display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:flex-end}
