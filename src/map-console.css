@@ -317,7 +317,7 @@
 
 .map-active .risk-sheet {padding:5px}
 .risk-sheet .risk-catalog {border:0;margin:0;padding:0}
-.map-active .risk-sheet #risk-layer-buttons > button,
+.map-active .risk-sheet #risk-layer-buttons .risk-primary-row > button,
 .map-active .risk-sheet .monev-option {
   background:#f1f6f0;
   border:0;
@@ -325,25 +325,51 @@
   border-radius:0;
   color:#25473e;
 }
-.map-active .risk-sheet #risk-layer-buttons > button,
+.map-active .risk-sheet #risk-layer-buttons .risk-primary-row > button,
 .risk-sheet .monev-option > label {min-height:42px;gap:9px;font-size:13px;font-weight:700}
-.map-active .risk-sheet #risk-layer-buttons > button {padding:8px}
+.map-active .risk-sheet #risk-layer-buttons .risk-primary-row > button {padding:0}
 .risk-sheet .monev-preview {
   display:block;width:40px;height:34px;flex:0 0 40px;
   border-radius:6px;object-fit:cover;background:#123449;
 }
 .risk-sheet .monev-option > details {margin-left:49px}
 .risk-sheet .monev-option input {flex:none}
-.map-active .risk-sheet #risk-layer-buttons > button::after {
+.map-active .risk-sheet #risk-layer-buttons .risk-primary-row > button::after {
   content:'';margin-left:auto;flex:0 0 30px;height:18px;box-sizing:border-box;
   border:1px solid #6a869c;border-radius:99px;
   background:radial-gradient(circle at 8px center,#fff 0 5.5px,transparent 6px),#375268;
 }
-.map-active .risk-sheet #risk-layer-buttons > button[aria-pressed=true] {
+.map-active .risk-sheet #risk-layer-buttons .risk-primary-row > button[aria-pressed=true] {
   background:#e2f1e6;
 }
-.map-active .risk-sheet #risk-layer-buttons > button[aria-pressed=true]::after {
+.map-active .risk-sheet #risk-layer-buttons .risk-primary-row > button[aria-pressed=true]::after {
   background:radial-gradient(circle at 20px center,#172d42 0 5.5px,transparent 6px),#99d7b6;
   border-color:#99d7b6;
 }
-.map-active .risk-sheet #risk-layer-buttons > button:hover {background:#e6f1e8}
+.map-active .risk-sheet #risk-layer-buttons .risk-primary-row > button:hover {background:#e6f1e8}
+
+
+.map-active .risk-sheet .risk-primary-row {padding:8px;box-shadow:none}
+.map-active .risk-sheet .risk-primary-row > button {background:transparent;border:0}
+.map-active .risk-sheet .monev-option details > summary {
+  background:transparent;color:#31594b;box-shadow:none;padding:3px 0;
+}
+.risk-sheet .inarisk-legend-layer {display:grid;gap:5px;margin:8px 0;color:#274638}
+.risk-sheet .inarisk-legend-layer span {color:inherit;font-size:12px}
+.risk-sheet .monev-option details a {color:#1e5953}
+.risk-sheet .risk-primary-row:has(button[aria-pressed=true]) {background:#e2f1e6}
+
+.map-active .console-sheet:not(.risk-sheet) button > :is(svg,.menu-photo) {
+  width:30px;height:28px;flex:0 0 30px;object-fit:cover;border-radius:6px
+}
+.map-active .console-sheet:not(.risk-sheet) button > svg {
+  box-sizing:border-box;padding:6px;background:#dcece5;color:#24634f;stroke-width:1.9
+}
+.map-active .console-sheet button > .menu-photo[src$=".svg"] {object-fit:contain;padding:3px;background:#e5eef2}
+.map-console .console-menu > summary > svg:first-child {
+  box-sizing:content-box;width:15px;height:15px;padding:3px;border-radius:5px;
+  background:#a9d9c6;color:#194a3a;stroke-width:1.8
+}
+.map-console .console-menu:first-child > summary > svg:first-child {background:#ffe6b3;color:#6a4b1a}
+.risk-sheet .flood-hazard-legend {width:64px}
+.risk-sheet .monev-option details p {margin:6px 0;color:#405e52;line-height:1.45}

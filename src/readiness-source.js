@@ -39,8 +39,8 @@ export function createReadiness({data, refreshIcons, onMap}) {
       host.querySelector('[data-office-map]').onclick = () => onMap(office.id);
     } else {
       host.innerHTML = `<header class="survey-landing-hero"><div><p>Survei KPwDN · Akhir 2026</p>
-        <h1>Sarpras &amp; Simulasi</h1><span>Lihat kesiapan peralatan, pelaksanaan simulasi, dan laporan ke DMR per kantor.</span>
-        </div><img src="/sarpras/pump.webp" alt="Pompa air portabel" width="360" height="240"></header>
+        <h1>Sarpras &amp; Simulasi</h1>
+        </div><img src="/brand/kesiapsiagaan/sarpras.webp" alt="Perahu karet untuk evakuasi" width="360" height="240"></header>
         ${surveyOverview()}
         <div class="survey-directory-toolbar"><h2>Direktori KPw</h2><div>
         <label>Cari kantor<input type="search" data-office-query placeholder="Nama KPw atau kota" value="${esc(query)}"></label>

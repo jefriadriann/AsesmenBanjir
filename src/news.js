@@ -4,6 +4,7 @@ import {BMKG_SOURCE, NEWS_REFRESH_MS, NEWS_SOURCES, NEWS_TOPICS, classifyInciden
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const date = value => new Intl.DateTimeFormat('id-ID', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta'}).format(new Date(value)) + ' WIB';
 const PAGE_SIZE = 36;
+const featuredTopics=['flood','landslide','earthquake','volcano','storm'];
 const sourceKinds = new Map([...NEWS_SOURCES, BMKG_SOURCE].map(item => [item.id, item.kind]));
 export function createNews({onUpdate = () => {}} = {}) {
   const host = document.createElement('section');
@@ -53,6 +54,7 @@ export function createNews({onUpdate = () => {}} = {}) {
 
   function cards() {
     const revision=++cardRevision;
+    for(const button of host.querySelectorAll('[data-news-topic]'))button.setAttribute('aria-pressed',String(button.dataset.newsTopic===topic));
     const items=filterNews(data.items,{query,topic,source}).sort(comparePublicationDate);
     host.querySelector('#news-result-count').textContent=`${items.length} berita`;
     host.querySelector('#news-newest-article').textContent=items.length ? `Terbaru ${date(items[0].publishedAt)}`:'';
@@ -87,12 +89,16 @@ export function createNews({onUpdate = () => {}} = {}) {
     onUpdate({data, loading, error});
     if (host.classList.contains('hidden')) return;
     const failedSources = data?.sources?.filter(item => item.status === 'unavailable') || [];
-    host.innerHTML = `<div class="news-heading"><div><span class="news-eyebrow">DIANA</span><h1>Berita kebencanaan</h1><p>Ikuti laporan kejadian dari media dan pembaruan resmi BMKG, dengan fokus pada bencana di Indonesia.</p></div><button id="news-refresh" ${loading ? 'disabled' : ''}>${loading ? 'Memuat…' : 'Perbarui berita'}</button></div>
+    host.innerHTML = `<div class="news-heading"><div><h1>Berita Bencana</h1><p>Laporan kejadian di Indonesia dan pembaruan BMKG.</p></div><button id="news-refresh" ${loading ? 'disabled' : ''}>${loading ? 'Memuat…' : 'Perbarui berita'}</button></div>
+      <div class="news-topic-shortcuts" role="group" aria-label="Topik bencana">${featuredTopics.map(id=>{
+        const item=NEWS_TOPICS.find(topic=>topic.id===id);
+        return `<button type="button" data-news-topic="${id}" aria-pressed="${topic===id}"><img alt="" src="/news/${id}.webp" width="56" height="40" loading="lazy"><span>${esc(item.label)}</span></button>`;
+      }).join('')}</div>
       <div class="news-tools"><label class="news-search-label">Cari berita<input id="news-search" type="search" placeholder="Gempa, banjir, atau nama wilayah…" value="${esc(query)}"></label>
       <label>Topik<select id="news-topic"><option value="all">Semua bencana</option>${NEWS_TOPICS.map(item => `<option value="${item.id}" ${topic === item.id ? 'selected' : ''}>${item.label}</option>`).join('')}</select></label>
       <label>Sumber<select id="news-source"><option value="all">Semua portal</option>${[...NEWS_SOURCES, BMKG_SOURCE].map(item => `<option value="${item.id}" ${source === item.id ? 'selected' : ''}>${item.name}</option>`).join('')}</select></label>
       <button id="news-reset">Atur ulang filter</button></div>
-      <div id="news-status" role="status">${error ? `<p class="news-error">${esc(error)} ${data ? 'Berita terakhir tetap ditampilkan; belum diperbarui.' : ''}</p>` : data ? `<p>${data.stale ? 'Menampilkan salinan berita terakhir.' : ''}</p>` : '<p>Memuat berita terbaru…</p>'}
+      <div id="news-status" role="status">${error ? `<p class="news-error">${esc(error)} ${data ? 'Berita terakhir tetap ditampilkan; belum diperbarui.' : ''}</p>` : data ? (data.stale ? '<p>Menampilkan salinan berita terakhir.</p>' : '') : '<p>Memuat berita terbaru…</p>'}
       ${failedSources.length ? `<p class="news-source-warning">Belum terhubung: ${esc(failedSources.map(item => item.name).join(', '))}. Sumber lain tetap ditampilkan.</p>` : ''}</div>
       <section id="news-feature" hidden aria-labelledby="news-feature-title"><h2 id="news-feature-title">Berita pilihan</h2><div id="news-headlines" class="news-headlines"></div></section>
       <div class="news-freshness"><span id="news-result-count"></span><span id="news-newest-article"></span></div>
@@ -107,6 +113,11 @@ export function createNews({onUpdate = () => {}} = {}) {
     };
     host.querySelector('#news-refresh').onclick = () => load(true);
     host.querySelector('#news-search').oninput = event => { query = event.target.value; limit = PAGE_SIZE; if (data) cards(); };
+    for(const button of host.querySelectorAll('[data-news-topic]')) button.onclick=()=>{
+      const select=host.querySelector('#news-topic');
+      select.value=topic===button.dataset.newsTopic?'all':button.dataset.newsTopic;
+      select.dispatchEvent(new Event('change'));
+    };
     host.querySelector('#news-topic').onchange = event => { topic = event.target.value; limit = PAGE_SIZE; if (data) cards(); };
     host.querySelector('#news-source').onchange = event => { source = event.target.value; limit = PAGE_SIZE; if (data) cards(); };
     host.querySelector('#news-reset').onclick = () => { query = ''; topic = 'all'; source = 'all'; limit = PAGE_SIZE; render(); };

@@ -15,61 +15,71 @@
       "width": 3933,
       "height": 1512,
       "credit": "Kementerian Kehutanan",
-      "legend": "json"
+      "legend": "json",
+      "landClipped": true
     },
     "bahaya_cuaca_ekstrem": {
       "width": 5244,
       "height": 2016,
       "credit": "BNPB InaRISK",
-      "legend": "png"
+      "legend": "png",
+      "landClipped": true
     },
     "bahaya_gempa": {
       "width": 5244,
       "height": 2016,
       "credit": "BNPB InaRISK",
-      "legend": "png"
+      "legend": "png",
+      "landClipped": true
     },
     "bahaya_karhutla": {
       "width": 5244,
       "height": 2016,
       "credit": "BNPB InaRISK",
-      "legend": "png"
+      "legend": "png",
+      "landClipped": true
     },
     "bahaya_kekeringan": {
       "width": 5244,
       "height": 2016,
       "credit": "BNPB InaRISK",
-      "legend": "png"
+      "legend": "png",
+      "landClipped": true
     },
     "bahaya_longsor": {
       "width": 5244,
       "height": 2016,
       "credit": "BNPB InaRISK",
-      "legend": "png"
+      "legend": "png",
+      "landClipped": true
     },
     "das": {
       "width": 3933,
       "height": 1512,
       "credit": "Kementerian Kehutanan",
-      "legend": "json"
+      "legend": "json",
+      "landClipped": true
     },
     "kawasan_hutan": {
       "width": 3933,
       "height": 1512,
       "credit": "Kementerian Kehutanan",
-      "legend": "json"
+      "legend": "json",
+      "landClipped": true
     },
     "lahan_kritis": {
       "width": 3933,
       "height": 1512,
       "credit": "Kementerian Kehutanan",
-      "legend": "json"
+      "legend": "json",
+      "landClipped": true
     },
     "penggunaan_lahan": {
       "width": 2622,
       "height": 1008,
       "credit": "Kementerian Kehutanan",
-      "legend": "json"
+      "legend": "json",
+      "landClipped": true
     },
     "risiko_abrasi": {
       "width": 5244,
@@ -81,7 +91,8 @@
       "width": 5244,
       "height": 2016,
       "credit": "BNPB InaRISK",
-      "legend": "png"
+      "legend": "png",
+      "landClipped": true
     },
     "sesar": {
       "width": 5244,

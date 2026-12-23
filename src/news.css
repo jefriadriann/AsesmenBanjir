@@ -137,3 +137,40 @@
 .news-workspace :is(#news-feature-title,#news-latest-heading) {font-size:clamp(20px,2.3vw,26px)}
 .news-workspace #news-feature .news-headline h2 {font-size:clamp(15px,1.2vw,18px);line-height:1.36}
 .news-workspace #news-grid .news-row h2 {font-size:clamp(14px,1.1vw,16px);line-height:1.42}
+
+.news-workspace {
+  padding-top:clamp(16px,3vw,36px);
+  background:radial-gradient(ellipse at 95% 1%,#d5e7de,transparent 62%),#f4f7f1
+}
+.news-workspace .news-heading {
+  position:relative;overflow:hidden;isolation:isolate;
+  padding:clamp(18px,3vw,36px);border:1px solid #4b6e60;border-radius:16px;
+  background:linear-gradient(90deg,#102c29fa 7%,#12322dde 53%,#16393294),url('/brand/landscapes/harau-960.webp') center 55% / cover;
+  color:#f7fbf6
+}
+.news-workspace .news-heading h1 {margin:0 0 5px}
+.news-workspace .news-heading p {color:#deede4;margin:0}
+.news-workspace .news-heading #news-refresh {background:#f0ca90;color:#233d33;flex-shrink:0}
+#news-feature .news-headline .news-picture {
+  display:block;width:100%;max-width:none;min-height:0;aspect-ratio:auto;height:clamp(142px,17vw,254px)
+}
+#news-feature .news-headline img {display:block;width:100%;height:100%;object-fit:cover}
+#news-feature .news-headline .news-copy {padding:14px 16px}
+@media(max-width:560px){
+ .news-workspace .news-heading {gap:9px;align-items:flex-start}
+ .news-workspace .news-heading #news-refresh {padding:8px;font-size:11px}
+}
+
+.news-topic-shortcuts {
+  display:grid;grid-template-columns:repeat(5,minmax(112px,1fr));gap:8px;
+  max-width:1440px;margin:0 auto 12px;overflow-x:auto;scrollbar-width:thin
+}
+.news-topic-shortcuts button {
+  display:flex;align-items:center;gap:7px;min-height:44px;padding:4px 7px 4px 4px;
+  border:1px solid #bed4c8;border-radius:8px;background:#f8fbf6;color:#214b3d;
+  font-size:12px;font-weight:700;text-align:left;line-height:1.22
+}
+.news-topic-shortcuts button:is(:hover,[aria-pressed=true]) {
+  border-color:#478f74;background:#dceee2;color:#153f30
+}
+.news-topic-shortcuts img {display:block;width:43px;height:34px;flex:0 0 43px;object-fit:cover;border-radius:5px}

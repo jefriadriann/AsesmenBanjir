@@ -12,3 +12,10 @@
 .magma-settings a {color:#b9dbff;text-decoration:underline}
 #volcano-map-toggle[aria-pressed=true] {background:#394458;border-color:#e9b868;color:#ffe0a3}
 #volcano-map-toggle .magma-cone {--volcano-color:#e9b868;margin-right:5px}
+
+.magma-marker .magma-cone {
+  background:
+    linear-gradient(155deg,transparent 34%,#152e37a6 35% 42%,transparent 43%),
+    linear-gradient(118deg,#ffdcb4,var(--volcano-color) 53%,#47515b);
+  clip-path:polygon(0 100%,26% 67%,42% 24%,50% 30%,62% 21%,75% 69%,100% 100%);
+}

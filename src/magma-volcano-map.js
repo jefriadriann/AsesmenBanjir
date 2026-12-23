@@ -1,7 +1,7 @@
 import L from 'leaflet';
 import './magma-volcano-map.css';
 
-const levels = [
+export const volcanoLevels = [
   {id:4,label:'Awas',roman:'IV',color:'#ff6969'},
   {id:3,label:'Siaga',roman:'III',color:'#ff9b52'},
   {id:2,label:'Waspada',roman:'II',color:'#ffda55'},
@@ -14,7 +14,7 @@ export function mountMagmaVolcanoMap({map,button,settings}) {
   const panel = document.createElement('section');
   panel.className = 'magma-settings';
   panel.innerHTML = `<strong>Gunung api · MAGMA Indonesia</strong>
-    ${levels.map(({id,label,roman,color}) => `<label style="--volcano-color:${color}">
+    ${volcanoLevels.map(({id,label,roman,color}) => `<label style="--volcano-color:${color}">
       <input type="checkbox" value="${id}" ${id>1?'checked':''}>
       <span class="magma-cone" aria-hidden="true"></span> ${label} (Level ${roman}) <span data-magma-count="${id}"></span>
     </label>`).join('')}
@@ -36,7 +36,7 @@ export function mountMagmaVolcanoMap({map,button,settings}) {
     const enabled = new Set(levelInputs.filter(input => input.checked).map(input => Number(input.value)));
     for (const volcano of snapshot.volcanoes) {
       if (!enabled.has(volcano.status)) continue;
-      const level = levels.find(item => item.id === volcano.status);
+      const level = volcanoLevels.find(item => item.id === volcano.status);
       const icon = L.divIcon({
         className:'magma-marker',
         html:`<span class="magma-cone" style="--volcano-color:${level.color}" aria-hidden="true"></span>`,
@@ -67,7 +67,7 @@ export function mountMagmaVolcanoMap({map,button,settings}) {
       const response = await fetch('/api/magma-volcanoes',{signal:AbortSignal.timeout(12000)});
       if (!response.ok) throw Error();
       snapshot = await response.json();
-      for (const level of levels) {
+      for (const level of volcanoLevels) {
         const count = snapshot.volcanoes.filter(volcano=>volcano.status===level.id).length;
         panel.querySelector(`[data-magma-count="${level.id}"]`).textContent = `(${count})`;
       }

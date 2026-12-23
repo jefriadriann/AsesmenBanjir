@@ -12,22 +12,22 @@ export function siteMasthead(icon) {
         <span class="siska-bnpb" hidden><span aria-hidden="true">×</span><img src="/brand/bnpb.png" width="40" height="40" alt="BNPB"></span>
       </div>
       <nav class="site-navigation" id="site-navigation" aria-label="Navigasi utama">
-        <a id="home-nav" href="#beranda">Beranda</a>
+        <a id="home-nav" href="#beranda">${icon('map-pin')}Beranda</a>
         <details class="site-nav-group">
-          <summary>Monitoring Peta ${icon('chevron-down')}</summary>
+          <summary>${icon('map')} Monitoring Peta ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
             <a id="map-nav" href="#peta">${icon('map')}<span>Peta Risiko Bencana</span></a>
             <a id="summary-nav" href="#ringkasan">${icon('layout-dashboard')}<span>Ringkasan Pantauan X BNPB</span></a>
           </div>
         </details>
         <details class="site-nav-group">
-          <summary>Kesiapsiagaan ${icon('chevron-down')}</summary>
+          <summary>${icon('shield-check')} Kesiapsiagaan ${icon('chevron-down')}</summary>
           <div class="site-nav-dropdown">
             <a id="readiness-nav" href="#sarpras">${icon('shield-check')}<span>Sarpras &amp; Simulasi</span></a>
             <a id="juknis-nav" href="#juknis">${icon('book-open')}<span>Referensi Juknis</span></a>
           </div>
         </details>
-        <a id="news-nav" href="#berita">Berita Bencana</a>
+        <a id="news-nav" href="#berita">${icon('newspaper')}Berita Bencana</a>
       </nav>
       <div class="masthead-actions">
         <button type="button" id="site-search-trigger" aria-label="Cari di DIANA" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di DIANA (Ctrl/⌘ + K)">${icon('search')}</button>

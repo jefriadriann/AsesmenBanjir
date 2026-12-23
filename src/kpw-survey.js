@@ -152,8 +152,7 @@ function networkEquipment(records) {
   }).join('');
   const fuel = answers.map(entry => reportedFuel(entry[80])).filter(value => value !== null && Number.isFinite(value));
   const average = fuel.length ? format.format(fuel.reduce((a,b)=>a+b,0) / fuel.length) : '—';
-  return `<section class="equipment-gallery"><header><div><h3>Inventaris utama</h3>
-    <p>Ringkasan dari respons KPw yang mengisi tiap butir.</p></div>
+  return `<section class="equipment-gallery"><header><div><h3>Inventaris utama</h3></div>
     <a href="/sarpras/kredit-foto.html" target="_blank" rel="noopener noreferrer">Foto referensi ↗</a></header>
     <div class="equipment-grid">
       <article class="equipment-card">${photo('lka')}<div><h4>Kesiapan LKA</h4><div class="lka-overview">${lka}</div></div></article>
@@ -168,9 +167,9 @@ export function surveyOverview() {
   const recap = Object.values(simulationRecap);
   const simulated = recap.filter(record => record.simulasi === 'Ya');
   const reported = simulated.filter(record => record.dmr === 'Ada').length;
-  return `<div class="survey-kpi-grid"><div><span>Survei yang diterima</span><strong>${records.length}</strong></div>
+  return `<div class="survey-kpi-grid"><div><span>Survei sarpras diterima</span><strong>${records.length}</strong></div>
     <div><span>Sudah simulasi</span><strong>${simulated.length} dari ${recap.length}</strong><small>${reported} KPw sudah melapor ke DMR · ${recap.length-simulated.length} KPw belum ada data simulasi</small></div>
-    <div><span>Belum ada hasil</span><strong>${46-records.length}</strong></div></div>
+    <div><span>Survei sarpras belum masuk</span><strong>${46-records.length}</strong></div></div>
     ${networkEquipment(records)}`;
 }
 

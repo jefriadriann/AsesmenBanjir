@@ -103,3 +103,13 @@
   .news-watch-tools { padding: 5px 8px; }
   .watch-popup { right: 10px; bottom: 34px; width: calc(100% - 20px); max-height: min(340px, calc(100% - 104px)); }
 }
+
+.news-city-marker {
+  box-sizing:border-box;border:2px solid #ffcc70;border-radius:8px;
+  background:#594326;box-shadow:0 2px 5px #061d26b0;font-size:16px;
+}
+.news-city-marker img {display:block;width:100%;height:100%;object-fit:cover;border-radius:5px}
+.news-city-marker::after {
+  content:'';position:absolute;left:9px;bottom:-5px;
+  border-top:5px solid #ffcc70;border-inline:3px solid transparent;
+}

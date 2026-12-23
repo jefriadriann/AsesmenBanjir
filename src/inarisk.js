@@ -2,6 +2,7 @@ import L from 'leaflet';
 import './inarisk.css';
 import {addBmkgWeather,bmkgSeverity} from './bmkg-weather.js';
 import monevSnapshots from './monev-snapshots.json';
+import {volcanoLevels} from './magma-volcano-map.js';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CACHE_KEY='ruang-inarisk-last-good-v2',CACHE_AGE=24*60*60*1000;
 const defaultFlood='inarisk/layer_bahaya_banjir/ImageServer';
@@ -31,6 +32,39 @@ export function mountInarisk({map,bounds,refreshIcons,onOpen}){
  copernicusButton.setAttribute('aria-pressed','false');
  copernicusButton.innerHTML='<img class="monev-preview" src="/monev-previews/copernicus.webp" width="40" height="34" alt=""><span>Banjir sungai · Copernicus</span>';
  document.querySelector('#risk-layer-buttons').append(copernicusButton);
+ const riskButtons=document.querySelector('#risk-layer-buttons');
+ const volcanoButton=riskButtons.querySelector('#volcano-map-toggle');
+ function legendKeys(entries) {
+  return '<div class="inarisk-legend-layer">'+entries.map(([color,label])=>
+   `<span><i style="background:${color}" aria-hidden="true"></i>${escape(label)}</span>`).join('')+'</div>';
+ }
+ function addMenuLegend(control,loadLegend) {
+  const row=document.createElement('div');
+  row.className='monev-option risk-primary-row';
+  control.before(row);
+  const details=document.createElement('details');
+  details.innerHTML='<summary>Legenda</summary><div class="risk-legend-content"></div>';
+  row.append(control,details);
+  const content=details.lastElementChild;
+  details.ontoggle=async()=>{
+   if(!details.open||content.dataset.loaded||content.getAttribute('aria-busy')==='true')return;
+   content.setAttribute('aria-busy','true');
+   content.textContent='Memuat legenda…';
+   try {
+    content.innerHTML=await loadLegend();
+    content.dataset.loaded='true';
+   }catch{
+    content.textContent='Legenda belum tersedia. Tutup lalu buka kembali untuk mencoba lagi.';
+   }finally{
+    content.removeAttribute('aria-busy');
+   }
+  };
+ }
+ addMenuLegend(volcanoButton,()=>legendKeys(volcanoLevels.map(({color,label,roman})=>[color,label+' · Level '+roman]))+
+  '<a href="https://magma.esdm.go.id/" target="_blank" rel="noopener noreferrer">MAGMA Indonesia ↗</a>');
+ addMenuLegend(button,()=>floodHazardLegend()+
+  '<p>Indeks bahaya banjir InaRISK BNPB, pada skala 0–1.</p>');
+ addMenuLegend(copernicusButton,()=>legendKeys(floodClasses)+'<p>Model kedalaman genangan · periode ulang 50 tahun.</p>');
  const monevLayers = new Map();
  const panel=document.createElement('section');panel.className='inarisk-panel hidden';panel.setAttribute('aria-label','Kajian banjir');panel.innerHTML=`<div class="inarisk-head"><h2 id="inarisk-title">Kajian banjir</h2><button id="inarisk-close" aria-label="Tutup pengaturan banjir"><i data-lucide="x"></i></button></div><div data-inarisk-flood><label class="inarisk-check"><input type="checkbox" id="inarisk-visible">Tampilkan kajian banjir</label><div id="inarisk-status" role="status">Aktifkan kajian banjir untuk melihatnya di peta.</div><details id="inarisk-connection" class="hidden"><summary>Detail koneksi</summary><p id="inarisk-connection-error"></p><a href="/api/inarisk?mode=catalog" target="_blank" rel="noopener noreferrer">Periksa respons katalog ↗</a></details><div id="inarisk-controls"><label class="inarisk-service-label">Sumber dan jenis kajian<select id="inarisk-service"><option value="${defaultFlood}">Bahaya banjir · BNPB InaRISK</option><option value="${copernicus.service}">${copernicus.kind}</option></select></label><label class="inarisk-opacity-label">Opasitas warna<span id="inarisk-opacity-value">100%</span><input type="range" id="inarisk-opacity" min="0" max="100" value="100" aria-label="Opasitas lapisan banjir"></label><div id="inarisk-legend"></div><div id="inarisk-summary"></div><div id="inarisk-metadata"></div></div><button id="inarisk-retry">Perbarui lapisan</button><a href="https://inarisk.bnpb.go.id/" target="_blank" rel="noopener noreferrer" class="inarisk-source-link">Buka InaRISK BNPB <i data-lucide="arrow-up-right"></i></a><details id="inarisk-discharge"><summary>Prakiraan debit sungai · GloFAS</summary><p>Data model dalam m³/detik. Geser peta ke sungai yang ingin dicek, lalu baca nilai sel model terdekat.</p><button id="inarisk-discharge-read" type="button">Baca debit di tengah peta</button><div id="inarisk-discharge-result" role="status"></div></details><p><a href="https://inarisk.bnpb.go.id/dashboard-monev-bencana/" target="_blank" rel="noopener noreferrer">Dashboard dan simulasi resmi BNPB ↗</a></p></div>`;frame.append(panel);
  const status=panel.querySelector('#inarisk-status'),retry=panel.querySelector('#inarisk-retry'),select=panel.querySelector('#inarisk-service'),visible=panel.querySelector('#inarisk-visible'),opacity=panel.querySelector('#inarisk-opacity'),controls=panel.querySelector('#inarisk-controls');
@@ -129,12 +163,16 @@ export function mountInarisk({map,bounds,refreshIcons,onOpen}){
    ${hasLoss?`<p>Estimasi kerugian fisik dan ekonomi <strong>${currency.format(loss)}</strong></p>`:''}
    <p>Cakupan Indonesia · <a href="${escape(summary.sourceUrl)}" target="_blank" rel="noopener noreferrer">Data ringkasan BNPB ↗</a></p>`;
  }
+ function floodHazardLegend() {
+  return '<img class="inarisk-source-legend flood-hazard-legend" src="/monev-data/bahaya_banjir-legend.png" alt="Indeks bahaya banjir dari 0 (hijau) hingga 1 (merah)">';
+ }
  function sourceLegend(service,result){
   if (/^https:\/\/inarisk1\.bnpb\.go\.id\/geoserver\/(?:raster|basemap)\/wms\?/.test(result.legendUrl||'')) {
    return `<img class="inarisk-source-legend" src="${escape(result.legendUrl)}" alt="Legenda ${escape(service.kind)}">`;
   }
-  const legend=result.legend?.layers||[];
-  return legend.length?'<h3>Legenda dari sumber</h3>'+legend.map(layer=>`<div class="inarisk-legend-layer"><strong>${escape(layer.layerName||'')}</strong>${(layer.legend||[]).map(item=>`<span>${item.imageData&&/^image\/(png|jpeg|gif)$/.test(item.contentType||'image/png')?`<img alt="" src="data:${item.contentType||'image/png'};base64,${escape(item.imageData)}">`:''}${escape(item.label||'Tanpa label')}</span>`).join('')}</div>`).join(''):'<p class="legend-missing">Legenda sumber belum tersedia.</p>';
+  const legend=(result.legend?.layers||[]).filter(layer=>layer.legend?.length);
+  if(!legend.length&&service.service===defaultFlood)return floodHazardLegend();
+  return legend.length?legend.map(layer=>`<div class="inarisk-legend-layer">${legend.length>1&&layer.layerName?`<strong>${escape(layer.layerName)}</strong>`:''}${(layer.legend||[]).map(item=>`<span>${item.imageData&&/^image\/(png|jpeg|gif)$/.test(item.contentType||'image/png')?`<img alt="" src="data:${item.contentType||'image/png'};base64,${escape(item.imageData)}">`:''}${escape(item.label||'Tanpa label')}</span>`).join('')}</div>`).join(''):'<p class="legend-missing">Legenda sumber belum tersedia.</p>';
  }
  function drawMetadata(service,result){
   panel.querySelector('#inarisk-legend').innerHTML=sourceLegend(service,result);
@@ -179,11 +217,11 @@ export function mountInarisk({map,bounds,refreshIcons,onOpen}){
    const archive=monevSnapshots.layers[service.name];
    const lines=['das','administrasi','sesar'].includes(service.name);
    const image=L.imageOverlay('/monev-data/'+service.name+'.webp',monevSnapshots.bounds,{
-    pane:'floodOverlay',className:'monev-archive',opacity:lines ? .88 : .65,zIndex:lines?20:10,
+    pane:'floodOverlay',className:'monev-archive',opacity:lines ? .82 : .56,zIndex:lines?20:10,
     attribution:escape(archive.credit),alt:service.kind,
    });
    state.dispose=()=>{image.off();image.remove();};
-   image.once('load',()=>update({hasImage:true,message:'Arsip · diunduh '+archiveDate}));
+   image.once('load',()=>update({hasImage:true,message:''}));
    image.once('error',()=>update({failed:true,message:'Arsip peta belum dapat dimuat.'}));
    image.addTo(map);
   }else{
@@ -259,7 +297,7 @@ export function mountInarisk({map,bounds,refreshIcons,onOpen}){
      }
      if(archive){
       const note=document.createElement('p');
-      note.textContent=archive.credit+' · Arsip nasional '+archive.width+' × '+archive.height+' piksel. Pembesaran peta tidak menambah rincian arsip.';
+      note.textContent=archive.credit+' · Arsip '+archiveDate+(archive.landClipped?' · Cakupan daratan Indonesia':'');
       content.append(note);
      }
      content.dataset.loaded='true';

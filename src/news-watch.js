@@ -4,6 +4,7 @@ import {newsRegionReferences} from './news-areas.js';
 import './news-watch.css';
 
 
+const markerPhotos=new Set(['flood','earthquake','landslide','tsunami','storm','volcano','wildfire','drought','coastal']);
 const formatDate = new Intl.DateTimeFormat('id-ID', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta',
 });
@@ -200,12 +201,13 @@ export function mountNewsWatch({map, locations, readiness, onActive}) {
     markers.clear();
     for (const point of alerts) {
       const label = `Berita: ${point.areas?.map(area => area.name).join(' / ') ?? point.articles[0].title}`;
+      const topic=point.articles[0].topics?.find(value=>markerPhotos.has(value));
       const marker = L.marker(point.coords, {
         pane: 'newsCities',
         title: label,
         icon: L.divIcon({
           className: 'news-city-marker',
-          html: '<span aria-hidden="true">!</span>',
+          html: topic ? `<img alt="" src="/news/${topic}.webp">` : '<span aria-hidden="true">!</span>',
           iconSize: [28, 28], iconAnchor: [14, 28],
         }),
       });

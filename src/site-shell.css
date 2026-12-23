@@ -696,3 +696,20 @@
 @media(max-width:360px) {
   .siska-brand-group .sekar-signature small {max-width:100px;font-size:9px}
 }
+
+#app.editorial-view > .sekar-masthead {
+  background:linear-gradient(110deg,#112d2f,#173735);color:#f6faf4;border-color:#37594f
+}
+.editorial-view .masthead-actions button {border-color:#c4dfd05c}
+.editorial-view .site-navigation > a:hover,.editorial-view .site-nav-group summary:hover,
+.editorial-view .masthead-actions button:hover {background:#e2f8e530}
+.site-navigation > a > svg,.site-nav-group > summary > svg:first-child,.site-nav-dropdown a > svg {
+  box-sizing:content-box;width:14px;height:14px;padding:4px;border-radius:6px;
+  color:#146859;background:#a8decf;stroke-width:1.8
+}
+.site-navigation > #news-nav > svg {color:#785218;background:#f5d7a2}
+.site-navigation > a,.site-nav-group > summary {gap:6px}
+@media(min-width:1221px) and (max-width:1320px) {
+  .site-navigation > a > svg,.site-nav-group > summary > svg:first-child {padding:2px;width:12px;height:12px}
+  .masthead-inner .site-navigation > a,.masthead-inner .site-navigation summary {padding-inline:5px}
+}

@@ -72,16 +72,16 @@ document.querySelector('.app-main').insertAdjacentHTML('beforeend',`
   </details>
   <details class="console-menu"><summary>${i('triangle-alert')}<span>Prioritas</span>${i('chevron-down')}</summary>
    <div class="console-sheet">
-    <button id="news-map-toggle" type="button" aria-pressed="false">${i('newspaper')}<span>Penanda berita</span></button>
+    <button id="news-map-toggle" type="button" aria-pressed="false"><img class="menu-photo" src="/news/flood.webp" width="30" height="28" alt=""><span>Penanda berita</span></button>
     <button id="watch-priority" type="button" aria-haspopup="dialog" aria-controls="watch-dialog">${i('bell')}<span>Prioritas pantauan</span></button>
    </div>
   </details>
   <details class="console-menu"><summary>${i('network')}<span>Lokasi &amp; wilayah</span>${i('chevron-down')}</summary>
    <div class="console-sheet">
     <button data-type="all" class="active" aria-pressed="true">${i('globe')}<span>Semua lokasi</span></button>
-    <button data-type="kpw" aria-pressed="false">${i('landmark')}<span>KPw BI</span></button>
+    <button data-type="kpw" aria-pressed="false"><img class="menu-photo" src="/bank-logos/bank-indonesia.svg" width="30" height="28" alt=""><span>KPw Bank Indonesia</span></button>
     <button data-type="kas" aria-pressed="false">${i('vault')}<span>SKMU</span></button>
-    <button id="lka-map-trigger" type="button" aria-controls="lka-map-panel" aria-expanded="false">${i('map-pin')}<span>Lokasi kerja alternatif</span><small data-lka-count>0</small></button>
+    <button id="lka-map-trigger" type="button" aria-controls="lka-map-panel" aria-expanded="false"><img class="menu-photo" src="/sarpras/lka.webp" width="30" height="28" alt=""><span>Lokasi kerja alternatif</span><small data-lka-count>0</small></button>
     <details class="network-region-options"><summary>Wilayah koordinasi ${i('chevron-down')}</summary>
       <div id="map-region-options" role="group" aria-label="Wilayah koordinasi">
         ${['all',...regions].map(area=>`<button type="button" data-map-region="${area}" aria-pressed="${area==='all'}">${area==='all'?'Seluruh Indonesia':area}</button>`).join('')}
@@ -91,7 +91,7 @@ document.querySelector('.app-main').insertAdjacentHTML('beforeend',`
   </details>
   <details class="console-menu console-tools"><summary>${i('sliders-horizontal')}<span>Tools</span>${i('chevron-down')}</summary>
    <div class="console-sheet">
-    <button id="layers" type="button" aria-controls="layer-menu" aria-expanded="false">${i('layers')}<span>Jenis Peta</span></button>
+    <button id="layers" type="button" aria-controls="layer-menu" aria-expanded="false"><img class="menu-photo" src="/brand/landscapes/bromo-960.webp" width="30" height="28" alt=""><span>Jenis Peta</span></button>
     <button id="map-measure" type="button" aria-pressed="false">${i('ruler')}<span>Ukur Jarak</span></button>
    </div>
   </details>
@@ -103,7 +103,7 @@ document.querySelector('.app-main').insertAdjacentHTML('beforeend',`
  </div>
  <dialog id="watch-dialog" aria-labelledby="watch-heading">
 <div class="watch-heading"><h2 id="watch-heading">Prioritas Pantauan</h2><button id="watch-close" type="button" aria-label="Tutup Prioritas Pantauan">Tutup</button></div>
-<p>Hingga 20 lokasi bencana dalam 72 jam terakhir. Penanda dipilih dari laporan berdampak, liputan beberapa penerbit, atau gempa signifikan dari BMKG.</p>
+<p>Kejadian prioritas dalam 72 jam terakhir.</p>
 <button id="watch-refresh" type="button">Perbarui berita</button><p id="watch-status" role="status"></p><div id="watch-results"></div>
 </dialog>
 </div>
@@ -284,7 +284,7 @@ function renderMarkers(){
  lastMarkerView=key;
  const remaining=new Set(officeMarkers.keys());const groups=[];const biSize=z<6?27:z<9?34:42,bankSize=z<6?19:z<9?25:30,clusterSize=z<6?32:z<9?40:46;document.querySelector('#map').style.setProperty('--bi-marker',biSize+'px');document.querySelector('#map').style.setProperty('--bank-marker',bankSize+'px');document.querySelector('#map').style.setProperty('--cluster-marker',clusterSize+'px');const cellSize=z<6?38:z<8?39:34;
  for(const d of rows){const point=map.project(mapCoords(d),z);let group=groups.find(g=>Math.hypot(g.point.x-point.x,g.point.y-point.y)<cellSize);if(d.id===selected)group=null;if(group&&!group.items.some(x=>x.id===selected)){group.items.push(d);const n=group.items.length;group.point=L.point((group.point.x*(n-1)+point.x)/n,(group.point.y*(n-1)+point.y)/n);}else groups.push({point,items:[d]});}
- for(const group of groups){const many=group.items.length>1;const d=group.items[0];const latLng=many?map.unproject(group.point,z):mapCoords(d);const hasBi=group.items.some(x=>x.type!=='kas');const status=highestMktbiStatus(group.items);const ring=status?' mktbi-'+status:'';
+ for(const group of groups){const many=group.items.length>1;const d=group.items[0];const lead=group.items.find(x=>x.type==='kpw'||x.type==='pusat')||d;const latLng=mapCoords(lead);const hasBi=group.items.some(x=>x.type!=='kas');const status=highestMktbiStatus(group.items);const ring=status?' mktbi-'+status:'';
   const extraSize=(mktbiLevels[status]?.rank??0)*6;
   const size=(many?clusterSize:d.type==='kas'?bankSize:biSize)+extraSize;
   const markerKey=JSON.stringify([size,ring,selected===d.id,group.items.map(item=>item.id)]);
@@ -296,7 +296,7 @@ function renderMarkers(){
   }
   const markerSize=extraSize?` style="--mktbi-marker-size:${size}px"`:'';
   let html;
-  if(many){const lead=group.items.find(x=>x.type==='kpw'||x.type==='pusat')||d;const other=group.items.find(x=>x.type==='kas');html=`<button class="logo-cluster ${hasBi?'has-bi':'banks-only'}${ring}"${markerSize} aria-label="Perbesar kelompok lokasi"><span class="cluster-brand${ring}">${bankLogo(lead)}</span>${hasBi&&other?`<span class="cluster-secondary">${bankLogo(other)}</span>`:''}<span class="cluster-count" aria-hidden="true">+</span></button>`;}
+  if(many){const other=group.items.find(x=>x.type==='kas');html=`<button class="logo-cluster ${hasBi?'has-bi':'banks-only'}${ring}"${markerSize} aria-label="Perbesar kelompok lokasi"><span class="cluster-brand${ring}">${bankLogo(lead)}</span>${hasBi&&other?`<span class="cluster-secondary">${bankLogo(other)}</span>`:''}<span class="cluster-count" aria-hidden="true">+</span></button>`;}
   else{html=`<button class="map-pin logo-pin ${d.type}${d.type==='pusat'?' kpw':''}${ring} ${selected===d.id?'selected':''}"${markerSize} aria-label="${esc(d.type==='kpw'?'KPw '+d.name:d.name)}">${bankLogo(d)}${d.type==='kas'?'':isApproximate(d)?'<span class="unverified-marker-badge approximate-marker-badge">≈</span>':d.status==='needs_confirmation'?'<span class="unverified-marker-badge">!</span>':d.status==='ready_for_review'?'<span class="submitted-marker-badge"></span>':isVerified(d)?'':'<span class="unverified-marker-badge">?</span>'}</button>`;}
   const marker=L.marker(latLng,{keyboard:false,zIndexOffset:selected===d.id?1000:extraSize?250+extraSize:many?100:0,icon:L.divIcon({className:'marker-container',html,iconSize:[size,size],iconAnchor:[size/2,size/2]})});
   marker.on('click',()=>{if(many){map.fitBounds(L.latLngBounds(group.items.map(d=>mapCoords(d))),{padding:[85,85],maxZoom:Math.max(8,map.getZoom()+1.5),animate:true});}else openLocation(d.id,{animate:true});});
@@ -483,6 +483,7 @@ function applyWorkspace(){
  document.querySelector('.app-main').classList.toggle('map-active',isMap);
  document.querySelector('#app').classList.toggle('map-view',isMap);
  document.querySelector('#app').classList.toggle('summary-view',isSummary);
+ document.querySelector('#app').classList.toggle('editorial-view',isNews||isReadiness||isJuknis);
  document.querySelector('.siska-bnpb').hidden=!isSummary;
  document.querySelector('.map-title h1').textContent=isJuknis?'Referensi Juknis':isSummary?'Ringkasan Pantauan X BNPB':isNews?'Berita kebencanaan':isReadiness?'Sarpras & Simulasi':'Peta Risiko Bencana';
  document.querySelector('.title-tag').innerHTML=i('globe')+'Indonesia';
@@ -508,7 +509,7 @@ function applyWorkspace(){
 }
 window.addEventListener('hashchange',applyWorkspace);
 let markerZoom;
-map.on('moveend',()=>{const node=document.querySelector('#map');node.dataset.viewZoom=String(map.getZoom());node.dataset.viewCenter=map.getCenter().lat.toFixed(6)+','+map.getCenter().lng.toFixed(6);if(markerZoom!==map.getZoom()){markerZoom=map.getZoom();renderMarkers();}document.querySelector('#map-zoom-hint').classList.toggle('hidden',mapStyle!=='street'||map.getZoom()>=13||!!selected);});
+map.on('moveend',()=>{const node=document.querySelector('#map');node.dataset.viewZoom=String(map.getZoom());node.dataset.viewCenter=map.getCenter().lat.toFixed(6)+','+map.getCenter().lng.toFixed(6);if(markerZoom!==map.getZoom()){markerZoom=map.getZoom();renderMarkers();}markers.eachLayer(marker=>marker.update());document.querySelector('#map-zoom-hint').classList.toggle('hidden',mapStyle!=='street'||map.getZoom()>=13||!!selected);});
 new ResizeObserver(()=>{
  clearTimeout(resizeTimer);
  resizeTimer=setTimeout(()=>{

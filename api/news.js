@@ -59,7 +59,7 @@ async function readFeed(fetcher, url, source, indexed) {
 const antara=NEWS_SOURCES.find(source=>source.id==='antara');
 const antaraOrigin='https://www.antaranews.com';
 const otherCoverage=/\b(?:penghargaan|apresiasi|simulasi|latihan|kilas balik|prakiraan|antisipasi|pencegahan)\b/i;
-const substitutePhoto=/\b(?:ilustrasi|arsip|dokumentasi lama|foto lama|simulasi|stock photo|file photo)\b/i;
+const substitutePhoto=/\b(?:ilustrasi|arsip|dokumentasi lama|foto lama|simulasi|tangkapan layar|screenshot|stock photo|file photo)\b/i;
 
 function articleMeta(html) {
   const fields=new Map();
@@ -94,7 +94,8 @@ async function readPublisherIncidents(fetcher) {
     const incident=classifyIncident(title,published,url);
     const photoCaption=clean(html.match(/<figcaption\b[^>]*class="[^"]*\bfig-caption\b[^"]*"[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1]);
     const image=safeUrl(meta.get('og:image'),[antara.domain]);
-    if (!incident||!Number.isFinite(published)||otherCoverage.test(title)||!image
+    const international=/\b(?:dunia|internasional)\b/i.test(meta.get('article:section')||'');
+    if (international||!incident||!Number.isFinite(published)||otherCoverage.test(title)||!image
       || !photoCaption||substitutePhoto.test(photoCaption)||!classifyNews(photoCaption).length) return null;
     return {title,url,source:antara.name,sourceId:antara.id,publishedAt:new Date(published).toISOString(),
       image,imageVerified:true,summary:'',...incident,via:'Situs penerbit'};
