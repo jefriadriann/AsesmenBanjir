@@ -804,3 +804,55 @@
   .sekar-hero-actions a {justify-content:space-between;min-height:46px;padding-inline:14px}
   .sekar-hero-footer {padding-bottom:42px}
 }
+
+.masthead-end {display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.institution-brand {
+  display:flex;align-items:center;gap:6px;flex:none;
+  font:790 11px/1.07 var(--font-heading);
+}
+.institution-brand img {display:block;object-fit:contain;flex:none}
+.bi-brand {
+  color:#075994;
+  padding-inline-end:9px;
+  border-inline-end:1px solid #7395a05c;
+}
+.bi-brand img {border-radius:50%;background:#f7fbff}
+.dr-brand {padding-inline-start:10px;border-inline-start:1px solid #7395a05c}
+:is(.home-view,.map-view,.summary-view,.editorial-view) .bi-brand {color:#d5ebff}
+@media (min-width:1221px) and (max-width:1390px) {
+  .masthead-actions #disaster-trigger .disaster-label {display:none}
+  .masthead-inner {padding-inline:18px}
+  .masthead-end {gap:8px}
+}
+@media (max-width:800px) {
+  .bi-brand img {width:31px;height:31px}
+  .bi-brand {padding-inline-end:6px}
+  .dr-brand img {width:35px;height:27px}
+  .masthead-end {gap:8px}
+}
+@media (max-width:640px) {
+  #app {--masthead-height:96px}
+  .masthead-inner {
+    grid-template:50px 36px / minmax(0,1fr) auto;
+    gap:3px 8px;
+  }
+  .masthead-end {display:contents}
+  .siska-brand-group {grid-area:1 / 1}
+  .dr-brand {grid-area:1 / 2;justify-self:end;padding-inline-start:0;border:0}
+  .masthead-actions {grid-area:2 / 1 / 3 / -1;justify-self:stretch;gap:5px}
+  .masthead-actions > button {flex:1;width:auto;height:36px;min-width:36px}
+  .masthead-actions #disaster-trigger [data-count]:not([hidden]) {inset:2px 5px auto auto}
+  .institution-brand {font-size:10px}
+  .diana-wordmark > span {width:75px}
+  .siska-brand-group .sekar-signature small {max-width:96px;font-size:9px}
+}
+@media (max-width:360px) {
+  .masthead-inner {padding-inline:8px;column-gap:4px}
+  .siska-brand-group,.siska-brand-group .sekar-signature {gap:4px}
+  .siska-brand-group .diana-mark {width:25px;height:32px}
+  .bi-brand img {width:25px;height:25px}
+  .dr-brand img {width:28px;height:23px}
+  .siska-bnpb img {width:19px;height:19px}
+  .institution-brand {gap:4px;font-size:9px}
+  .diana-wordmark > span {width:64px}
+}

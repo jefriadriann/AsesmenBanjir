@@ -6,6 +6,10 @@ export function siteMasthead(icon) {
   return `<header class="sekar-masthead">
     <div class="masthead-inner">
       <div class="siska-brand-group">
+        <div class="institution-brand bi-brand">
+          <img src="/bank-logos/bank-indonesia.svg" width="37" height="37" alt="">
+          <span>Bank<br>Indonesia</span>
+        </div>
       <a class="sekar-signature" href="#beranda" aria-label="DIANA, Dashboard Mitigasi Bencana, beranda">
         <img class="diana-mark" src="/brand/diana-mark.webp" alt="" width="46" height="50">
         <span class="diana-wordmark">
@@ -33,12 +37,18 @@ export function siteMasthead(icon) {
         </details>
         <a id="news-nav" href="#berita">${interfaceIcon('news')}<span>Berita Bencana</span></a>
       </nav>
+      <div class="masthead-end">
       <div class="masthead-actions">
         <button type="button" id="site-search-trigger" aria-label="Cari di DIANA" aria-haspopup="dialog" aria-controls="site-search-dialog" title="Cari di DIANA (Ctrl/⌘ + K)">${interfaceIcon('search')}</button>
         <button type="button" id="disaster-trigger" aria-label="Pusat pantauan bencana" aria-haspopup="dialog" aria-controls="disaster-center">
           ${interfaceIcon('bell')}<span class="disaster-label">Peringatan BMKG</span><span data-count hidden></span>
         </button>
         <button type="button" id="site-menu-toggle" aria-label="Buka navigasi" aria-controls="site-navigation" aria-expanded="false">${icon('menu')}</button>
+      </div>
+        <div class="institution-brand dr-brand">
+          <img src="/brand/departemen-regional.webp" width="44" height="33" alt="">
+          <span>Departemen<br>Regional</span>
+        </div>
       </div>
     </div>
   </header>`;
