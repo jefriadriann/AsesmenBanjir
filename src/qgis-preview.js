@@ -1,7 +1,7 @@
 import sibolgaExport from './qgis-exports/sibolga.webp?url';
-import sibolgaPng from './qgis-exports/sibolga.png?url';
 import './qgis-preview.css';
 
+const sibolgaPng = "/qgis/Peta-QGIS-Sibolga.png";
 export const hasSibolgaExport = Boolean(sibolgaExport);
 
 function openSibolgaReport(trigger) {
