@@ -866,3 +866,7 @@
 @media (min-width:1391px) and (max-width:1490px) {
   #app.summary-view .masthead-actions #disaster-trigger .disaster-label {display:none}
 }
+@media (min-width:1221px) and (max-width:1390px) {
+  #app.summary-view .site-navigation > a,
+  #app.summary-view .site-navigation summary {padding-inline:4px;font-size:13px;gap:4px}
+}
