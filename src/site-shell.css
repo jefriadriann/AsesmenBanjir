@@ -703,30 +703,21 @@
 .editorial-view .masthead-actions button {border-color:#c4dfd05c}
 .editorial-view .site-navigation > a:hover,.editorial-view .site-nav-group summary:hover,
 .editorial-view .masthead-actions button:hover {background:#e2f8e530}
-.site-navigation > a > svg,.site-nav-group > summary > svg:first-child,.site-nav-dropdown a > svg {
-  box-sizing:content-box;width:14px;height:14px;padding:4px;border-radius:6px;
-  color:#146859;background:#a8decf;stroke-width:1.8
-}
-.site-navigation > #news-nav > svg {color:#785218;background:#f5d7a2}
 .site-navigation > a,.site-nav-group > summary {gap:6px}
 @media(min-width:1221px) and (max-width:1320px) {
-  .site-navigation > a > svg,.site-nav-group > summary > svg:first-child {padding:2px;width:12px;height:12px}
   .masthead-inner .site-navigation > a,.masthead-inner .site-navigation summary {padding-inline:5px}
 }
 
-/* Interface artwork shared by the masthead and map. */
 .interface-icon {
-  display:block;width:22px;height:22px;object-fit:contain;flex:none;
+  display:block;
+  width:20px;
+  height:20px;
+  flex:none;
+  background-color:currentColor;
+  mask:var(--interface-icon) center / contain no-repeat;
+  forced-color-adjust:none;
 }
-.site-navigation .interface-icon {
-  border-radius:7px;padding:4px;width:25px;height:25px;
-  background:#def1f2;
-}
-.site-navigation [aria-current="page"] .interface-icon {background:#c5f3ed}
-.masthead-actions .interface-icon {width:20px;height:20px}
-.sekar-masthead:not(:is(.home-view *, .map-view *, .summary-view *, .editorial-view *)) .masthead-actions .interface-icon {
-  filter:brightness(0) saturate(100%) invert(26%) sepia(20%) saturate(1567%) hue-rotate(143deg);
-}
+.site-navigation .interface-icon,.masthead-actions .interface-icon {width:18px;height:18px}
 #app.editorial-view > .sekar-masthead,
 #app.summary-view > .sekar-masthead {
   background:linear-gradient(110deg,#071e32,#0b3445);border-color:#24495a;
@@ -737,5 +728,5 @@
 }
 
 .sekar-about .interface-icon {
-  width:30px;height:30px;padding:5px;background:#e0f1f2;border-radius:8px;
+  width:21px;height:21px;color:#286d61;
 }
