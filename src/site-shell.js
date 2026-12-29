@@ -76,17 +76,18 @@ export function siteLanding({icon}) {
       </div>
     </section>
     <section class="siska-identity" aria-labelledby="siska-identity-title">
-      <img class="diana-lockup" src="/brand/diana-lockup.webp" width="560" height="596" loading="lazy" decoding="async" alt="Logo DIANA dengan dua bangunan dan jalur bercabang">
+      <img class="diana-lockup" src="/brand/diana-lockup.webp" width="560" height="719" loading="lazy" decoding="async" alt="Logo DIANA dengan tiga lapisan berwarna biru dan hijau serta cakram tembaga">
       <div class="diana-identity-copy">
         <h2 id="siska-identity-title">Filosofi logo DIANA</h2>
         <table class="diana-philosophy" aria-labelledby="siska-identity-title">
           <thead><tr><th scope="col">Elemen</th><th scope="col">Filosofi</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Sudut Pandang Tiga Dimensi</th><td>Desain logo menampilkan muka, sisi, dan bagian atas bangunan dari sudut sekitar <strong>35° terhadap tampak depan dengan elevasi 20°</strong>. Perspektif ini mencerminkan cara DIANA menilai risiko dengan meninjau <strong>kondisi wilayah, peringatan resmi, dan kesiapan kantor</strong> secara bersamaan.</td></tr>
-            <tr><th scope="row">Dua Massa Bangunan</th><td>Blok tinggi melambangkan <strong>Kantor Perwakilan (KPw)</strong> sebagai lokasi utama kegiatan. Blok kedua melambangkan <strong>Lokasi Kerja Alternatif (LKA)</strong> sebagai tempat tim melanjutkan fungsi kantor ketika lokasi utama terdampak.</td></tr>
-            <tr><th scope="row">Jalur</th><td>Jalur lurus menggambarkan kegiatan rutin di kantor utama. Cabang melengkung menggambarkan perpindahan kegiatan ke lokasi alternatif. Kedua jalur berbagi satu titik awal untuk menegaskan bahwa <strong>fungsi kantor tetap berjalan meski lokasinya berubah</strong>.</td></tr>
-            <tr><th scope="row">Biru Tua Dan Tembaga</th><td>Warna biru tua memberi kesan stabil pada kedua bangunan. Warna terang memperjelas jalur di antara keduanya. Aksen tembaga menandai <strong>tujuan yang sudah disiapkan</strong> di ujung cabang.</td></tr>
-            <tr><th scope="row">Dua Huruf A</th><td>Huruf A pertama mencerminkan ketegasan bangunan utama melalui warna biru, bentuk bersudut, dan palang lurus. Huruf A terakhir mengulang gerak jalur alternatif melalui bahu melengkung dan palang miring, dengan warna tembaga yang senada dengan ujung cabang.</td></tr>
+            <tr><th scope="row">Lengkung Hijau Kebiruan Di Luar</th><td>Lengkung terluar mewakili <strong>wilayah pemantauan</strong>. Bentuknya yang paling lebar menggambarkan cara DIANA membaca risiko di sekitar kantor dalam konteks wilayah yang lebih luas.</td></tr>
+            <tr><th scope="row">Lengkung Biru Di Tengah</th><td>Lengkung biru mewakili <strong>pantauan dan peringatan resmi</strong>. Posisinya di antara wilayah dan kantor menggambarkan peran informasi dari luar dalam membantu kantor menentukan langkah persiapan.</td></tr>
+            <tr><th scope="row">Bidang Hijau Muda Di Dalam</th><td>Bidang hijau muda mewakili <strong>kesiapan kantor</strong>. Bentuknya yang lebih padat menggambarkan langkah konkret, seperti menyiapkan sarana, melaksanakan simulasi, dan menetapkan lokasi kerja alternatif.</td></tr>
+            <tr><th scope="row">Cakram Tembaga Dan Ruang Terbuka</th><td>Cakram tembaga menandai <strong>sinyal yang perlu diperhatikan</strong>. Celah di sekelilingnya memberi ruang agar sinyal terlihat jelas di antara lapisan informasi. Warna tembaga yang hangat mempertegas sinyal di tengah palet biru dan hijau.</td></tr>
+            <tr><th scope="row">Dua Huruf A</th><td>Huruf A pertama mencerminkan cara membaca risiko yang terstruktur melalui sudut tegas dan palang datar. Huruf A terakhir mengulang aksen tembaga pada cakram melalui bentuk melengkung dan palang miring. Perbedaan ini menggambarkan peralihan dari <strong>mengenali sinyal</strong> ke <strong>menyiapkan tindakan</strong>.</td></tr>
+            <tr><th scope="row">Perspektif 3D</th><td>Desain logo menampilkan bidang depan dan kedalaman antarlapisan dari sudut acuan sekitar <strong>30° dari depan dan 25° dari atas</strong>. Perspektif ini mencerminkan cara DIANA menilai satu situasi dari beberapa sisi.</td></tr>
           </tbody>
         </table>
       </div>
