@@ -124,7 +124,7 @@ document.querySelector('.app-main').insertAdjacentHTML('beforeend',`
 </main>`);
 document.querySelector('#app').insertAdjacentHTML('beforeend',`<div id="toast" role="status" class="toast hidden"></div>`);
 const map=L.map('map',{zoomControl:false,attributionControl:true,minZoom:3,maxZoom:19,maxBounds:panBounds,maxBoundsViscosity:.6,worldCopyJump:false,zoomSnap:.25,zoomDelta:.75,preferCanvas:false}).setView([-2.5,118],5);
-mountMagmaVolcanoMap({
+const magma=mountMagmaVolcanoMap({
   map, button:document.querySelector('#volcano-map-toggle'), settings:document.querySelector('#layer-menu'),
 });
 map.attributionControl.setPrefix(false);
@@ -549,13 +549,13 @@ function openLayerSettings(){
  panel.scrollTop=0;
  document.querySelector('#inarisk-toggle').setAttribute('aria-expanded','true');
 }
-mountInarisk({map,bounds,refreshIcons,onOpen:openLayerSettings});
+mountInarisk({map,bounds,refreshIcons,onOpen:openLayerSettings,hideVolcano:magma.hide});
 const consoleMenus=[...document.querySelectorAll('.console-menu')];
 for(const menu of consoleMenus) menu.querySelector('summary').addEventListener('click',()=>{
  for(const other of consoleMenus) if(other!==menu) other.open=false;
 });
 document.addEventListener('click',event=>{
- if(!event.target.closest('.console-menu') || event.target.closest('.console-sheet :is(button,a):not(.risk-catalog *)')){
+ if(!event.target.closest('.console-menu') || event.target.closest('.console-sheet :is(button,a):not(.risk-catalog *, #risk-clear)')){
   for(const menu of consoleMenus) menu.open=false;
  }
 });

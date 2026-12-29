@@ -47,6 +47,7 @@ export function mountRoadAnalysis({map, data, hasOfficeCoords, locationCoords, t
   panel.setAttribute('aria-labelledby', 'road-analysis-title');
   panel.innerHTML = `<header><h2 id="road-analysis-title">Analisis Jalan</h2><button type="button" data-road-close aria-label="Sembunyikan Analisis Jalan">×</button></header>
     <form>
+      <label>Cari KPw atau kota<input id="road-origin-search" type="search" placeholder="Contoh: Aceh atau Banda Aceh" autocomplete="off" aria-controls="road-origin"></label>
       <label>Dari KPw<select id="road-origin" required></select></label>
       <label>Ke SKMU<select id="road-destination" required></select></label>
       <button class="road-submit" type="submit">Cari rute berkendara</button>
@@ -60,6 +61,7 @@ export function mountRoadAnalysis({map, data, hasOfficeCoords, locationCoords, t
       <p class="road-note">Rute <a href="https://routing.openstreetmap.de/" target="_blank" rel="noopener noreferrer">OSRM / OpenStreetMap</a></p>
     </div>`;
   map.getContainer().parentElement.append(panel);
+  const originSearch = panel.querySelector('#road-origin-search');
   const origin = panel.querySelector('#road-origin');
   const destination = panel.querySelector('#road-destination');
   const form = panel.querySelector('form');
@@ -72,12 +74,27 @@ export function mountRoadAnalysis({map, data, hasOfficeCoords, locationCoords, t
   const drawing = L.layerGroup().addTo(map);
   const lineOptions = {pane:'roadAnalysis', interactive:false};
   let controller, routeLine, sectionLine;
-  origin.replaceChildren(...offices.map(office => new Option(`KPw ${office.name}`, office.id)));
+  function filterOrigins() {
+    const previous=origin.value;
+    const terms=originSearch.value.toLocaleLowerCase('id').trim().split(/\s+/);
+    const matches=offices.filter(office=>{
+      const name=`KPw ${office.name} ${office.city ?? ''}`.toLocaleLowerCase('id');
+      return terms.every(term=>name.includes(term));
+    });
+    origin.replaceChildren(
+      new Option(matches.length ? 'Pilih KPw' : 'KPw tidak ditemukan', ''),
+      ...matches.map(office=>new Option(`KPw ${office.name}`,office.id)),
+    );
+    if(matches.some(office=>office.id===previous)) origin.value=previous;
+    origin.disabled=!matches.length;
+    if(origin.value!==previous){clear();fillDestinations();}
+  }
 
   function fillDestinations() {
     const office = offices.find(entry => entry.id === origin.value);
     const options = [...(branches.get(office?.name) ?? [])].sort((a, b) => a.name.localeCompare(b.name, 'id'));
     destination.replaceChildren(...options.map(entry => new Option(entry.name, entry.id)));
+    destination.disabled=!options.length;
     submit.disabled = !options.length;
   }
 
@@ -175,7 +192,17 @@ export function mountRoadAnalysis({map, data, hasOfficeCoords, locationCoords, t
     }
   });
 
+  filterOrigins();
   fillDestinations();
+  originSearch.addEventListener('input',filterOrigins);
+  originSearch.addEventListener('keydown',event=>{
+    if(event.key!=='Enter')return;
+    event.preventDefault();
+    if(origin.options.length!==2) return;
+    origin.selectedIndex=1;
+    origin.dispatchEvent(new Event('change'));
+    destination.focus();
+  });
   origin.addEventListener('change',()=>{clear();fillDestinations();});
   destination.addEventListener('change',clear);
   panel.querySelector('[data-road-clear]').onclick=()=>{clear();submit.focus();};
@@ -202,7 +229,7 @@ export function mountRoadAnalysis({map, data, hasOfficeCoords, locationCoords, t
   trigger.onclick=()=>{
     onOpen();
     setOpen(true);
-    origin.focus({preventScroll:true});
+    originSearch.focus({preventScroll:true});
   };
   return {hide:()=>setOpen(false)};
 }

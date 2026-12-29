@@ -14,7 +14,7 @@ const copernicus={
 };
 const floodClasses=[['#6ce5f7','Kurang dari 1 m'],['#1d9efa','1 hingga kurang dari 3 m'],['#3a64fa','3 hingga kurang dari 10 m'],['#8448f0','10 m atau lebih']];
 export function tileBbox({x,y,z}){const world=40075016.68557849,span=world/2**z;return [x*span-world/2,world/2-(y+1)*span,(x+1)*span-world/2,world/2-y*span].join(',');}
-export function mountInarisk({map,bounds,refreshIcons,onOpen}){
+export function mountInarisk({map,bounds,refreshIcons,onOpen,hideVolcano}){
  const frame=document.querySelector('.map-frame');let overlay=null,activeService=null,services=[],requestId=0,pending=null,controller=null,busy=false,cache={services:[],metadata:{}};
  try{const stored=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(stored&&Date.now()-stored.savedAt<CACHE_AGE&&Array.isArray(stored.services)&&stored.metadata&&typeof stored.metadata==='object')cache=stored;}catch{}
  const remember=()=>{try{localStorage.setItem(CACHE_KEY,JSON.stringify({...cache,savedAt:Date.now()}));}catch{}};
@@ -103,7 +103,11 @@ export function mountInarisk({map,bounds,refreshIcons,onOpen}){
  }
  button.onclick=()=>toggleFlood(false);
  copernicusButton.onclick=()=>toggleFlood(true);
- panel.querySelector('#inarisk-close').onclick=()=>{panel.classList.add('hidden');button.setAttribute('aria-expanded','false');};
+ function closeFloodPanel(){
+  panel.classList.add('hidden');
+  button.setAttribute('aria-expanded','false');
+ }
+ panel.querySelector('#inarisk-close').onclick=closeFloodPanel;
  async function api(mode,service,refresh=false){
   const query=new URLSearchParams({mode,...(service?{service}:{}),...(refresh?{refresh:'1'}:{})});
   const step=mode==='catalog'?'Katalog layanan InaRISK':'Metadata dan legenda InaRISK';
@@ -195,6 +199,23 @@ export function mountInarisk({map,bounds,refreshIcons,onOpen}){
  catalog.innerHTML='<div id="monev-options"></div><button type="button" id="monev-retry" class="hidden">Muat ulang lapisan</button>';
  const riskMenu=document.querySelector('.risk-sheet');
  riskMenu.append(catalog);
+ riskMenu.insertAdjacentHTML('afterbegin','<div class="risk-sheet-head"><button type="button" id="risk-clear">Matikan semua lapisan</button><span class="risk-clear-status" role="status"></span></div>');
+ const clearButton=riskMenu.querySelector('#risk-clear');
+ clearButton.onclick=()=>{
+  hideVolcano();
+  if(visible.checked){
+   visible.checked=false;
+   visible.dispatchEvent(new Event('change'));
+  }
+  const activeLayers=[...monevLayers.values()];
+  monevLayers.clear();
+  for(const state of activeLayers){
+   state.dispose?.();
+   state.update();
+  }
+  closeFloodPanel();
+  riskMenu.querySelector('.risk-clear-status').textContent='Semua lapisan risiko dinonaktifkan.';
+ };
  const monevOptions=catalog.querySelector('#monev-options');
  const archiveDate=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
   .format(new Date(monevSnapshots.retrievedOn+'T00:00:00Z'));
@@ -334,6 +355,10 @@ export function mountInarisk({map,bounds,refreshIcons,onOpen}){
    };
   }
  }
+ riskMenu.addEventListener('click',event=>{
+  if(event.target.closest('#risk-layer-buttons button, .risk-catalog input, .risk-catalog button'))
+   riskMenu.querySelector('.risk-clear-status').textContent='';
+ });
  riskMenu.parentElement.addEventListener('toggle',()=>{
   if(riskMenu.parentElement.open&&!services.length&&!busy)load(false,true);
  });

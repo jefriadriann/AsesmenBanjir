@@ -418,3 +418,21 @@
   .map-active .inarisk-opacity-label input {margin-top:3px}
   .map-active #inarisk-legend {margin-top:8px;padding-top:8px}
 }
+
+.risk-sheet-head {
+  position:sticky;
+  top:0;
+  z-index:1;
+  padding:2px 3px 5px;
+  background:#fbfcf8;
+  border-bottom:1px solid #d2ded6;
+}
+.map-console .risk-sheet-head #risk-clear {
+  width:auto;min-height:34px;margin-inline-start:auto;
+  border-color:#c6d8cb;background:#e9f3ec;color:#214b3d;
+  font-weight:750;
+}
+.map-console .risk-sheet-head #risk-clear:hover {background:#d6eadc}
+.risk-clear-status {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+}

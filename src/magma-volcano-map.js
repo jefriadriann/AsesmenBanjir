@@ -79,8 +79,9 @@ export function mountMagmaVolcanoMap({map,button,settings}) {
         : 'MAGMA belum dapat dihubungi. Akan dicoba ulang.';
     } finally {pending = false;}
   }
-  button.addEventListener('click',()=>{
-    active = !active;
+  function setActive(value) {
+    if (active === value) return;
+    active = value;
     button.setAttribute('aria-pressed',String(active));
     clearInterval(timer);
     draw();
@@ -88,9 +89,11 @@ export function mountMagmaVolcanoMap({map,button,settings}) {
       void refresh();
       timer = setInterval(refresh,interval);
     }
-  });
+  }
+  button.addEventListener('click',()=>setActive(!active));
   levelInputs.forEach(input=>input.addEventListener('change',draw));
   document.addEventListener('visibilitychange',()=>{
     if (!document.hidden && (!snapshot || Date.now()-Date.parse(snapshot.checkedAt)>=interval)) void refresh();
   });
+  return {hide:()=>setActive(false)};
 }
