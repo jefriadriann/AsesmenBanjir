@@ -1,3 +1,4 @@
+import {mountHighlight} from './highlight.js';
 import {ArrowRight, ArrowUpRight, Bell, BookOpen, ChevronDown, CloudRain, Download, Layers, LayoutDashboard, Map as MapIcon, MapPin, Menu, Network, Newspaper, Pause, Play, Search, ShieldCheck, Siren, X, createIcons} from 'lucide';
 import {siteMasthead, siteLanding, bindSiteNavigation} from './site-shell.js';
 import {mountLandscapeCarousel} from './site-landscapes.js';
@@ -39,6 +40,7 @@ landing.querySelector('.sekar-explore').onclick=()=>{
 
 let loadingWorkspace, workspaceRoute, loadingSearch;
 const isHome=()=>['','beranda'].includes(location.hash.slice(1).split('/')[0]);
+mountHighlight(isHome);
 
 function loadWorkspace() {
   loadingWorkspace ??= Promise.all([import('./main.js'),loadOfficeLocations()])
