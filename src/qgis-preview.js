@@ -4,35 +4,42 @@ import './qgis-preview.css';
 const sibolgaPng = "/qgis/Peta-QGIS-Sibolga.png";
 export const hasSibolgaExport = Boolean(sibolgaExport);
 
+function mapPreview(full = false) {
+  return `<span class="qgis-map" aria-hidden="true">
+    <span class="qgis-frame">
+      <img src="${sibolgaExport}" alt="">
+      <span class="qgis-office">KPw Sibolga</span>
+      <span class="qgis-flood">Area risiko banjir</span>
+    </span>
+    ${full ? '<span class="qgis-scale">Elevasi medan<span></span>Rendah <b>Tinggi</b></span>' : ''}
+  </span>`;
+}
+
 function openSibolgaReport(trigger) {
   const dialog=document.createElement('dialog');
   dialog.className='qgis-report';
   dialog.setAttribute('aria-labelledby','qgis-report-title');
   dialog.innerHTML=`
     <header class="qgis-report-head">
-      <div><p>KPw Bank Indonesia · Sumatera Utara</p><h2 id="qgis-report-title">Kajian medan dan banjir Sibolga</h2></div>
-      <form method="dialog"><button aria-label="Tutup kajian Sibolga">Tutup <span aria-hidden="true">×</span></button></form>
+      <div><small>KPw Sibolga · Sumatera Utara</small><h2 id="qgis-report-title">Medan dan risiko banjir di Sibolga</h2></div>
+      <form method="dialog"><button aria-label="Tutup kajian Sibolga">×</button></form>
     </header>
-    <div class="qgis-report-body">
-      <figure class="qgis-report-figure">
-        <div class="qgis-map-visual">
-          <img src="${sibolgaExport}" alt="Peta QGIS Sibolga. Titik KPw berada di sisi barat. Area kajian banjir terlihat di bagian tenggara peta.">
-          <span class="qgis-callout qgis-callout-office" aria-hidden="true">KPw Sibolga</span>
-          <span class="qgis-callout qgis-callout-flood" aria-hidden="true">Area risiko banjir</span>
-        </div>
-        <figcaption>Ekspor QGIS · Kota Sibolga <span class="qgis-report-links"><a href="${sibolgaPng}" target="_blank" rel="noopener">Buka ukuran penuh ↗</a><a href="${sibolgaPng}" download="Peta-QGIS-Sibolga.png">Unduh PNG</a></span></figcaption>
-      </figure>
-      <section class="qgis-report-analysis" aria-labelledby="qgis-readout">
-        <h3 id="qgis-readout">Risiko banjir terkonsentrasi di sebagian wilayah</h3>
-        <p>Area yang ditandai pada lapisan risiko banjir terlihat di bagian kanan bawah peta, di sisi tenggara. Cakupannya kecil dalam bingkai ini, sehingga prioritas peninjauan dapat difokuskan pada kantong tersebut dan akses yang bersinggungan dengannya.</p>
-        <div class="qgis-report-facts">
-          <section><span class="qgis-key relief"></span><h4>Dataran rendah</h4><p>Warna merah menunjukkan medan yang lebih rendah. Periksa jalur aliran dan kondisi drainase sebelum menyimpulkan potensi genangan di lokasi tertentu.</p></section>
-          <section><span class="qgis-key terrain"></span><h4>Dataran tinggi</h4><p>Warna hijau hingga biru menunjukkan elevasi yang lebih tinggi. Perbedaan elevasi membantu membaca peralihan antara pesisir dan lereng.</p></section>
-          <section><span class="qgis-key office"></span><h4>Titik KPw Sibolga</h4><p>Penanda menunjukkan lokasi kantor. Tinjau posisi kantor dan rute aksesnya terhadap area risiko yang terlihat di tenggara.</p></section>
-        </div>
-        <aside><strong>Untuk tindak lanjut</strong><p>Cocokkan area yang ditandai dengan legenda dan data InaRISK serta catatan genangan setempat. Ekspor ini belum memuat skala kelas atau tanggal kajian, sehingga tingkat risiko di titik kantor perlu dikonfirmasi dengan data sumber.</p>
-        <a href="https://inarisk.bnpb.go.id/" target="_blank" rel="noopener noreferrer">Rujukan InaRISK BNPB ↗</a></aside>
-      </section>
+    <div class="qgis-scroll">
+      <div class="qgis-body">
+        ${mapPreview(true)}
+        <section>
+          <small>Temuan utama</small>
+          <h3>Area risiko banjir tampak di tenggara Sibolga</h3>
+          <p>Area berwarna kuning berada di tenggara kota. Titik KPw Sibolga berada di sisi barat peta.</p>
+          <h4>Periksa akses ke kantor</h4>
+          <p>Cocokkan rute menuju KPw dengan area kuning dan catatan genangan setempat. Jika rute melintasinya, tinjau jalur alternatif.</p>
+          <div class="qgis-note"><strong>Cara membaca peta</strong><br>Merah menunjukkan dataran rendah. Tingkat risiko banjir di kantor masih perlu dikonfirmasi melalui <a href="https://inarisk.bnpb.go.id/" target="_blank" rel="noopener noreferrer">InaRISK BNPB</a>.</div>
+        </section>
+      </div>
+      <div class="qgis-links"><span>Sumber peta · Ekspor QGIS Kota Sibolga</span>
+        <a href="${sibolgaPng}" target="_blank" rel="noopener">Perbesar peta</a>
+        <a href="${sibolgaPng}" download="Peta-QGIS-Sibolga.png">↓　Unduh PNG</a>
+      </div>
     </div>`;
   dialog.addEventListener('close',()=>{
     dialog.remove();
@@ -47,8 +54,12 @@ export function mountSibolgaPreview(content) {
   trigger.type='button';
   trigger.className='qgis-report-trigger';
   trigger.setAttribute('aria-haspopup','dialog');
-  trigger.innerHTML='<span>Kajian QGIS Sibolga</span><span aria-hidden="true">↗</span>';
+  trigger.innerHTML=`${mapPreview()}
+    <span class="qgis-copy"><strong>Medan dan risiko banjir</strong>
+      Peta menandai area risiko banjir di tenggara Sibolga. Apakah akses ke kantor melewati area tersebut?
+      <span>Buka kajian Sibolga <b aria-hidden="true">→</b></span>
+    </span>`;
   trigger.addEventListener('click',()=>openSibolgaReport(trigger));
-  const target=content.querySelector('.popup-meta,.detail-hero');
+  const target=content.querySelector('.office-pop-header,.detail-hero');
   target.after(trigger);
 }
